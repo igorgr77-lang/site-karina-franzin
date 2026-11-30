@@ -360,6 +360,15 @@
                     <p class="text-sm text-gray-200">Quer ter uma treinadora olhando sua postura de perto e corrigindo na hora.</p>
                 </div>
             </div>
+
+            <!-- CTA: depois de "Para quem é" -->
+            <div class="mt-10 text-center">
+                <a href="#lista-vip" data-cta="para_quem_e"
+                    class="cta-presencial inline-flex items-center justify-center gap-2 px-8 py-4 bg-karina-orange hover:bg-[#e0531f] text-white font-bold rounded-xl transition-all duration-300 hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(255,107,53,0.3)]">
+                    Me identifiquei, quero minha vaga <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <p class="mt-3 text-xs text-gray-500">Início em 11/01/2027 · vagas limitadas</p>
+            </div>
         </div>
     </section>
 
@@ -497,6 +506,18 @@
                         fisioterapia e nutrição em Votuporanga.</p>
                 </div>
             </div>
+
+            <!-- CTA: depois de "Além do treino" -->
+            <div class="mt-12 rounded-3xl bg-gradient-to-r from-karina-orange/15 to-karina-orange/5 border border-karina-orange/30 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 text-center md:text-left">
+                <div class="flex-1">
+                    <p class="font-oswald text-2xl md:text-3xl uppercase text-white leading-tight mb-2">Toda segunda às 18h30, com a Karina e a turma</p>
+                    <p class="text-gray-300 text-sm leading-relaxed">Entre na Lista VIP e seja avisado(a) antes de abrirem as vagas.</p>
+                </div>
+                <a href="#lista-vip" data-cta="alem_do_treino"
+                    class="cta-presencial md:flex-none inline-flex items-center justify-center gap-2 px-7 py-4 bg-karina-orange hover:bg-[#e0531f] text-white font-bold rounded-xl transition shadow-[0_4px_20px_rgba(255,107,53,0.3)]">
+                    <i data-lucide="crown" class="w-5 h-5"></i> Entrar na Lista VIP
+                </a>
+            </div>
         </div>
     </section>
 
@@ -533,9 +554,15 @@
                             <p class="text-[10px] text-gray-500 uppercase font-semibold">Registro profissional</p>
                         </div>
                     </div>
-                    <a href="/minha-historia/" class="inline-flex items-center gap-1.5 text-sm font-bold text-karina-orange hover:underline">
-                        Conheça minha história <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                        <a href="#lista-vip" data-cta="karina"
+                            class="cta-presencial inline-flex items-center justify-center gap-2 px-7 py-4 bg-karina-orange hover:bg-[#e0531f] text-white font-bold rounded-xl transition shadow-[0_4px_20px_rgba(255,107,53,0.3)]">
+                            Quero treinar com a Karina <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="/minha-historia/" class="inline-flex items-center justify-center gap-1.5 text-sm font-bold text-karina-orange hover:underline">
+                            Conheça minha história <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1063,6 +1090,14 @@
             if (stop || Date.now() - start > 8000) clearInterval(timer);
         }, 250);
     })();
+    </script>
+
+    <script>
+    document.querySelectorAll('.cta-presencial').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof window.gtag === 'function') window.gtag('event', 'cta_presencial_iniciante', { posicao: a.getAttribute('data-cta') });
+        });
+    });
     </script>
 
     <!-- FOOTER_PLACEHOLDER -->
