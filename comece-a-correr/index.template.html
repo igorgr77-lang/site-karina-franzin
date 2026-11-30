@@ -175,6 +175,13 @@
         }
         .etapa-tab .etapa-num { display: block; font-size: 0.7rem; color: #ff6b35; letter-spacing: 0.15em; }
 
+        /* CTA dentro das etapas */
+        .etapa-cta { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; background: rgba(255, 107, 53, 0.08); border: 1px solid rgba(255, 107, 53, 0.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+        .etapa-cta p { color: #d1d5db; font-size: 0.875rem; line-height: 1.5; flex: 1 1 260px; }
+        .etapa-cta p strong { color: #fff; }
+        .etapa-cta a { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.1rem; border-radius: 0.75rem; background: #ff6b35; color: #fff; font-weight: 700; font-size: 0.875rem; white-space: nowrap; transition: background 0.2s; }
+        .etapa-cta a:hover { background: #e0531f; }
+
         /* Checklist */
         .check-item input { accent-color: #ff6b35; width: 20px; height: 20px; flex: none; margin-top: 2px; }
         .check-item input:checked + span { color: #737373; text-decoration: line-through; }
@@ -319,6 +326,21 @@
                     <p class="text-gray-400 text-sm leading-relaxed">Três treinos de 30 a 40 minutos por semana já bastam para evoluir. É menos tempo do que parece.</p>
                 </div>
             </div>
+
+            <!-- CTA: depois dos medos -->
+            <div class="mt-10 rounded-3xl bg-gradient-to-r from-karina-orange/15 to-karina-orange/5 border border-karina-orange/30 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
+                <div class="flex-1 text-center md:text-left">
+                    <p class="font-oswald text-2xl md:text-3xl uppercase text-white leading-tight mb-2">Com alguém acompanhando, você não para no meio do caminho</p>
+                    <p class="text-gray-300 text-sm leading-relaxed">A Karina ajusta o treino para o seu ritmo, do primeiro trote até os 5 km.</p>
+                </div>
+                <div class="flex flex-col items-center gap-3 md:flex-none">
+                    <a href="#proximo-passo" data-cta="medos_proximo_passo"
+                        class="cta-extra w-full md:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-karina-orange hover:bg-[#e0531f] text-white font-bold rounded-xl transition shadow-[0_4px_20px_rgba(255,107,53,0.3)]">
+                        Quero começar com a Karina <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#quiz" data-cta="medos_quiz" class="cta-extra text-sm text-gray-300 hover:text-white underline underline-offset-4">Ou descubra por onde começar</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -373,6 +395,10 @@
                         <li class="flex gap-3"><i data-lucide="target" class="w-5 h-5 text-karina-orange flex-none"></i> Defina uma meta simples, como completar 5 km em 2 ou 3 meses.</li>
                     </ul>
                     <a href="/blog/como-comecar-a-correr-do-zero/" class="inline-flex items-center gap-2 text-karina-orange font-semibold text-sm hover:underline">Ler: Como começar a correr do zero <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    <div class="etapa-cta">
+                        <p><strong>Prefere começar acompanhado(a)?</strong> Turma presencial em Votuporanga toda segunda às 18h30.</p>
+                        <a href="/corrida-iniciante-votuporanga/?origem=comece-a-correr-etapa1#lista-vip" data-cta="etapa1_presencial" class="cta-extra">Entrar na Lista VIP <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
                 </div>
 
                 <div id="etapa-2" role="tabpanel" aria-labelledby="tab-2" hidden>
@@ -384,6 +410,10 @@
                         <li class="flex gap-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-karina-orange flex-none"></i> Cansaço e um pouco de dor muscular são normais. Dor pontual, que piora ou que faz mancar, não é: pare.</li>
                     </ul>
                     <a href="/blog/erros-comuns-corrida-iniciantes/" class="inline-flex items-center gap-2 text-karina-orange font-semibold text-sm hover:underline">Ler: Erros comuns de quem está começando <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    <div class="etapa-cta">
+                        <p><strong>Quer um plano no seu ritmo?</strong> A Karina monta e ajusta seus treinos conforme você evolui.</p>
+                        <a href="/planos/?origem=comece-a-correr-etapa2" data-cta="etapa2_planos" class="cta-extra">Conhecer os planos <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
                 </div>
 
                 <div id="etapa-3" role="tabpanel" aria-labelledby="tab-3" hidden>
@@ -397,6 +427,10 @@
                     <div class="flex flex-col sm:flex-row gap-3 sm:gap-6">
                         <a href="/blog/plano-de-treino-para-correr-5km-em-8-semanas-iniciantes/" class="inline-flex items-center gap-2 text-karina-orange font-semibold text-sm hover:underline">Ler: Plano de 5 km em 8 semanas <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                         <a href="/eventos/" class="inline-flex items-center gap-2 text-gray-300 font-semibold text-sm hover:text-white">Ver próximas provas <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                    <div class="etapa-cta">
+                        <p><strong>Quer correr sua primeira prova com a equipe?</strong> Treine com a Karina e largue junto com a turma.</p>
+                        <a href="/planos/?origem=comece-a-correr-etapa3" data-cta="etapa3_planos" class="cta-extra">Conhecer os planos <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                     </div>
                 </div>
             </div>
@@ -477,6 +511,22 @@
                     <button class="faq-question text-left text-white" aria-expanded="false">Em quanto tempo consigo correr 5 km?</button>
                     <div class="faq-answer"><p>Para quem começa do zero, algo entre 8 e 12 semanas treinando 3 vezes por semana é um prazo realista. Cada corpo tem seu ritmo, e o mais importante é chegar lá sem lesão.</p></div>
                 </div>
+            </div>
+
+            <!-- CTA: depois do FAQ -->
+            <div class="mt-10 rounded-2xl bg-white/[0.03] border border-white/10 p-6 flex flex-col sm:flex-row sm:items-center gap-4 text-center sm:text-left">
+                <span class="w-12 h-12 rounded-xl bg-[#25D366]/15 text-[#25D366] grid place-items-center mx-auto sm:mx-0 flex-none">
+                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                </span>
+                <div class="flex-1">
+                    <p class="font-bold text-white">Ficou alguma dúvida?</p>
+                    <p class="text-gray-400 text-sm">Fale direto com a Karina no WhatsApp e tire sua dúvida antes de começar.</p>
+                </div>
+                <a href="https://wa.me/5517996566908?text=Ol%C3%A1%2C%20Karina!%20Vi%20a%20p%C3%A1gina%20Comece%20a%20Correr%20e%20fiquei%20com%20uma%20d%C3%BAvida."
+                    target="_blank" rel="noopener noreferrer" data-cta="faq_whatsapp"
+                    class="cta-extra inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold rounded-xl transition flex-none">
+                    Falar no WhatsApp
+                </a>
             </div>
         </div>
     </section>
@@ -764,6 +814,10 @@
         }
         caixas.forEach(function (c) { c.addEventListener('change', function () { atualizar(true); }); });
         atualizar(false);
+
+        document.querySelectorAll('.cta-extra').forEach(function (a) {
+            a.addEventListener('click', function () { track('cta_comece_a_correr', { destino: a.getAttribute('data-cta') }); });
+        });
 
         icones();
         window.addEventListener('load', icones);
