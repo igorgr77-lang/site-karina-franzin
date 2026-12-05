@@ -21,41 +21,42 @@ Ele foi estruturado especificamente para ser **copiado e colado como contexto pa
 
 ## 🎨 2. Diretrizes Visuais (Design System)
 
-### A. Paleta de Cores Oficial
 > [!IMPORTANT]
-> A identidade da marca é baseada em tons quentes de Laranja/Coral contrastados com Preto Carbono e Branco. **Nunca utilize tons azuis ou roxos** nos materiais promocionais.
+> Manual visual completo, com downloads: **https://karinafranzin.com.br/marca/** (página fora do Google, abre para quem tem o link).
+> Descritor oficial: **Assessoria de Corrida**. Não usar "Treinadora de Corrida" nem "Assessoria Esportiva" nos logos.
 
-* **Laranja Coral (Principal / Destaques / CTAs)**: 
-  * **HEX**: `#ff6b35`
-  * **RGB**: `rgb(255, 107, 53)`
-  * **Aplicação**: Botões de ação, marcação de palavras importantes, bordas de cards, elementos ativos.
-* **Laranja Secundário (Gradientes / Detalhes)**:
-  * **HEX**: `#f7931e`
-  * **RGB**: `rgb(247, 147, 30)`
-  * **Aplicação**: Utilizado em gradientes de transição junto com o Laranja Coral.
-* **Preto Carbono (Textos escuros / Fundos Premium)**:
-  * **HEX**: `#1a1a1a`
-  * **RGB**: `rgb(26, 26, 26)`
-  * **Aplicação**: Textos principais do site, cor de fundo para blocos escuros/premium (dark mode).
-* **Cinza Escuro (Textos secundários)**:
-  * **HEX**: `#555555`
-  * **RGB**: `rgb(85, 85, 85)`
-  * **Aplicação**: Subtítulos, parágrafos explicativos e textos de apoio.
-* **Cinza Claro (Backgrounds secundários)**:
-  * **HEX**: `#f5f5f5`
-  * **RGB**: `rgb(245, 245, 245)`
-  * **Aplicação**: Fundos de seções de depoimentos, tabelas ou formulários.
-* **Branco Neve (Fundos limpos / Textos em blocos escuros)**:
-  * **HEX**: `#ffffff`
-  * **RGB**: `rgb(255, 255, 255)`
+### A. Logos (arquivos em `assets/marca/`)
+* **Selo (principal)**: `kf-selo-colorido.svg`, `kf-selo-preto.svg`, `kf-selo-branco.svg`. Uso: perfil das redes, camiseta, adesivo.
+* **Horizontal**: `kf-horizontal-claro.svg`, `kf-horizontal-escuro.svg` (topo do site), `kf-horizontal-laranja.svg`.
+* **Vertical**: `kf-vertical-claro.svg`, `kf-vertical-escuro.svg`, `kf-vertical-laranja.svg`. Uso: wind banner, story, capa.
+* **K solto**: `kf-k-laranja.svg`, `kf-k-preto.svg`, `kf-k-branco.svg`. Ícones: `kf-k-branco-sobre-laranja.svg`, `kf-k-branco-sobre-preto.svg`.
+* PNGs prontos em `assets/marca/png/` (512 e 1024px, mais `kf-selo-colorido-perfil-1080.png`).
+* Para regerar tudo depois de mudar um SVG: `npm run marca` (verificação: `npm run test:marca`).
 
-### B. Tipografia (Fontes)
-* **Títulos Principais (Grandes e de Impacto)**:
-  * **Fonte**: *Montserrat* ou *Bebas Neue* (sempre em peso Bold/Black e preferencialmente em UPPERCASE para posts esportivos).
-* **Títulos Secundários / Corpo de Texto**:
-  * **Fonte**: *Inter* ou *Roboto* (limpa, moderna e de alta legibilidade, variando entre Light/Medium para o corpo e Semibold/Bold para subtítulos).
+### B. Paleta de Cores Oficial
+> [!IMPORTANT]
+> Três cores principais, sempre chapadas, **sem degradê**. **Nunca utilize tons azuis ou roxos.**
 
-### C. Estilo de Imagens e Fotos
+* **Laranja K (cor da marca)**: HEX `#ff6b35` · RGB `rgb(255, 107, 53)`. Destaques, CTAs, superfícies de impacto (tenda, wind banner).
+* **Preto Carbono**: HEX `#1a1a1a` · RGB `rgb(26, 26, 26)`. Fundos escuros e textos.
+* **Branco**: HEX `#ffffff`. Fundos claros e o K sobre cor.
+* **Apoio digital**: Cinza claro `#f5f5f5` (fundos de seção) e Cinza texto `#555555` (parágrafos).
+
+### C. Tipografia
+* **Barlow Condensed** (Google Fonts): ExtraBold Itálico (800) em maiúsculas para títulos de impacto; SemiBold (600) em maiúsculas espaçadas para etiquetas e descritores; Medium (500) para números (pace, tempo, distância). O texto do selo usa Barlow Condensed Bold e SemiBold.
+* **Inter**: textos corridos.
+
+### D. Grafismo
+* **Faixas diagonais** na inclinação das pernas do K (cerca de 48°), em laranja, branco ou preto: cantos de posts, divisores, mangas, faixa da tenda, vinhetas.
+* **K gigante** cortado pela borda, em tom sobre tom (`#f25a22` sobre laranja, `#262626` sobre preto): fundo de capas e banners.
+* **Não usar setas (»)** na marca.
+
+### E. Regras de uso
+* **Espaço livre** em volta do logo: a largura do traço vertical do K.
+* **Tamanho mínimo**: selo 64px / 2,5cm · horizontal 140px de largura / 3,5cm · K 16px / 0,5cm.
+* **Proibido**: distorcer, girar, trocar as cores, aplicar sombra ou brilho, acrescentar setas, colocar o selo sobre foto movimentada sem fundo, usar a versão antiga "Treinadora de Corrida", ampliar arquivo de baixa resolução.
+
+### F. Estilo de Imagens e Fotos
 * **Imagens de Pessoas**: Devem retratar corredores reais, com suor, esforço e sorrisos de conquista legítimos. Evitar fotos posadas demais em estúdios de vidro ou com modelos artificiais.
 * **Ambientes**: Treinos na rua, parques, estradas de terra ou pistas de atletismo. Valorizar a luz natural (amanhecer ou entardecer).
 
@@ -85,12 +86,11 @@ Aqui estão os detalhes da marca para basear todas as suas respostas:
 1. SOBRE A MARCA: Karina Franzin é treinadora de corrida, fisioterapeuta, profissional de Educação Física e atleta profissional de elite ativa (campeã da São Silvestre geral em 2023). Ela tem uma assessoria de corrida online e presencial sediada em Votuporanga-SP.
 2. MISSÃO: Ajudar corredores iniciantes a começarem do zero com segurança e corredores experientes a evoluírem seus tempos (bater RP) sem lesões, unindo a ciência da educação física e da fisioterapia.
 3. CORES OFICIAIS (Use em descrições visuais de artes):
-   - Laranja Coral (HEX #ff6b35 - Cor principal de destaque e CTAs)
-   - Laranja Secundário (HEX #f7931e - Usado em gradientes com o coral)
-   - Preto Carbono (HEX #1a1a1a - Fundo escuro premium e textos principais)
-   - Branco Neve (HEX #ffffff)
-   * NUNCA use azul ou roxo em propostas criativas para esta marca.
-4. TIPOGRAFIA: Montserrat/Bebas Neue (títulos marcantes) e Inter/Roboto (corpo de texto limpo).
+   - Laranja K (HEX #ff6b35 - cor da marca, destaques e CTAs)
+   - Preto Carbono (HEX #1a1a1a - fundos escuros e textos)
+   - Branco (HEX #ffffff)
+   * Cores chapadas, sem degradê. NUNCA use azul ou roxo em propostas criativas para esta marca.
+4. TIPOGRAFIA: Barlow Condensed (títulos em ExtraBold Itálico e maiúsculas; números de pace e tempo em Medium) e Inter (corpo de texto). Grafismo: faixas diagonais no ângulo do K e K gigante tom sobre tom. Descritor da marca: "Assessoria de Corrida".
 5. TOM DE VOZ: Motivador, realista, acolhedor, profissional, focado em ciência, biomecânica e consistência diária ("treino inteligente"). Fuja de clichês agressivos de "sem dor, sem ganho".
 
 Sempre que eu pedir para você criar posts de Instagram, textos de carrossel, roteiros de Reels, artigos ou e-mails, aplique rigorosamente esta identidade visual, história da fundadora e tom de voz.
