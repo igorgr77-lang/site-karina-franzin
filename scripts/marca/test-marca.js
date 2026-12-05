@@ -68,7 +68,8 @@ const checks = {
     for (const rel of listHtml()) {
       if (SKIP_HTML.has(rel)) continue;
       const h = read(rel);
-      if (h.includes('KarinaFranzin80.webp')) errs.push(`${rel}: ainda usa o selo de 80px`);
+      // O schema (publisher.logo) pode continuar usando o arquivo, que foi regerado com o selo novo.
+      if (/<img[^>]+KarinaFranzin80\.webp[^>]*class="navbar-logo"/.test(h)) errs.push(`${rel}: menu ainda usa o selo de 80px`);
       for (const u of h.match(/https:\/\/fonts\.googleapis\.com\/css2\?family=Inter[^"']*/g) || []) {
         if (!u.includes('Barlow+Condensed')) { errs.push(`${rel}: fonte sem Barlow Condensed`); break; }
       }
