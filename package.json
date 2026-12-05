@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "python -m http.server 8080",
     "build": "node build-blog.js",
-    "test": "node scripts/test-estrategia.js"
+    "test": "node scripts/test-estrategia.js",
+    "marca": "node scripts/marca/build-logos.js && node scripts/marca/export-png.js",
+    "test:marca": "node scripts/marca/test-marca.js"
   },
   "keywords": [
     "corrida",
