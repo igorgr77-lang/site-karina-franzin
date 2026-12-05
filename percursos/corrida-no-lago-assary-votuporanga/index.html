@@ -159,7 +159,7 @@
       "price": "100.00",
       "priceCurrency": "BRL",
       "url": "https://sportpulse.pro/prova/7-corrida-e-caminhada-do-lago-assary-clube-de-campo-2026",
-      "availability": "https://schema.org/InStock"
+      "availability": "https://schema.org/SoldOut"
     },
     "organizer": {
       "@type": "Organization",
@@ -173,6 +173,7 @@
   </script>
 
   <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -196,13 +197,13 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
 
   <!-- Leaflet (mapa) via cdnjs, domínio já liberado na CSP do Worker -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- CSS global do site (navbar, rodapé, botão WhatsApp) + CSS da página -->
-  <link rel="stylesheet" href="/css/styles.css?v=feba7da8" />
+  <link rel="stylesheet" href="/css/styles.css?v=2d7c5bb8" />
   <link rel="stylesheet" href="/percursos/assets/styles.css?v=7763f831" />
   <script src="/js/navbar.js?v=f9b7f707" defer></script>
 </head>
@@ -212,8 +213,7 @@
     <div class="navbar-container">
         <!-- Logo / Nome -->
         <a href="/" class="navbar-brand" aria-label="Ir ao início">
-            <img src="/assets/img/KarinaFranzin80.webp" alt="Karina Franzin" class="navbar-logo">
-            <span class="navbar-name">Karina Franzin</span>
+            <img src="/assets/marca/kf-horizontal-escuro.svg" alt="Karina Franzin — Assessoria de Corrida" class="navbar-wordmark" width="200" height="40">
         </a>
 
         <!-- Links Desktop -->
@@ -273,18 +273,7 @@
   </header>
 
   <main class="container main-content">
-  <aside class="race-vip race-evento" aria-label="Treinão no percurso da Corrida no Lago" data-fim="2026-12-01T21:00:00-03:00">
-    <div class="race-vip-media">
-      <img src="/assets/img/treinao-percurso-lago-assary/card_treinao-640w.webp" srcset="/assets/img/treinao-percurso-lago-assary/card_treinao-640w.webp 640w, /assets/img/treinao-percurso-lago-assary/card_treinao-1024w.webp 1024w, /assets/img/treinao-percurso-lago-assary/card_treinao.webp 1200w" sizes="(max-width: 700px) 100vw, 400px" alt="Arte do Treinão no percurso da Corrida no Lago Assary com a Karina Franzin" width="640" height="360" loading="lazy" decoding="async">
-    </div>
-    <div class="race-vip-body">
-      <span class="race-vip-tag">Treinão gratuito · Terça, 01/12</span>
-      <h2>Treinão no percurso da Corrida no Lago</h2>
-      <p>Conheça o percurso antes da prova correndo em grupo com a Karina. Concentração às 18h30 na lagoa atrás do Assary e largada às <strong>19h</strong>.</p>
-      <a href="/eventos/treinao-percurso-lago-assary/?utm_source=percursos&amp;utm_medium=percurso_evento&amp;utm_campaign=corrida-no-lago-assary-votuporanga" class="btn-cta-primary race-vip-btn" data-gtag-event="click_evento_percurso" data-gtag-category="corrida_no_lago_assary">Quero participar do treinão</a>
-    </div>
-  </aside>
-  <script>(function(){var e=document.querySelector(".race-evento");if(e&&Date.now()>Date.parse(e.dataset.fim))e.remove();})();</script>
+
     <!-- Control Panel: Target Time & Strategy -->
     <section id="controlCardSection" class="control-card" aria-label="Configuração da Meta">
       <div class="control-top-row">
