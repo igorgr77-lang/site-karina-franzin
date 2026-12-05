@@ -10,7 +10,9 @@
     "marca": "node scripts/marca/build-logos.js && node scripts/marca/export-png.js",
     "test:marca": "node scripts/marca/test-marca.js",
     "kit": "node scripts/kit/build.js",
-    "test:kit": "node scripts/kit/test-kit.js"
+    "test:kit": "node scripts/kit/test-kit.js",
+    "grafica": "node scripts/grafica/build.js",
+    "test:grafica": "node scripts/grafica/test-grafica.js"
   },
   "keywords": [
     "corrida",
