@@ -1,5 +1,5 @@
 // Service Worker para cache estratégico
-const CACHE_NAME = 'karina-franzin-v5';
+const CACHE_NAME = 'karina-franzin-v6';
 const CRITICAL_ASSETS = [
     '/',
     '/index.html',
