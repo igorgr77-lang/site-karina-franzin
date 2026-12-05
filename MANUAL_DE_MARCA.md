@@ -81,6 +81,16 @@ Pasta **Kit Karina Franzin** no Canva: Feed, Carrossel Dicas, Carrossel Venda, S
 
 **Refazer os modelos** (quando a marca mudar): `npm run kit` gera os arquivos PowerPoint em `assets/marca/kit/`. No Canva, Upload → Upload files, escolha os arquivos `.pptx` e mova os designs para a pasta Kit Karina Franzin.
 
+### H. Materiais de gráfica (tenda e wind banner)
+
+Arquivos prontos em `assets/marca/grafica/`: teto e testeira da tenda 3×3 (imprimir 4× cada), parede de fundo, wind banner pena, a ficha `LEIA-ME-GRAFICA.pdf` (mande junto) e a `previa.png`.
+
+**Cores de impressão:** Laranja C0 M72 Y85 K0 (referência Pantone 1645 C) · Preto rico C60 M40 Y40 K100 · K gigante tom sobre tom K80 · Branco sem tinta.
+
+**Antes de imprimir:** confirme as medidas com o gabarito da gráfica e peça uma prova de cor no mesmo tecido.
+
+**Mudou o gabarito?** Troque as medidas em `scripts/grafica/config.js` e rode `npm run grafica`.
+
 ---
 
 ## 🗣️ 3. Tom de Voz e Escrita (Copywriting)
