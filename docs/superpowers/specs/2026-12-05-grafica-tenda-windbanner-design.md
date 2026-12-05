@@ -30,7 +30,7 @@ Fica para depois (outras partes da etapa 3): toalha, camiseta, boné, número de
 
 ## 4. Regras de impressão
 - **Sangria:** 3 cm em volta de cada peça. O fundo e o grafismo vão até a sangria.
-- **Área segura:** nenhum texto ou logo a menos de 10 cm da linha de corte (costura, bainha, ilhós). No wind banner, 10 cm extras no lado do mastro, onde fica o túnel de tecido.
+- **Área segura:** nenhum texto ou logo a menos de 10 cm da linha de corte (costura, bainha, ilhós). No wind banner, 10 cm extras no lado do mastro, onde fica o túnel de tecido. Na testeira (só 25 cm de altura) a margem é de 4 cm em cima (costura no teto) e embaixo (bainha), e 10 cm nas laterais.
 - **Marcas de corte** nos cantos, fora da sangria. A água do teto, por ser triangular, tem também o contorno do corte em linha fina, numa camada separada que não é impressa.
 - **Escala 1:1**, vetorial, letras convertidas em curvas. Fotos não são usadas.
 
