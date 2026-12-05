@@ -57,4 +57,41 @@ function exportPeca(peca, file) {
   return salvar(doc, file);
 }
 
-module.exports = { exportPeca };
+const fmt = (n) => String(+n.toFixed(1)).replace('.', ',');
+
+function exportLeiaMe(pecas, file) {
+  const doc = new PDFDocument({ size: 'A4', margin: 50, info: { Title: 'Arquivos para a gráfica – Karina Franzin' } });
+  doc.fillColor(REGISTRO);
+  doc.font('Helvetica-Bold').fontSize(16).text('Karina Franzin – Assessoria de Corrida');
+  doc.font('Helvetica').fontSize(11).text('Arquivos para impressão: tenda sanfonada 3×3 m e wind banner pena').moveDown();
+
+  doc.font('Helvetica-Bold').text('Peças');
+  doc.font('Helvetica');
+  for (const p of pecas) {
+    doc.text(`• ${p.nome} — arquivo ${p.arquivo}`);
+    doc.text(`   Medida final ${fmt(p.w)} × ${fmt(p.h)} cm · com sangria ${fmt(p.w + 2 * SANGRIA)} × ${fmt(p.h + 2 * SANGRIA)} cm · imprimir ${p.qtd}×`);
+  }
+  doc.moveDown();
+
+  doc.font('Helvetica-Bold').text('Cores (CMYK)');
+  doc.font('Helvetica');
+  for (const c of Object.values(CORES)) {
+    const [C, M, Y, K] = c.cmyk;
+    doc.text(`• ${c.nome}: C${C} M${M} Y${Y} K${K}${c.pantone ? ` · referência ${c.pantone}` : ''}`);
+  }
+  doc.moveDown();
+
+  doc.font('Helvetica-Bold').text('Observações');
+  doc.font('Helvetica');
+  [
+    'Sangria de 3 cm em todos os lados; marcas de corte fora da sangria.',
+    'Água do teto e wind banner: o contorno de corte está na cor especial "CutContour" (não imprimir).',
+    'Escala 1:1, arquivo vetorial, letras convertidas em curvas.',
+    'Wind banner: impressão em uma face (o verso mostra a arte espelhada).',
+    'Medidas padrão de mercado: confirme com o gabarito da gráfica antes de imprimir.',
+    'Peça uma prova de cor no mesmo tecido antes da tiragem.',
+  ].forEach((t) => doc.text(`• ${t}`));
+  return salvar(doc, file);
+}
+
+module.exports = { exportPeca, exportLeiaMe };
