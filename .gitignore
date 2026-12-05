@@ -60,4 +60,5 @@ scratch/
 /skills/
 /skills-lock.json
 .wrangler/
-cloudflare-worker/.wrangler/assets/marca/kit/build/
+cloudflare-worker/.wrangler/
+assets/marca/kit/build/
