@@ -21,7 +21,7 @@ Fora desta etapa: YouTube (banner e miniatura), capas de destaques e arquivos de
 | Tema | Fundo | Grafismo | Assinatura | Destaque |
 |---|---|---|---|---|
 | Dicas | Preto Carbono `#1a1a1a` | K gigante `#262626` cortado no canto inferior direito + feixe de 2 faixas laranja | nome escrito, branco | etiqueta laranja, título branco |
-| Resultados | foto do aluno (cheia) + base preta | faixa laranja diagonal saindo da borda esquerda | K pequeno, branco | tempo da prova em laranja, Barlow 500 |
+| Resultados | foto do aluno (cheia) + base preta | feixe de 2 faixas laranja no canto inferior direito, sobre a base preta | K pequeno, branco | tempo da prova em laranja, Barlow 500 |
 | Eventos | Laranja K `#ff6b35` | K gigante `#f25a22` + faixa branca | nome escrito, preto | título branco, data e local em preto |
 | Venda | Branco `#ffffff` | feixe de faixas preta e laranja no canto superior direito | K pequeno, laranja | laranja só na chamada (botão "Chama no WhatsApp") |
 
@@ -59,7 +59,7 @@ Fotos que já estão no site, só para mostrar como fica (a Karina troca pela fo
    - uma **camada de arte fixa** (fundo, K gigante, faixas, assinatura) em PNG de alta resolução;
    - **textos editáveis** (fonte e peso indicados acima) e **foto substituível** por cima.
 2. **Teste de formato antes de tudo:** gerar a capa do Carrossel Dicas em **PDF** e em **PowerPoint**, importar as duas no Canva e escolher o formato em que a fonte chega certa (Barlow Condensed, itálico 800) e cada texto vira um bloco só. O resto é gerado só nesse formato. Se nenhum dos dois servir, parar e falar com o usuário.
-3. **Publicar os arquivos** em `assets/marca/kit/` no GitHub (develop) e importar por link do GitHub (`raw.githubusercontent.com`) para a pasta "Kit Karina Franzin", um design por arquivo.
+3. **Publicar os arquivos** em `assets/marca/kit/` no GitHub (branch `feat/kit-digital`; vão para a develop no fim) e importar por link do GitHub (`raw.githubusercontent.com`) para a pasta "Kit Karina Franzin", um design por arquivo.
 4. **Kit de Marca do Canva Pro:** enviar selo, versão horizontal e K (PNG 1024) como arquivos da conta. Cores (5 da paleta) e fontes (Barlow Condensed para títulos e subtítulos, Inter para texto) pelo conector se ele permitir; senão, passo a passo curto para o usuário.
 5. O usuário conecta o Canva nesta sessão só na hora da importação.
 
