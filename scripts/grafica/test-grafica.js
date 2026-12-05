@@ -67,11 +67,11 @@ async function arquivos() {
     const H = (p.h + 2 * (SANGRIA + MARCA)) * CM;
     ok(mb && Math.abs(+mb[1] - W) < 0.5 && Math.abs(+mb[2] - H) < 0.5,
       `${p.arquivo}: página ${mb ? mb.slice(1).join('×') : '?'} pt, esperado ${W.toFixed(1)}×${H.toFixed(1)}`);
-    const usadas = new Set([...pdf.matchAll(/([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+) [kK]\b/g)]
+    const usadas = new Set([...pdf.matchAll(/\/DeviceCMYK (?:cs|CS)\s+([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+) (?:scn|SCN)\b/g)]
       .map((m) => m.slice(1, 5).map((v) => Math.round(+v * 100)).join(',')));
     ok(usadas.size > 0, `${p.arquivo}: nenhuma cor CMYK encontrada`);
     for (const u of usadas) ok(permitidas.includes(u), `${p.arquivo}: cor fora da tabela ${u}`);
-    ok(!/[\d.]+ [\d.]+ [\d.]+ (rg|RG)\b/.test(pdf), `${p.arquivo}: usa cor RGB`);
+    ok(!/\/DeviceRGB (cs|CS)\b|[\d.]+ [\d.]+ [\d.]+ (rg|RG)\b/.test(pdf),`${p.arquivo}: usa cor RGB`);
     ok(!pdf.includes('/Font'), `${p.arquivo}: tem fonte (o texto deveria estar em curvas)`);
     ok(pdf.includes('/CutContour') === !!p.contorno, `${p.arquivo}: contorno de corte ${p.contorno ? 'faltando' : 'sobrando'}`);
   }
