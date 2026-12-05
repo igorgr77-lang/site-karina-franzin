@@ -38,6 +38,6 @@ const NOME_CAP = 34; // altura das maiúsculas da assinatura escrita, em px
 const K_PEQUENO = 64; // altura do K da assinatura, em px
 
 // Formato que o Canva importa melhor: definido no teste da Task 3 ('pptx' ou 'pdf').
-const KIT_FORMAT = null;
+const KIT_FORMAT = 'pptx';
 
 module.exports = { ROOT, OUT_DIR, BUILD_DIR, C, PALETTE, FORMATS, ROLES, THEMES, NOME_CAP, K_PEQUENO, KIT_FORMAT };
