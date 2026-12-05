@@ -60,6 +60,27 @@ Ele foi estruturado especificamente para ser **copiado e colado como contexto pa
 * **Imagens de Pessoas**: Devem retratar corredores reais, com suor, esforço e sorrisos de conquista legítimos. Evitar fotos posadas demais em estúdios de vidro ou com modelos artificiais.
 * **Ambientes**: Treinos na rua, parques, estradas de terra ou pistas de atletismo. Valorizar a luz natural (amanhecer ou entardecer).
 
+### G. Modelos no Canva (Instagram)
+
+Pasta **Kit Karina Franzin** no Canva: Feed, Carrossel Dicas, Carrossel Venda, Stories e Capas de Reels (22 modelos).
+
+**Como usar:** abra o design, duplique a página do modelo (⋯ → Duplicar página), troque o texto e a foto (arraste a foto nova em cima da antiga) e baixe em PNG.
+
+**Cor por tema:** Dicas em preto · Resultados com foto · Eventos em laranja · Venda em branco.
+
+**Regras:**
+* O K aparece uma vez por peça: com o K gigante no fundo, a assinatura é o nome escrito; sem ele, a assinatura é o K pequeno.
+* Não mova a arte de fundo (K, faixas, assinatura); edite só textos e fotos.
+* Stories: nada importante nos 250px de cima nem nos 340px de baixo. Capas de Reels: título no meio da imagem, que é o que aparece no perfil.
+* Títulos curtos (até 6 palavras). Se não couber, encurte o texto em vez de diminuir a fonte.
+
+**Kit de Marca do Canva** (feito uma vez, à mão): Canva → Marca → Kit de Marca.
+* **Cores:** `#ff6b35`, `#1a1a1a`, `#ffffff`, `#f5f5f5`, `#555555`.
+* **Fontes:** Barlow Condensed para títulos e subtítulos, Inter para o corpo do texto.
+* **Logos:** selo, horizontal claro, horizontal escuro e K (laranja, branco, preto). Já estão em Uploads no Canva.
+
+**Refazer os modelos** (quando a marca mudar): `npm run kit` gera os arquivos PowerPoint em `assets/marca/kit/`. No Canva, Upload → Upload files, escolha os arquivos `.pptx` e mova os designs para a pasta Kit Karina Franzin.
+
 ---
 
 ## 🗣️ 3. Tom de Voz e Escrita (Copywriting)
