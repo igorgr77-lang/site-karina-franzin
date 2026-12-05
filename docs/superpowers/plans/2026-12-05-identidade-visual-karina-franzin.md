@@ -250,6 +250,8 @@ git commit -m "chore(marca): especificação, plano e verificações da identida
 
 ### Task 2: K e selo em vetor (com aprovação do usuário)
 
+> **Mudança durante a execução (aprovada pelo usuário em 2026-12-05):** as letras desenhadas à mão (`glyphs.js`) foram rejeitadas. O texto do selo passou a usar a Barlow Condensed (Bold no nome, SemiBold no descritor) via `wordmark-paths.json` (chave `seloNome` + `descritor`), e `glyphs.js` foi removido. Por isso as Tasks 2 e 3 foram concluídas juntas, num só commit. `arcText(run, {r, top, spanDeg, track, color})` recebe um bloco de letras da fonte e um `track` em unidades da fonte (topo: 144°/230, base: 148°/200).
+
 **Files:**
 - Create: `scripts/marca/k.js`, `scripts/marca/glyphs.js`, `scripts/marca/build-logos.js`
 - Create (gerados): `assets/marca/kf-k-*.svg` (5), `assets/marca/kf-selo-*.svg` (3)
