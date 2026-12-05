@@ -16,8 +16,8 @@ async function exportPptx(design, layouts, files, outFile) {
   pptx.title = `Karina Franzin · ${design.titulo}`;
   layouts.forEach((L, i) => {
     const s = pptx.addSlide();
-    s.addImage({ path: files[i].arte, x: 0, y: 0, w: w * IN, h: h * IN });
-    if (L.photo) s.addImage({ path: files[i].foto, x: L.photo.x * IN, y: L.photo.y * IN, w: L.photo.w * IN, h: L.photo.h * IN });
+    s.addImage({ path: files[i].arte, altText: 'Arte de fundo Karina Franzin', x: 0, y: 0, w: w * IN, h: h * IN });
+    if (L.photo) s.addImage({ path: files[i].foto, altText: 'Foto (troque pela sua)', x: L.photo.x * IN, y: L.photo.y * IN, w: L.photo.w * IN, h: L.photo.h * IN });
     for (const t of L.texts) {
       const r = ROLES[t.role];
       s.addText(r.upper ? t.text.toUpperCase() : t.text, {

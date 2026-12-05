@@ -98,6 +98,20 @@ if (roda('arte')) {
   })().catch((e) => { fails.push(`arte: ${e.message}`); });
 }
 
+if (roda('arquivos')) {
+  check(['pptx', 'pdf'].includes(KIT_FORMAT), `KIT_FORMAT definido (está ${KIT_FORMAT})`);
+  for (const d of designs) {
+    const file = path.join(OUT_DIR, `${d.id}.${KIT_FORMAT}`);
+    if (!fs.existsSync(file)) { check(false, `falta ${path.relative(ROOT, file)}`); continue; }
+    const buf = fs.readFileSync(file).toString('latin1');
+    const n = KIT_FORMAT === 'pptx'
+      ? new Set(buf.match(/ppt\/slides\/slide\d+\.xml/g) || []).size
+      : (buf.match(/\/Type\s*\/Page[^s]/g) || []).length;
+    check(n === d.pages.length, `${d.id}: ${n} páginas no arquivo (esperado ${d.pages.length})`);
+  }
+  console.log(`${fails.length ? '✗' : '✓'} arquivos`);
+}
+
 const nFails = () => fails.length;
 module.exports = { estimateLines, boxTouchesFaixa };
 
