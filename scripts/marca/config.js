@@ -17,12 +17,8 @@ const WORDMARKS = [
 const ALL_SVGS = [...LOGOS, ...WORDMARKS];
 const PNG_SIZES = [512, 1024];
 
-// Páginas com alterações do usuário ainda não commitadas: não tocar.
-const SKIP_HTML = new Set([
-  'percursos/index.html',
-  'percursos/corrida-de-rua-de-moncoes/index.html',
-  'percursos/corrida-no-lago-assary-votuporanga/index.html',
-]);
+// Páginas que o apply-site.js não deve tocar (ex.: com alterações não commitadas). Vazio = todas.
+const SKIP_HTML = new Set([]);
 
 const IGNORE_DIRS = new Set([
   'node_modules', '.git', 'scratch', 'modelofrontend', 'portifolio', 'admin',

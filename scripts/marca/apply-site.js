@@ -38,4 +38,4 @@ for (const rel of listHtml()) {
 }
 console.log(`${DRY ? '[simulação] ' : ''}${alterados.length} arquivos alterados (logo ${W}x${H}):`);
 alterados.forEach((a) => console.log(` - ${a}`));
-console.log(`Ignorados (alterações do usuário): ${[...SKIP_HTML].join(', ')}`);
+if (SKIP_HTML.size) console.log(`Ignorados: ${[...SKIP_HTML].join(', ')}`);
