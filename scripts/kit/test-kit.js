@@ -79,6 +79,25 @@ if (roda('modelo')) {
   console.log(`${fails.length ? '✗' : '✓'} modelo`);
 }
 
+if (roda('arte')) {
+  const sharp = require('sharp');
+  const { buildFiles } = require('./art');
+  (async () => {
+    const files = await buildFiles(designs);
+    for (const { d, p, L } of all) {
+      const id = `${d.id}:${p.id}`;
+      const fl = files.get(id);
+      const meta = await sharp(fl.arte).metadata();
+      check(meta.width === L.w * 2 && meta.height === L.h * 2, `${id}: arte ${meta.width}x${meta.height}`);
+      if (L.photo) {
+        const m2 = await sharp(fl.foto).metadata();
+        check(m2.width === L.photo.w * 2 && m2.height === L.photo.h * 2, `${id}: foto ${m2.width}x${m2.height}`);
+      }
+    }
+    console.log(`${fails.length ? '✗' : '✓'} arte`);
+  })().catch((e) => { fails.push(`arte: ${e.message}`); });
+}
+
 const nFails = () => fails.length;
 module.exports = { estimateLines, boxTouchesFaixa };
 
