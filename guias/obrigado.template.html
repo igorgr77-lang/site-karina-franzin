@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Google Analytics -->
+    <script src="/js/analytics.js?v=auto"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento confirmado | Guias Karina Franzin</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff6b35">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" integrity="sha384-SZUFq9Dx112fyzY/iIBEjyd2gu3jY4XVhp+LUNXSpEMB2IEm/TOoMTNH4BHtQ6Hz" crossorigin="anonymous"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'karina-orange': '#ff6b35', 'carbono': '#1a1a1a', 'carbono-2': '#222222' },
+                    fontFamily: { 'sans': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="../css/styles.css?v=auto">
+    <script src="/js/navbar.js?v=auto" defer></script>
+    <script src="/js/main.js?v=auto" defer></script>
+    <script src="/js/guias-obrigado.js?v=auto" defer></script>
+
+    <style>
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: #1a1a1a; border-bottom: 1px solid rgba(255, 107, 53, 0.25); }
+        .titulo { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; }
+        .bloco { background: #222222; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 18px; }
+        .btn-laranja { background: #ff6b35; color: #ffffff; font-weight: 700; border-radius: 12px; transition: background-color .2s ease; }
+        .btn-laranja:hover { background: #e85a26; }
+        .btn-laranja:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+    </style>
+</head>
+
+<body class="bg-carbono text-white font-sans antialiased">
+
+    <!-- NAVBAR_PLACEHOLDER -->
+
+    <main class="pt-32 pb-20">
+        <div class="max-w-2xl mx-auto px-6">
+            <p class="inline-flex items-center gap-2 text-karina-orange text-xs font-bold tracking-[0.2em] uppercase mb-5">
+                <i data-lucide="circle-check" class="w-4 h-4"></i> Pagamento confirmado
+            </p>
+            <h1 class="titulo text-5xl md:text-6xl mb-5">Seu guia está a caminho</h1>
+            <p class="text-neutral-300 text-lg leading-relaxed mb-8">
+                Enviamos <strong class="text-white" data-guia-nome>o seu guia</strong> para o e-mail que você informou.
+                Ele chega em poucos minutos, com um botão para baixar o PDF.
+            </p>
+
+            <div class="bloco p-6 mb-10">
+                <h2 class="font-bold mb-4">Enquanto isso</h2>
+                <ul class="space-y-3 text-sm text-neutral-300">
+                    <li class="flex gap-3"><i data-lucide="inbox" class="w-5 h-5 text-karina-orange shrink-0"></i> Não achou o e-mail? Olhe nas abas Promoções e Spam.</li>
+                    <li class="flex gap-3"><i data-lucide="smartphone" class="w-5 h-5 text-karina-orange shrink-0"></i> Abra o PDF no celular e toque na foto de cada exercício para ver o vídeo.</li>
+                    <li class="flex gap-3"><i data-lucide="message-circle" class="w-5 h-5 text-karina-orange shrink-0"></i> <span>Se o e-mail não chegar em 15 minutos, <a href="https://wa.me/5517996566908?text=Ol%C3%A1%2C%20Karina!%20Comprei%20um%20guia%20pelo%20site%20e%20o%20e-mail%20n%C3%A3o%20chegou." class="underline text-white" target="_blank" rel="noopener noreferrer">fale com a gente no WhatsApp</a>.</span></li>
+                </ul>
+            </div>
+
+            <!-- Próximo passo: Portal do Atleta KF -->
+            <section class="bloco p-6 md:p-8 border-2 border-karina-orange" aria-labelledby="portal-titulo">
+                <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Próximo passo</p>
+                <h2 id="portal-titulo" class="titulo text-4xl mb-3">Quer a biblioteca completa?</h2>
+                <p class="text-neutral-300 text-sm leading-relaxed mb-5">
+                    O guia é um pedaço do <strong class="text-white">Portal do Atleta KF</strong>, o aplicativo da assessoria com todos os
+                    exercícios em vídeo: técnica, fortalecimento, mobilidade e rotinas passo a passo, com o seu progresso na semana.
+                    Entre na Lista VIP para saber primeiro quando abrir.
+                </p>
+                <a href="/portal-do-atleta/?origem=guias-obrigado#lista-vip" class="btn-laranja inline-flex items-center justify-center px-6 py-4 w-full sm:w-auto"
+                    data-evento="click_portal_guias">
+                    Conhecer o Portal do Atleta KF
+                </a>
+            </section>
+
+            <p class="text-center text-sm text-neutral-400 mt-10">
+                Quer um treino feito para você? <a href="/planos/?origem=guias-obrigado" class="text-karina-orange font-bold underline underline-offset-4">Conheça a assessoria online</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- FOOTER_PLACEHOLDER -->
+
+    <script>
+        if (window.lucide) lucide.createIcons();
+    </script>
+</body>
+
+</html>

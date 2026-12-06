@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <!-- Google Analytics -->
+    <script src="/js/analytics.js?v=fae96cb3"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guias de Corrida em PDF com Vídeo | Karina Franzin</title>
+    <meta name="description"
+        content="Guias curtos da treinadora e fisioterapeuta Karina Franzin, com os exercícios em vídeo: aquecimento antes da corrida, mobilidade para a corrida de rua e cuidado com a canelite. PDF no seu e-mail na hora.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Guias de corrida em PDF com vídeo | Karina Franzin">
+    <meta property="og:description"
+        content="Aquecimento, mobilidade e canelite: exercícios com dose, ordem e vídeo de cada um. PDF no e-mail na hora.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://karinafranzin.com.br/guias/">
+    <meta property="og:image" content="https://karinafranzin.com.br/assets/img/guias/og-guias.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Capas dos guias de aquecimento, mobilidade e canelite da Karina Franzin">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Karina Franzin - Assessoria de Corrida">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guias de corrida em PDF com vídeo | Karina Franzin">
+    <meta name="twitter:description" content="Aquecimento, mobilidade e canelite, com o vídeo de cada exercício.">
+    <meta name="twitter:image" content="https://karinafranzin.com.br/assets/img/guias/og-guias.jpg">
+
+    <link rel="canonical" href="https://karinafranzin.com.br/guias/">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#ff6b35">
+
+    <!-- Fontes da marca, Tailwind e ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" integrity="sha384-SZUFq9Dx112fyzY/iIBEjyd2gu3jY4XVhp+LUNXSpEMB2IEm/TOoMTNH4BHtQ6Hz" crossorigin="anonymous"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'karina-orange': '#ff6b35',
+                        'carbono': '#1a1a1a',
+                        'carbono-2': '#222222',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'barlow': ['"Barlow Condensed"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="../css/styles.css?v=2d7c5bb8">
+    <script src="/js/navbar.js?v=f9b7f707" defer></script>
+    <script src="/js/main.js?v=0c89930e" defer></script>
+    <script src="/js/guias.js?v=c438ee93" defer></script>
+
+    <style>
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: #1a1a1a;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.25);
+        }
+        .titulo { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; letter-spacing: 0.005em; }
+        .guia-card { background: #222222; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 18px; }
+        .guia-card.destaque { border: 2px solid #ff6b35; }
+        .preco { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1; }
+        .btn-laranja { background: #ff6b35; color: #ffffff; font-weight: 700; border-radius: 12px; transition: background-color .2s ease; }
+        .btn-laranja:hover { background: #e85a26; }
+        .btn-laranja:focus-visible, .btn-contorno:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+        .btn-contorno { border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; font-weight: 700; border-radius: 12px; }
+        .btn-contorno:hover { border-color: #ff6b35; }
+        .em-breve { background: rgba(255, 255, 255, 0.06); color: #a3a3a3; font-weight: 700; border-radius: 12px; cursor: not-allowed; }
+        .faq-item summary { list-style: none; cursor: pointer; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary .mais { transition: transform .2s ease; }
+        .faq-item[open] summary .mais { transform: rotate(45deg); }
+
+        /* Checkout */
+        #guia-checkout { position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.75); display: flex; align-items: flex-end; justify-content: center; }
+        #guia-checkout[hidden] { display: none; }
+        @media (min-width: 640px) { #guia-checkout { align-items: center; } }
+        .checkout-box { background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.1); width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; }
+        @media (min-width: 640px) { .checkout-box { border-radius: 20px; } }
+        .campo label { display: block; font-size: .8rem; font-weight: 600; color: #d4d4d4; margin-bottom: .35rem; }
+        .campo input { width: 100%; background: #222222; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: .8rem .9rem; color: #ffffff; font-size: 1rem; outline: none; }
+        .campo input:focus { border-color: #ff6b35; }
+        .campo input[aria-invalid="true"] { border-color: #f87171; }
+        .campo .erro { display: none; font-size: .75rem; color: #fca5a5; margin-top: .3rem; }
+        .campo input[aria-invalid="true"] + .erro { display: block; }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://karinafranzin.com.br/" },
+                    { "@type": "ListItem", "position": 2, "name": "Guias em PDF", "item": "https://karinafranzin.com.br/guias/" }
+                ]
+            },
+            {
+                "@type": "Product",
+                "name": "Guia O que fazer antes da corrida",
+                "description": "Aquecimento para corrida em 8 exercícios (ativações e educativos), com dose, ordem e o vídeo de cada exercício com a Karina Franzin. PDF.",
+                "image": "https://karinafranzin.com.br/assets/img/guias/capa-aquecimento.webp",
+                "brand": { "@type": "Brand", "name": "Karina Franzin Assessoria de Corrida" },
+                "offers": { "@type": "Offer", "price": "9.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://karinafranzin.com.br/guias/#guias" }
+            },
+            {
+                "@type": "Product",
+                "name": "Guia Mobilidade para a corrida de rua",
+                "description": "9 exercícios de mobilidade de quadril, tronco e ombros para corredores, em 3 etapas, com o vídeo de cada exercício com a Karina Franzin. PDF.",
+                "image": "https://karinafranzin.com.br/assets/img/guias/capa-mobilidade.webp",
+                "brand": { "@type": "Brand", "name": "Karina Franzin Assessoria de Corrida" },
+                "offers": { "@type": "Offer", "price": "14.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://karinafranzin.com.br/guias/#guias" }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Como eu recebo o guia?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Assim que o Pix é confirmado, o PDF chega no e-mail que você informou, com um botão para baixar. Se não encontrar, olhe também nas abas Promoções e Spam." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Preciso ter experiência na corrida?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Não. Cada exercício tem o passo a passo, a quantidade de repetições e o vídeo com a Karina mostrando o movimento. Serve para quem está começando e para quem já corre." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Funciona no celular?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sim. O guia foi feito para abrir no celular: você toca na foto de cada exercício e o vídeo abre na hora." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Posso desistir da compra?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você tem 7 dias para desistir e receber o valor de volta, como prevê o Código de Defesa do Consumidor. É só responder o e-mail da compra." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "O guia substitui uma consulta com um profissional?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Não. Os guias têm caráter informativo e educativo. Se você sente dor ou tem alguma condição de saúde, procure um profissional antes de treinar." }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+
+<body class="bg-carbono text-white font-sans antialiased">
+
+    <nav class="navbar navbar-scrolled" id="navbar">
+    <div class="navbar-container">
+        <!-- Logo / Nome -->
+        <a href="/" class="navbar-brand" aria-label="Ir ao início">
+            <img src="/assets/marca/kf-horizontal-escuro.svg" alt="Karina Franzin — Assessoria de Corrida" class="navbar-wordmark" width="200" height="40">
+        </a>
+
+        <!-- Links Desktop -->
+        <ul class="navbar-links" id="navbarLinks">
+            <li><a href="/comece-a-correr/" class="nav-link">Comece a Correr</a></li>
+            <li><a href="/#como-funciona" class="nav-link">Como Funciona</a></li>
+            <li><a href="/#prova-social" class="nav-link">Resultados</a></li>
+            <li><a href="/#sobre" class="nav-link">Minha História</a></li>
+            <li><a href="/blog/" class="nav-link">Blog</a></li>
+            <li><a href="/eventos/" class="nav-link">Eventos</a></li>
+            <li><a href="/cupons/" class="nav-link">Cupons</a></li>
+            <li><a href="/corrida-votuporanga/" class="nav-link">Votuporanga</a></li>
+            <li><a href="/area-do-atleta/" class="nav-link">Área do Atleta</a></li>
+            <li>
+                <a href="/planos/" class="nav-link nav-cta">Conhecer os Planos</a>
+            </li>
+        </ul>
+
+        <!-- Botão Hamburger (Mobile) -->
+        <button class="navbar-toggle" id="navbarToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navbarLinks">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+</nav>
+<!-- Overlay escuro ao abrir menu mobile -->
+<div class="navbar-overlay" id="navbarOverlay"></div>
+
+
+    <!-- ===== 1. ABERTURA ===== -->
+    <header class="pt-32 pb-16 md:pb-20 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <p class="text-karina-orange text-xs font-bold tracking-[0.2em] uppercase mb-5">Guias em PDF com vídeo</p>
+                <h1 class="titulo text-5xl md:text-7xl mb-6">
+                    Prepare o corpo e <span class="text-karina-orange">corra melhor</span>
+                </h1>
+                <p class="text-neutral-300 text-lg leading-relaxed mb-8 max-w-xl">
+                    Guias curtos da Karina Franzin, fisioterapeuta e campeã do pelotão geral da São Silvestre 2023.
+                    Cada exercício vem com o passo a passo, a dose certa e o vídeo da Karina mostrando o movimento.
+                    Você abre no celular, toca na foto e faz junto.
+                </p>
+                <a href="#guias" class="btn-laranja inline-flex items-center justify-center gap-2 px-8 py-4 text-base">
+                    Ver os guias
+                </a>
+                <ul class="mt-8 grid gap-3 text-sm text-neutral-300">
+                    <li class="flex items-center gap-3"><i data-lucide="mail-check" class="w-5 h-5 text-karina-orange shrink-0"></i> PDF no seu e-mail assim que o Pix é confirmado</li>
+                    <li class="flex items-center gap-3"><i data-lucide="play-circle" class="w-5 h-5 text-karina-orange shrink-0"></i> Vídeo de cada exercício, direto da foto</li>
+                    <li class="flex items-center gap-3"><i data-lucide="shield-check" class="w-5 h-5 text-karina-orange shrink-0"></i> 7 dias para desistir e receber o valor de volta</li>
+                </ul>
+            </div>
+            <div class="flex justify-center gap-4" aria-hidden="true">
+                <img src="/assets/img/guias/capa-aquecimento.webp" alt="" width="600" height="800"
+                    class="w-[46%] max-w-[240px] rounded-xl border border-white/10 rotate-[-3deg] mt-8" loading="eager" decoding="async">
+                <img src="/assets/img/guias/capa-mobilidade.webp" alt="" width="600" height="800"
+                    class="w-[46%] max-w-[240px] rounded-xl border border-white/10 rotate-[3deg]" loading="eager" decoding="async">
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== 2. GUIAS ===== -->
+    <section id="guias" class="py-16 md:py-20 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-10 max-w-2xl">
+                <h2 class="titulo text-4xl md:text-5xl mb-3">Escolha o seu guia</h2>
+                <p class="text-neutral-400">Pagamento por Pix. O guia é seu: baixe quantas vezes quiser.</p>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-3">
+
+                <!-- Aquecimento -->
+                <article class="guia-card p-6 flex flex-col">
+                    <img src="/assets/img/guias/capa-aquecimento.webp" alt="Capa do guia O que fazer antes da corrida"
+                        width="600" height="800" class="w-full max-w-[220px] mx-auto md:max-w-none rounded-lg mb-5" loading="lazy" decoding="async">
+                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Aquecimento</p>
+                    <h3 class="titulo text-3xl mb-3">O que fazer antes da corrida</h3>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-4">
+                        8 exercícios para chegar ao treino ou à largada com o corpo pronto: 4 ativações para soltar quadril e pernas
+                        e 4 educativos para uma passada mais eficiente. Termina com a sua rotina montada, na ordem certa.
+                    </p>
+                    <ul class="text-sm text-neutral-400 space-y-1.5 mb-6">
+                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> 6 páginas, 8 vídeos</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> Dose de cada exercício</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> Serve antes do treino e da prova</li>
+                    </ul>
+                    <div class="mt-auto">
+                        <p class="preco mb-4">R$ 9,90</p>
+                        <button type="button" class="btn-laranja w-full py-4" data-guia-key="ebook_aquecimento"
+                            data-guia-name="Guia O que fazer antes da corrida" data-guia-price="9.90">
+                            Quero este guia
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Mobilidade -->
+                <article class="guia-card p-6 flex flex-col">
+                    <img src="/assets/img/guias/capa-mobilidade.webp" alt="Capa do guia Mobilidade para a corrida de rua"
+                        width="600" height="800" class="w-full max-w-[220px] mx-auto md:max-w-none rounded-lg mb-5" loading="lazy" decoding="async">
+                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Mobilidade</p>
+                    <h3 class="titulo text-3xl mb-3">Mobilidade para a corrida de rua</h3>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-4">
+                        9 exercícios em 3 etapas: quadril semiajoelhado, quadril sentado e tronco e ombros. Para soltar o que trava
+                        a passada e manter a postura até o fim do treino.
+                    </p>
+                    <ul class="text-sm text-neutral-400 space-y-1.5 mb-6">
+                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> 9 páginas, 9 vídeos</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> Rotina pronta, passo a passo</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> Indica o que dá para fazer em pé, no local da prova</li>
+                    </ul>
+                    <div class="mt-auto">
+                        <p class="preco mb-4">R$ 14,90</p>
+                        <button type="button" class="btn-laranja w-full py-4" data-guia-key="ebook_mobilidade"
+                            data-guia-name="Guia Mobilidade para a corrida de rua" data-guia-price="14.90">
+                            Quero este guia
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Canelite (em breve) -->
+                <article class="guia-card p-6 flex flex-col">
+                    <img src="/assets/img/guias/capa-canelite.webp" alt="Capa do guia Canelite: cuide das suas canelas"
+                        width="600" height="800" class="w-full max-w-[220px] mx-auto md:max-w-none rounded-lg mb-5 opacity-70" loading="lazy" decoding="async">
+                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Canelite · Em breve</p>
+                    <h3 class="titulo text-3xl mb-3">Canelite: cuide das suas canelas</h3>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-4">
+                        5 exercícios para fortalecer o tibial anterior e a panturrilha, os músculos que ajudam a absorver o impacto
+                        da corrida. Com orientação de quando reduzir o treino e procurar um profissional.
+                    </p>
+                    <ul class="text-sm text-neutral-400 space-y-1.5 mb-6">
+                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> 8 páginas, 5 vídeos</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> Rotina para 2 a 3 vezes por semana</li>
+                    </ul>
+                    <div class="mt-auto">
+                        <p class="preco mb-4 text-neutral-400">R$ 14,90</p>
+                        <span class="em-breve w-full py-4 block text-center" aria-disabled="true">Em breve</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Kit (em breve: abre junto com o guia de canelite) -->
+            <div class="guia-card destaque mt-6 p-6 md:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+                <div>
+                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Kit Preparação para a Corrida · Em breve</p>
+                    <h3 class="titulo text-3xl md:text-4xl mb-2">Os três guias por R$ 24,90</h3>
+                    <p class="text-neutral-300 text-sm leading-relaxed max-w-2xl">
+                        Aquecimento, mobilidade e canelite juntos: um pequeno programa de preparação para correr com mais
+                        segurança. Separados, os três somam R$ 39,70. O kit abre junto com o guia de canelite.
+                    </p>
+                </div>
+                <div class="md:text-right">
+                    <p class="text-neutral-400 text-sm line-through">R$ 39,70</p>
+                    <p class="preco mb-3 text-neutral-400">R$ 24,90</p>
+                    <span class="em-breve px-8 py-4 inline-block text-center" aria-disabled="true">Em breve</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3. POR DENTRO ===== -->
+    <section class="py-16 md:py-20 bg-carbono-2 border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="titulo text-4xl md:text-5xl mb-3">Veja por dentro</h2>
+            <p class="text-neutral-400 mb-10 max-w-2xl">Cada exercício tem foto, como fazer, por que fazer e a dose. Toque na foto e o vídeo abre.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <figure>
+                    <img src="/assets/img/guias/aquecimento-ativacoes.webp" alt="Página de ativações do guia de aquecimento"
+                        width="600" height="800" class="w-full rounded-lg border border-white/10" loading="lazy" decoding="async">
+                    <figcaption class="text-xs text-neutral-400 mt-2">Aquecimento: ativações</figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/img/guias/aquecimento-rotina.webp" alt="Página Monte seu aquecimento, com a rotina em ordem"
+                        width="600" height="800" class="w-full rounded-lg border border-white/10" loading="lazy" decoding="async">
+                    <figcaption class="text-xs text-neutral-400 mt-2">Aquecimento: sua rotina</figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/img/guias/mobilidade-quadril.webp" alt="Página de exercícios de quadril do guia de mobilidade"
+                        width="600" height="800" class="w-full rounded-lg border border-white/10" loading="lazy" decoding="async">
+                    <figcaption class="text-xs text-neutral-400 mt-2">Mobilidade: quadril</figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/img/guias/mobilidade-rotina.webp" alt="Página Monte sua rotina do guia de mobilidade"
+                        width="600" height="800" class="w-full rounded-lg border border-white/10" loading="lazy" decoding="async">
+                    <figcaption class="text-xs text-neutral-400 mt-2">Mobilidade: sua rotina</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4. COMO FUNCIONA ===== -->
+    <section class="py-16 md:py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="titulo text-4xl md:text-5xl mb-10">Como funciona</h2>
+            <ol class="grid gap-6 md:grid-cols-3">
+                <li class="guia-card p-6">
+                    <p class="titulo text-5xl text-karina-orange mb-3">1</p>
+                    <h3 class="font-bold text-lg mb-2">Escolha e pague por Pix</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Informe nome, e-mail, WhatsApp e CPF e pague com o QR Code ou o código copia e cola.</p>
+                </li>
+                <li class="guia-card p-6">
+                    <p class="titulo text-5xl text-karina-orange mb-3">2</p>
+                    <h3 class="font-bold text-lg mb-2">Receba no e-mail</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Com o Pix confirmado, o PDF chega no seu e-mail em poucos minutos, com o botão para baixar.</p>
+                </li>
+                <li class="guia-card p-6">
+                    <p class="titulo text-5xl text-karina-orange mb-3">3</p>
+                    <h3 class="font-bold text-lg mb-2">Abra no celular e faça junto</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Toque na foto de cada exercício para ver o vídeo e siga a rotina da última página.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===== 5. QUEM É A KARINA ===== -->
+    <section class="py-16 md:py-20 bg-carbono-2 border-y border-white/10">
+        <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-[280px_1fr] gap-10 items-center">
+            <img src="/assets/img/karina-profile.jpg" alt="Karina Franzin, treinadora de corrida e fisioterapeuta"
+                width="560" height="700" class="w-full max-w-[280px] rounded-2xl object-cover aspect-[4/5]" loading="lazy" decoding="async">
+            <div>
+                <p class="text-karina-orange text-xs font-bold tracking-[0.2em] uppercase mb-3">Quem preparou os guias</p>
+                <h2 class="titulo text-4xl md:text-5xl mb-4">Karina Franzin</h2>
+                <p class="text-neutral-300 leading-relaxed mb-4">
+                    Treinadora de corrida, fisioterapeuta e educadora física. Campeã do pelotão geral da São Silvestre 2023
+                    e da Meia Maratona de Brasília Elite 2022.
+                </p>
+                <p class="text-neutral-400 leading-relaxed">
+                    Os exercícios dos guias são os mesmos que os alunos da assessoria usam, com o olhar de quem cuida do corpo
+                    para correr por muitos anos.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 6. PERGUNTAS ===== -->
+    <section class="py-16 md:py-20">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="titulo text-4xl md:text-5xl mb-8">Perguntas frequentes</h2>
+            <div class="space-y-3">
+                <details class="faq-item guia-card p-5">
+                    <summary class="flex justify-between items-center gap-4 font-bold">Como eu recebo o guia? <span class="mais text-karina-orange text-2xl leading-none">+</span></summary>
+                    <p class="text-neutral-400 text-sm leading-relaxed mt-3">Assim que o Pix é confirmado, o PDF chega no e-mail que você informou, com um botão para baixar. Se não encontrar, olhe também nas abas Promoções e Spam.</p>
+                </details>
+                <details class="faq-item guia-card p-5">
+                    <summary class="flex justify-between items-center gap-4 font-bold">Preciso ter experiência na corrida? <span class="mais text-karina-orange text-2xl leading-none">+</span></summary>
+                    <p class="text-neutral-400 text-sm leading-relaxed mt-3">Não. Cada exercício tem o passo a passo, a quantidade de repetições e o vídeo mostrando o movimento. Serve para quem está começando e para quem já corre.</p>
+                </details>
+                <details class="faq-item guia-card p-5">
+                    <summary class="flex justify-between items-center gap-4 font-bold">Funciona no celular? <span class="mais text-karina-orange text-2xl leading-none">+</span></summary>
+                    <p class="text-neutral-400 text-sm leading-relaxed mt-3">Sim. O guia foi feito para abrir no celular: você toca na foto de cada exercício e o vídeo abre na hora.</p>
+                </details>
+                <details class="faq-item guia-card p-5">
+                    <summary class="flex justify-between items-center gap-4 font-bold">Posso pagar com cartão? <span class="mais text-karina-orange text-2xl leading-none">+</span></summary>
+                    <p class="text-neutral-400 text-sm leading-relaxed mt-3">Por enquanto, os guias são vendidos só por Pix, que confirma na hora e libera o PDF mais rápido.</p>
+                </details>
+                <details class="faq-item guia-card p-5">
+                    <summary class="flex justify-between items-center gap-4 font-bold">Posso desistir da compra? <span class="mais text-karina-orange text-2xl leading-none">+</span></summary>
+                    <p class="text-neutral-400 text-sm leading-relaxed mt-3">Sim. Você tem 7 dias para desistir e receber o valor de volta, como prevê o Código de Defesa do Consumidor. É só responder o e-mail da compra.</p>
+                </details>
+                <details class="faq-item guia-card p-5">
+                    <summary class="flex justify-between items-center gap-4 font-bold">O guia substitui uma consulta com um profissional? <span class="mais text-karina-orange text-2xl leading-none">+</span></summary>
+                    <p class="text-neutral-400 text-sm leading-relaxed mt-3">Não. Os guias têm caráter informativo e educativo. Se você sente dor ou tem alguma condição de saúde, procure um profissional antes de treinar.</p>
+                </details>
+            </div>
+
+            <div class="mt-14 border-t border-white/10 pt-10 text-center">
+                <p class="text-neutral-300 mb-2">Quer um treino feito para você, com acompanhamento da Karina?</p>
+                <a href="/planos/?origem=guias" class="text-karina-orange font-bold underline underline-offset-4 hover:no-underline">Conheça a assessoria online</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CHECKOUT (Pix) ===== -->
+    <div id="guia-checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-titulo" hidden>
+        <div class="checkout-box p-6">
+            <div class="flex justify-between items-start gap-4 mb-5">
+                <div>
+                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-1">Pagamento por Pix</p>
+                    <h2 id="checkout-titulo" class="font-bold text-lg leading-snug" data-checkout-nome></h2>
+                    <p class="titulo text-3xl mt-1" data-checkout-preco></p>
+                </div>
+                <button type="button" class="text-neutral-400 hover:text-white p-1" data-checkout-fechar aria-label="Fechar">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Etapa 1: dados -->
+            <form id="checkout-form" novalidate data-etapa="dados">
+                <div class="space-y-4">
+                    <div class="campo">
+                        <label for="ck-nome">Nome completo</label>
+                        <input id="ck-nome" name="nome" type="text" autocomplete="name" required maxlength="120">
+                        <p class="erro">Informe seu nome completo.</p>
+                    </div>
+                    <div class="campo">
+                        <label for="ck-email">E-mail (o guia chega aqui)</label>
+                        <input id="ck-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160">
+                        <p class="erro">Informe um e-mail válido.</p>
+                    </div>
+                    <div class="campo">
+                        <label for="ck-email2">Confirme o e-mail</label>
+                        <input id="ck-email2" name="email2" type="email" autocomplete="email" inputmode="email" required maxlength="160">
+                        <p class="erro">Os dois e-mails precisam ser iguais.</p>
+                    </div>
+                    <div class="campo">
+                        <label for="ck-whats">WhatsApp</label>
+                        <input id="ck-whats" name="whats" type="tel" autocomplete="tel-national" inputmode="numeric" required placeholder="(17) 99999-9999">
+                        <p class="erro">Informe o WhatsApp com DDD.</p>
+                    </div>
+                    <div class="campo">
+                        <label for="ck-cpf">CPF</label>
+                        <input id="ck-cpf" name="cpf" type="text" inputmode="numeric" required placeholder="000.000.000-00">
+                        <p class="erro">CPF inválido. Confira os números.</p>
+                    </div>
+                </div>
+                <p class="text-red-300 text-sm mt-4 hidden" data-checkout-erro role="alert"></p>
+                <button type="submit" class="btn-laranja w-full py-4 mt-5 flex items-center justify-center gap-2" data-checkout-enviar>
+                    <i data-lucide="qr-code" class="w-5 h-5"></i> Gerar Pix
+                </button>
+                <p class="text-xs text-neutral-400 mt-4 leading-relaxed">
+                    Usamos seus dados só para emitir o Pix, enviar o guia e falar com você sobre a compra.
+                    <a href="/planos/privacidade.html" class="underline">Política de privacidade</a>.
+                </p>
+            </form>
+
+            <!-- Etapa 2: Pix -->
+            <div data-etapa="pix" hidden>
+                <p class="text-neutral-300 text-sm mb-4">Abra o app do seu banco, escolha pagar com Pix e escaneie o QR Code ou cole o código.</p>
+                <div class="bg-white rounded-xl p-3 w-56 h-56 mx-auto mb-4">
+                    <div data-checkout-qr class="w-full h-full"></div>
+                </div>
+                <div class="campo">
+                    <label for="ck-copia">Pix copia e cola</label>
+                    <input id="ck-copia" type="text" readonly class="text-xs" data-checkout-copia>
+                </div>
+                <button type="button" class="btn-contorno w-full py-3 mt-3 flex items-center justify-center gap-2" data-checkout-copiar>
+                    <i data-lucide="copy" class="w-4 h-4"></i> <span>Copiar código</span>
+                </button>
+                <p class="flex items-center justify-center gap-2 text-sm text-neutral-400 mt-5" role="status">
+                    <i data-lucide="loader-circle" class="w-4 h-4 animate-spin text-karina-orange"></i>
+                    Aguardando o pagamento. Esta tela atualiza sozinha.
+                </p>
+            </div>
+
+            <!-- Já tem o guia -->
+            <div data-etapa="ja-tem" hidden>
+                <div class="flex items-start gap-3 bg-carbono-2 border border-white/10 rounded-xl p-4">
+                    <i data-lucide="mail-check" class="w-6 h-6 text-karina-orange shrink-0"></i>
+                    <p class="text-sm text-neutral-300" data-checkout-ja-tem-msg></p>
+                </div>
+                <button type="button" class="btn-laranja w-full py-4 mt-5" data-checkout-fechar>Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/blog/" rel="noopener">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    Blog
+                </a>
+                <a href="/percursos/" data-gtag-event="click_estrategia_de_prova" data-gtag-category="footer">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M3 20l5-9 4 5 3-4 6 8z"/>
+                    </svg>
+                    Percursos de corrida
+                </a>
+                <a href="https://www.instagram.com/karina_franzin/" target="_blank" rel="noopener noreferrer">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0 3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    Instagram
+                </a>
+                <a href="https://www.strava.com/athletes/158868084" target="_blank" rel="noopener noreferrer">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
+                    </svg>
+                    Strava
+                </a>
+                <a href="https://wa.me/5517996566908?text=Ol%C3%A1%2C%20Karina%21%20Vim%20pelo%20seu%20site%20e%20quero%20come%C3%A7ar%20uma%20assessoria%20de%20corrida.%20Pode%20me%20explicar%20como%20funciona%3F" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    WhatsApp
+                </a>
+                <a href="https://karinafranzin.treinus.com.br/" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="treinus-link"
+                   data-gtag-event="click_treinus"
+                   data-gtag-category="footer">
+                    <img src="/assets/icons/treinus.png" alt="Treinus" width="24" height="24" class="treinus-icon">
+                    Treinus
+                </a>
+            </div>
+            
+            <div class="footer-preferred-source">
+                <a href="https://www.google.com/preferences/source?q=karinafranzin.com.br" target="_blank" rel="noopener noreferrer" aria-label="Adicionar Karina Franzin como fonte preferida no Google">
+                    <img src="/assets/img/preferred-source/google_preferred_source_badge_dark_PT-BR.png"
+                         srcset="/assets/img/preferred-source/google_preferred_source_badge_dark_PT-BR.png 1x, /assets/img/preferred-source/google_preferred_source_badge_dark_PT-BR@2x.png 2x"
+                         alt="Adicionar como fonte preferida no Google" loading="lazy">
+                </a>
+            </div>
+
+            <div class="footer-copy">
+                <p>&copy; 2026 Karina Franzin - Todos os direitos reservados</p>
+                <p class="footer-legal"><a href="/planos/privacidade.html#cookies" data-cookie-prefs>Preferências de cookies</a> · <a href="/planos/privacidade.html">Política de Privacidade</a></p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+    <script>
+        if (window.lucide) lucide.createIcons();
+    </script>
+</body>
+
+</html>

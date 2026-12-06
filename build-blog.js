@@ -666,6 +666,20 @@ async function build() {
             }
         }
 
+        // 3.3 Guias em PDF (guias/index.html e guias/obrigado.html) - escura
+        // Venda dos guias por Pix (js/guias.js); o PDF é entregue por e-mail pelo backend.
+        const guiasDir = path.join(__dirname, 'guias');
+        if (fs.existsSync(guiasDir)) {
+            for (const file of fs.readdirSync(guiasDir)) {
+                if (!file.endsWith('.template.html')) continue;
+                const outputName = file.replace('.template.html', '.html');
+                let htmlGuias = fs.readFileSync(path.join(guiasDir, file), 'utf8');
+                htmlGuias = compilePageComponents(htmlGuias, false);
+                fs.writeFileSync(path.join(guiasDir, outputName), htmlGuias, 'utf8');
+                console.log(`💾 Página guias/${outputName} compilada com sucesso.`);
+            }
+        }
+
         // 4. Compilar subpáginas de eventos individuais dinamicamente
         console.log('\n📅 Compilando subpáginas de eventos...');
         const subEventosDir = path.join(__dirname, 'eventos');
@@ -758,6 +772,12 @@ async function build() {
         <lastmod>${hoje}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://karinafranzin.com.br/guias/</loc>
+        <lastmod>${hoje}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://karinafranzin.com.br/area-do-atleta/</loc>
