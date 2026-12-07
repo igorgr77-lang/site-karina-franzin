@@ -155,7 +155,9 @@
                 email: fields.email.value.trim().toLowerCase(),
                 phone: digits(fields.whats.value),
                 cpf: digits(fields.cpf.value),
-                productKey: current.key
+                productKey: current.key,
+                // De onde a pessoa veio (guardado por js/navbar.js); o sistema limpa e mostra no painel
+                origin: typeof window.kfOrigem === 'function' ? window.kfOrigem() : undefined
             })
         })
             .then(function (res) {

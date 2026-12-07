@@ -7,6 +7,67 @@ if (typeof window.gtag !== 'function') {
 }
 
 // ============================================
+// ORIGEM DA VISITA (de onde vêm as vendas dos guias)
+// Guarda, só enquanto a aba estiver aberta (sessionStorage), de onde a pessoa chegou:
+//   1) utm_source / utm_medium / utm_campaign do link (ou ?origem=...), 2) o site de onde veio, 3) direto.
+// O link de divulgação da visita atual vence o que estava guardado. Nenhum pedido é feito à rede aqui:
+// o checkout (js/guias.js) lê window.kfOrigem() e envia junto com o pedido do Pix.
+// Não guarda dado pessoal. Painel: Central de Comando > Guias em PDF.
+// ============================================
+(function () {
+    var KEY = 'kf_origem_v1';
+
+    function clean(value) {
+        return String(value || '').trim().slice(0, 60);
+    }
+
+    function read() {
+        try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+    }
+
+    function write(origin) {
+        try { sessionStorage.setItem(KEY, JSON.stringify(origin)); } catch (e) { /* navegação privada: segue sem guardar */ }
+    }
+
+    // Domínio de onde a pessoa veio; vazio se veio do próprio site ou sem origem
+    function externalReferrerHost() {
+        try {
+            if (!document.referrer) return '';
+            var host = new URL(document.referrer).hostname.replace(/^www\./, '');
+            var mine = location.hostname.replace(/^www\./, '');
+            return host && host !== mine ? host : '';
+        } catch (e) { return ''; }
+    }
+
+    function capture() {
+        var params = new URLSearchParams(location.search);
+        var source = clean(params.get('utm_source') || params.get('origem'));
+        var stored = read();
+
+        if (source) {
+            write({
+                source: source,
+                medium: clean(params.get('utm_medium')),
+                campaign: clean(params.get('utm_campaign')),
+                referrer: externalReferrerHost(),
+                landing: location.pathname
+            });
+            return;
+        }
+        if (stored && (stored.source || stored.referrer)) return;
+
+        var referrer = externalReferrerHost();
+        if (referrer || !stored) {
+            write({ source: '', medium: '', campaign: '', referrer: referrer, landing: location.pathname });
+        }
+    }
+
+    capture();
+
+    window.kfOrigem = function () { return read() || {}; };
+})();
+
+// ============================================
 // NAVBAR SYSTEM (COMPARTILHADO E ACESSÍVEL)
 // ============================================
 (function () {
