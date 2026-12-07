@@ -81,6 +81,11 @@
             border-bottom: 1px solid rgba(255, 107, 53, 0.2);
             box-shadow: 0 2px 20px rgba(0,0,0,0.5);
         }
+        /* Barra fixa de compra no celular: o botão do WhatsApp sobe para não ficar em cima dela */
+        @media (max-width: 1023px) {
+            .whatsapp-float { transition: bottom 0.3s ease-out; }
+            body.barra-compra-on .whatsapp-float { bottom: calc(88px + env(safe-area-inset-bottom)); }
+        }
     </style>
 
     <!-- Schema.org Product & WebPage Structured Data -->
@@ -191,6 +196,7 @@
     <!-- Lista VIP (público) e oferta de lançamento (quem chega pelo final de um guia) -->
     <script src="/js/waitlist.js?v=020b21d3" defer></script>
     <script src="/js/portal-oferta.js?v=e4a23bb2" defer></script>
+    <script src="/js/portal-barra.js?v=5e5823f3" defer></script>
 
     <!-- SDK Efí Bank (tokenização do cartão) -->
     <script src="https://cdn.jsdelivr.net/npm/payment-token-efi@3.5.0/dist/payment-token-efi-umd.min.js" integrity="sha384-GQKHIxjxtj1krOaJgm1KW5YlVHD0SEHP71lKggvYu6kJA1wIUSiKwGc4Dxauucvw" crossorigin="anonymous"></script>
@@ -267,12 +273,12 @@
                         Tenha acesso a vídeos de técnica, fortalecimento, mobilidade e preparação para correr melhor, com mais segurança e performance.
                     </p>
                     
-                    <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <div data-barra-depois class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                         <a href="#lista-vip" data-origem="publico" class="group inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-all duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.4)] hover:-translate-y-0.5">
                             Quero entrar na Lista VIP
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
-                        <a href="#oferta-guia" data-origem="guia" class="hidden group inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-all duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.4)] hover:-translate-y-0.5">
+                        <a href="#oferta-guia" onclick="openCheckout('portal_atleta'); return false;" data-origem="guia" class="hidden group inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-all duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.4)] hover:-translate-y-0.5">
                             Garantir meu acesso por R$ 47,99
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
@@ -406,6 +412,14 @@
                     <p class="text-gray-400 text-sm leading-relaxed">Buscar dicas avulsas na internet que muitas vezes não conversam e confundem o seu progresso.</p>
                 </div>
             </div>
+
+            <!-- CTA do bloco: Lista VIP (público) ou compra (venda aberta / quem tem guia), trocado por js/portal-oferta.js -->
+            <div class="mt-12 text-center">
+                <a href="#lista-vip" data-origem="publico" class="inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Quero entrar na Lista VIP</a>
+                <button type="button" onclick="openCheckout('portal_atleta')" data-origem="guia" class="hidden inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Garantir meu acesso por R$&nbsp;47,99</button>
+                <p data-origem="publico" class="text-xs text-gray-400 mt-3">Inscrição gratuita, com aviso antes de todo mundo</p>
+                <p data-origem="guia" class="hidden text-xs text-gray-400 mt-3">Compra única · Pix ou cartão · 7 dias de garantia</p>
+            </div>
         </div>
     </section>
 
@@ -482,6 +496,14 @@
                     </ul>
                 </div>
             </div>
+
+            <!-- CTA do bloco: Lista VIP (público) ou compra (venda aberta / quem tem guia), trocado por js/portal-oferta.js -->
+            <div class="mt-12 text-center">
+                <a href="#lista-vip" data-origem="publico" class="inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Quero entrar na Lista VIP</a>
+                <button type="button" onclick="openCheckout('portal_atleta')" data-origem="guia" class="hidden inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Garantir meu acesso por R$&nbsp;47,99</button>
+                <p data-origem="publico" class="text-xs text-gray-400 mt-3">Inscrição gratuita, com aviso antes de todo mundo</p>
+                <p data-origem="guia" class="hidden text-xs text-gray-400 mt-3">Compra única · Pix ou cartão · 7 dias de garantia</p>
+            </div>
         </div>
     </section>
 
@@ -535,6 +557,14 @@
                     <h3 class="text-lg font-bold text-white font-display">Evolua com Segurança</h3>
                     <p class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Execute os movimentos guiados com a postura ideal e potencialize seus treinos.</p>
                 </div>
+            </div>
+
+            <!-- CTA do bloco: Lista VIP (público) ou compra (venda aberta / quem tem guia), trocado por js/portal-oferta.js -->
+            <div class="mt-12 text-center">
+                <a href="#lista-vip" data-origem="publico" class="inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Quero entrar na Lista VIP</a>
+                <button type="button" onclick="openCheckout('portal_atleta')" data-origem="guia" class="hidden inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Garantir meu acesso por R$&nbsp;47,99</button>
+                <p data-origem="publico" class="text-xs text-gray-400 mt-3">Inscrição gratuita, com aviso antes de todo mundo</p>
+                <p data-origem="guia" class="hidden text-xs text-gray-400 mt-3">Compra única · Pix ou cartão · 7 dias de garantia</p>
             </div>
         </div>
     </section>
@@ -606,6 +636,14 @@
                     </div>
                 </div>
             </div>
+
+            <!-- CTA do bloco: Lista VIP (público) ou compra (venda aberta / quem tem guia), trocado por js/portal-oferta.js -->
+            <div class="mt-12 text-center">
+                <a href="#lista-vip" data-origem="publico" class="inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Quero entrar na Lista VIP</a>
+                <button type="button" onclick="openCheckout('portal_atleta')" data-origem="guia" class="hidden inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Garantir meu acesso por R$&nbsp;47,99</button>
+                <p data-origem="publico" class="text-xs text-gray-400 mt-3">Inscrição gratuita, com aviso antes de todo mundo</p>
+                <p data-origem="guia" class="hidden text-xs text-gray-400 mt-3">Compra única · Pix ou cartão · 7 dias de garantia</p>
+            </div>
         </div>
     </section>
 
@@ -645,6 +683,14 @@
                         O <strong>Portal do Atleta KF</strong> é o compilado visual desse método. Desenvolvi cada tutorial em vídeo para que você execute de forma perfeita a técnica de educativos, a ativação articular e os exercícios de força que eu mesma aplico nos meus atletas todos os dias.
                     </p>
                 </div>
+            </div>
+
+            <!-- CTA do bloco: Lista VIP (público) ou compra (venda aberta / quem tem guia), trocado por js/portal-oferta.js -->
+            <div class="mt-12 text-center">
+                <a href="#lista-vip" data-origem="publico" class="inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Quero entrar na Lista VIP</a>
+                <button type="button" onclick="openCheckout('portal_atleta')" data-origem="guia" class="hidden inline-flex w-full sm:w-auto items-center justify-center bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Garantir meu acesso por R$&nbsp;47,99</button>
+                <p data-origem="publico" class="text-xs text-gray-400 mt-3">Inscrição gratuita, com aviso antes de todo mundo</p>
+                <p data-origem="guia" class="hidden text-xs text-gray-400 mt-3">Compra única · Pix ou cartão · 7 dias de garantia</p>
             </div>
         </div>
     </section>
@@ -730,7 +776,7 @@
     </section>
 
     <!-- ===== SECTION 9: LISTA VIP (público). Quem chega pelo final de um guia vê a oferta de lançamento no lugar (js/portal-oferta.js) ===== -->
-    <section id="lista-vip" data-origem="publico" class="py-20 bg-dark-bg border-b border-white/5 relative scroll-mt-24">
+    <section data-barra-some id="lista-vip" data-origem="publico" class="py-20 bg-dark-bg border-b border-white/5 relative scroll-mt-24">
         <!-- âncoras antigas, para links já compartilhados continuarem funcionando -->
         <span id="lista-de-espera" class="absolute -top-24" aria-hidden="true"></span>
         <span id="oferta" class="absolute -top-24" aria-hidden="true"></span>
@@ -800,7 +846,7 @@
     </section>
 
     <!-- ===== SECTION 9B: OFERTA DE LANÇAMENTO (só para quem chega pelo final de um guia; js/portal-oferta.js) ===== -->
-    <section id="oferta-guia" data-origem="guia" class="hidden py-20 bg-dark-bg border-b border-white/5 relative scroll-mt-24">
+    <section data-barra-some id="oferta-guia" data-origem="guia" class="hidden py-20 bg-dark-bg border-b border-white/5 relative scroll-mt-24">
         <span id="oferta" class="absolute -top-24" aria-hidden="true"></span>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-karina-orange/10 rounded-full blur-[100px] pointer-events-none"></div>
 
@@ -944,7 +990,7 @@
     </section>
 
     <!-- ===== SECTION 11: CTA FINAL ===== -->
-    <section class="py-24 bg-dark-bg text-center relative overflow-hidden border-t border-white/5">
+    <section data-barra-some class="py-24 bg-dark-bg text-center relative overflow-hidden border-t border-white/5">
         <!-- Background Glow -->
         <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-karina-orange/15 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -964,13 +1010,29 @@
                     Quero entrar na Lista VIP
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </a>
-                <a href="#oferta-guia" data-origem="guia" class="hidden inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-xs transition duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.35)]">
+                <a href="#oferta-guia" onclick="openCheckout('portal_atleta'); return false;" data-origem="guia" class="hidden inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-xs transition duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.35)]">
                     Garantir meu acesso por R$ 47,99
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </a>
             </div>
         </div>
     </section>
+
+    <!-- ===== BARRA FIXA DE COMPRA (celular): aparece depois do botão do topo e some perto da oferta (js/portal-barra.js) ===== -->
+    <div id="barra-compra" class="lg:hidden fixed inset-x-0 bottom-0 z-[990] bg-[#141414] border-t border-white/10 px-4 pt-3 translate-y-full transition-transform duration-300 ease-out" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));" aria-hidden="true" inert>
+        <div class="flex items-center gap-3 max-w-md mx-auto">
+            <div data-origem="guia" class="hidden flex-1 min-w-0">
+                <p class="font-display font-bold text-white text-xl leading-none">R$ 47,99</p>
+                <p class="text-[11px] text-gray-400 mt-1">7 dias de garantia</p>
+            </div>
+            <div data-origem="publico" class="flex-1 min-w-0">
+                <p class="font-display font-bold text-white text-lg leading-none uppercase">Lista VIP</p>
+                <p class="text-[11px] text-gray-400 mt-1">Inscrição gratuita</p>
+            </div>
+            <button type="button" onclick="openCheckout('portal_atleta')" data-origem="guia" class="hidden shrink-0 bg-karina-orange hover:bg-[#e0531f] text-white px-5 py-3 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Garantir acesso</button>
+            <a href="#lista-vip" data-origem="publico" class="shrink-0 bg-karina-orange hover:bg-[#e0531f] text-white px-5 py-3 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-colors duration-300">Entrar na lista</a>
+        </div>
+    </div>
 
     <!-- ===== MODAL DE CHECKOUT TRANSPARENTE ===== -->
     <div id="checkout-modal" class="fixed inset-0 z-[2000] overflow-y-auto hidden">
