@@ -89,6 +89,20 @@ ok(/origin:\s*typeof window\.kfOrigem === 'function'/.test(guias), "js/guias.js 
 const checkout = fs.readFileSync(path.join(ROOT, "js", "checkout.js"), "utf8");
 ok((checkout.match(/origin:\s*typeof window\.kfOrigem === 'function'/g) || []).length === 2, "js/checkout.js envia origin no Pix e no cartão");
 
+// 12c. Página do Portal: a oferta de lançamento só aparece para quem chegou pelo final de um guia
+const ofertaJs = fs.readFileSync(path.join(ROOT, "js", "portal-oferta.js"), "utf8");
+function paginaPortal(url) {
+  const d = new JSDOM('<!doctype html><body><section id="lista-vip" data-origem="publico"></section><section id="oferta-guia" data-origem="guia" class="hidden"></section></body>', { url, runScripts: "outside-only" });
+  d.window.eval(navbar);
+  d.window.eval(ofertaJs);
+  const vis = (id) => !d.window.document.getElementById(id).classList.contains("hidden");
+  return { vip: vis("lista-vip"), oferta: vis("oferta-guia") };
+}
+igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/?utm_source=guia-canelite&utm_medium=ebook"), { vip: false, oferta: true }, "vindo do guia: mostra a oferta e esconde a Lista VIP");
+igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/?utm_source=guia-aquecimento"), { vip: false, oferta: true }, "utm_source guia-* basta");
+igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/"), { vip: true, oferta: false }, "acesso direto: só a Lista VIP");
+igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/?utm_source=instagram&utm_medium=story"), { vip: true, oferta: false }, "outra origem: só a Lista VIP");
+
 // 13. Nenhum pedido de rede no registro da origem
 const bloco = navbar.slice(navbar.indexOf("ORIGEM DA VISITA"), navbar.indexOf("NAVBAR SYSTEM"));
 ok(!/fetch\(|XMLHttpRequest|sendBeacon|new Image\(/.test(bloco), "o registro de origem não faz pedido à rede");

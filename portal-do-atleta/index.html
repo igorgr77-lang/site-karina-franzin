@@ -19,7 +19,7 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:url" content="https://karinafranzin.com.br/portal-do-atleta/">
     <meta property="og:title" content="Portal do Atleta KF: Lista VIP de lançamento">
-    <meta property="og:description" content="Vídeos de técnica, fortalecimento e mobilidade com a Karina Franzin. Entre na Lista VIP e garanta o preço de lançamento.">
+    <meta property="og:description" content="Vídeos de técnica, fortalecimento e mobilidade com a Karina Franzin. Entre na Lista VIP e seja avisado no próximo lançamento.">
     <meta property="og:image" content="https://karinafranzin.com.br/assets/img/Portal-atleta-fk/og-portal-do-atleta-vip.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
     <meta property="og:image:alt" content="Lista VIP do Portal do Atleta KF: telas do aplicativo de vídeos de corrida">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Portal do Atleta KF: Lista VIP de lançamento">
-    <meta name="twitter:description" content="Vídeos de técnica, fortalecimento e mobilidade com a Karina Franzin. Entre na Lista VIP e garanta o preço de lançamento.">
+    <meta name="twitter:description" content="Vídeos de técnica, fortalecimento e mobilidade com a Karina Franzin. Entre na Lista VIP e seja avisado no próximo lançamento.">
     <meta name="twitter:image" content="https://karinafranzin.com.br/assets/img/Portal-atleta-fk/og-portal-do-atleta-vip.jpg">
 
     <!-- Favicons -->
@@ -120,20 +120,6 @@
                 "brand": {
                     "@type": "Brand",
                     "name": "Karina Franzin Assessoria Esportiva"
-                },
-                "offers": {
-                    "@type": "Offer",
-                    "price": "47.99",
-                    "priceCurrency": "BRL",
-                    "priceValidUntil": "2027-12-31",
-                    "availability": "https://schema.org/PreOrder",
-                    "url": "https://karinafranzin.com.br/portal-do-atleta/",
-                    "hasMerchantReturnPolicy": {
-                        "@type": "MerchantReturnPolicy",
-                        "applicableCountry": "BR",
-                        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                        "merchantReturnDays": 7
-                    }
                 }
             },
             {
@@ -169,7 +155,7 @@
                         "name": "Quando o Portal do Atleta KF será lançado?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "O aplicativo está na reta final de desenvolvimento. Quem entra na Lista VIP recebe o aviso por e-mail e WhatsApp antes de todo mundo, no dia da liberação."
+                            "text": "O Portal já foi lançado. As vendas abertas ao público foram encerradas: quem tem um dos nossos guias em PDF garante o acesso pelo link no final do guia. Quem entra na Lista VIP recebe o aviso do próximo lançamento por e-mail e WhatsApp, antes de todo mundo."
                         }
                     },
                     {
@@ -177,7 +163,7 @@
                         "name": "Entrar na Lista VIP custa alguma coisa?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Não. A inscrição é gratuita e não obriga a nenhuma compra. Você só recebe o aviso do lançamento com a condição especial reservada para a Lista VIP."
+                            "text": "Não. A inscrição é gratuita e não obriga a nenhuma compra. Você só recebe o aviso do próximo lançamento."
                         }
                     },
                     {
@@ -185,7 +171,7 @@
                         "name": "Como funciona o pagamento? Tem mensalidade?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Não há mensalidades nem assinaturas. Será uma compra única: quem está na Lista VIP garante o preço de lançamento de R$ 47,99 via Pix ou cartão, com acesso livre à biblioteca de vídeos, sem faturas automáticas."
+                            "text": "Não há mensalidades nem assinaturas. É uma compra única via Pix ou cartão, com acesso livre à biblioteca de vídeos, sem faturas automáticas. Quem tem um dos nossos guias garante o preço de lançamento de R$ 47,99 pelo link no final do guia."
                         }
                     },
                     {
@@ -202,8 +188,12 @@
     }
     </script>
     
-    <!-- Lista VIP (pré-lançamento) -->
+    <!-- Lista VIP (público) e oferta de lançamento (quem chega pelo final de um guia) -->
     <script src="/js/waitlist.js?v=020b21d3" defer></script>
+    <script src="/js/portal-oferta.js?v=783f791d" defer></script>
+
+    <!-- SDK Efí Bank (tokenização do cartão) -->
+    <script src="https://cdn.jsdelivr.net/npm/payment-token-efi@3.5.0/dist/payment-token-efi-umd.min.js" integrity="sha384-GQKHIxjxtj1krOaJgm1KW5YlVHD0SEHP71lKggvYu6kJA1wIUSiKwGc4Dxauucvw" crossorigin="anonymous"></script>
 </head>
 
 <body class="bg-dark-bg text-white font-sans antialiased">
@@ -266,7 +256,7 @@
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <span class="inline-flex items-center gap-2 bg-karina-orange/10 border border-karina-orange/30 text-karina-orange px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
                         <i data-lucide="smartphone" class="w-4 h-4"></i>
-                        Em breve · A academia de corrida no seu bolso
+                        Lançamento · A academia de corrida no seu bolso
                     </span>
                     
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-oswald font-black uppercase italic leading-[1.05] tracking-tight text-white">
@@ -278,8 +268,12 @@
                     </p>
                     
                     <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                        <a href="#lista-vip" class="group inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-all duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.4)] hover:-translate-y-0.5">
+                        <a href="#lista-vip" data-origem="publico" class="group inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-all duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.4)] hover:-translate-y-0.5">
                             Quero entrar na Lista VIP
+                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a href="#oferta-guia" data-origem="guia" class="hidden group inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-sm transition-all duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.4)] hover:-translate-y-0.5">
+                            Garantir meu acesso por R$ 47,99
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
@@ -287,7 +281,8 @@
                     <!-- Mini Provas Sociais/Badges -->
                     <div class="pt-6 border-t border-white/5">
                         <div class="w-fit mx-auto lg:mx-0 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 text-xs text-gray-400">
-                            <span class="flex items-center gap-1.5"><i data-lucide="bell-ring" class="w-4 h-4 text-karina-orange"></i> Aviso antes de todos</span>
+                            <span data-origem="publico" class="flex items-center gap-1.5"><i data-lucide="bell-ring" class="w-4 h-4 text-karina-orange"></i> Aviso antes de todos</span>
+                            <span data-origem="guia" class="hidden flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4 text-karina-orange"></i> Acesso Imediato</span>
                             <span class="flex items-center gap-1.5"><i data-lucide="credit-card" class="w-4 h-4 text-karina-orange"></i> Pagamento Único</span>
                             <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-karina-orange"></i> Assista no seu ritmo</span>
                         </div>
@@ -508,8 +503,10 @@
                     <div class="w-16 h-16 rounded-2xl bg-dark-card border border-white/10 flex items-center justify-center text-karina-orange font-oswald text-2xl font-bold mx-auto shadow-lg">
                         1
                     </div>
-                    <h3 class="text-lg font-bold text-white font-display">Entre na Lista VIP</h3>
-                    <p class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Inscreva-se grátis na Lista VIP e receba o aviso do lançamento antes de todo mundo, com o preço especial garantido.</p>
+                    <h3 data-origem="publico" class="text-lg font-bold text-white font-display">Entre na Lista VIP</h3>
+                    <p data-origem="publico" class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Inscreva-se grátis na Lista VIP e receba o aviso do próximo lançamento antes de todo mundo.</p>
+                    <h3 data-origem="guia" class="hidden text-lg font-bold text-white font-display">Garanta seu acesso</h3>
+                    <p data-origem="guia" class="hidden text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Compra única de R$ 47,99 via Pix ou cartão, pelo preço de lançamento do guia.</p>
                 </div>
 
                 <!-- Step 2 -->
@@ -518,7 +515,7 @@
                         2
                     </div>
                     <h3 class="text-lg font-bold text-white font-display">Acesse o Portal</h3>
-                    <p class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">No lançamento, garanta seu acesso e receba o login no e-mail para usar no celular ou computador.</p>
+                    <p class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Depois do pagamento você recebe o login no e-mail para usar no celular ou computador.</p>
                 </div>
 
                 <!-- Step 3 -->
@@ -732,8 +729,8 @@
         </div>
     </section>
 
-    <!-- ===== SECTION 9: LISTA VIP (pré-lançamento; o checkout volta no lançamento) ===== -->
-    <section id="lista-vip" class="py-20 bg-dark-bg border-b border-white/5 relative scroll-mt-24">
+    <!-- ===== SECTION 9: LISTA VIP (público). Quem chega pelo final de um guia vê a oferta de lançamento no lugar (js/portal-oferta.js) ===== -->
+    <section id="lista-vip" data-origem="publico" class="py-20 bg-dark-bg border-b border-white/5 relative scroll-mt-24">
         <!-- âncoras antigas, para links já compartilhados continuarem funcionando -->
         <span id="lista-de-espera" class="absolute -top-24" aria-hidden="true"></span>
         <span id="oferta" class="absolute -top-24" aria-hidden="true"></span>
@@ -742,25 +739,17 @@
         <div class="container mx-auto px-4 max-w-md relative z-10">
             <div class="bg-dark-card border border-karina-orange/30 rounded-3xl p-6 sm:p-8 text-center shadow-2xl relative overflow-hidden">
                 <div class="absolute top-6 -right-12 bg-karina-orange text-white text-[9px] uppercase font-bold tracking-widest py-1.5 px-12 rotate-45 select-none shadow">
-                    Em breve
+                    Lista VIP
                 </div>
 
-                <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Pré-lançamento</span>
+                <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Próximo lançamento</span>
                 <h2 class="text-2xl font-oswald font-black uppercase italic text-white mt-3 mb-1">Entre na Lista VIP</h2>
-                <p class="text-xs text-gray-400">O aplicativo está na reta final. Inscreva-se grátis e seja avisado(a) antes de todo mundo.</p>
+                <p class="text-xs text-gray-400">As vendas do lançamento foram encerradas. Inscreva-se grátis e seja avisado(a) antes de todo mundo no próximo lançamento.</p>
 
-                <div class="my-7">
-                    <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Preço de lançamento</span>
-                    <div class="flex items-baseline justify-center gap-1.5 mt-1">
-                        <span class="text-4xl font-oswald font-black text-white italic">R$ 47,99</span>
-                        <span class="text-xs text-gray-400 font-bold">compra única</span>
-                    </div>
-                    <p class="text-[11px] text-emerald-400 font-bold mt-2.5">🔥 Preço de lançamento garantido para quem está na Lista VIP</p>
-                </div>
+                <div class="my-6"></div>
 
                 <ul class="text-left space-y-3 text-xs text-gray-300 border-t border-white/5 pt-6 mb-6">
-                    <li class="flex items-center gap-2.5"><i data-lucide="bell-ring" class="w-4 h-4 text-karina-orange"></i> Aviso do lançamento por e-mail e WhatsApp</li>
-                    <li class="flex items-center gap-2.5"><i data-lucide="badge-percent" class="w-4 h-4 text-karina-orange"></i> Condição especial reservada para a Lista VIP</li>
+                    <li class="flex items-center gap-2.5"><i data-lucide="bell-ring" class="w-4 h-4 text-karina-orange"></i> Aviso do próximo lançamento por e-mail e WhatsApp</li>
                     <li class="flex items-center gap-2.5"><i data-lucide="credit-card" class="w-4 h-4 text-karina-orange"></i> Compra única, sem mensalidades</li>
                     <li class="flex items-center gap-2.5"><i data-lucide="gift" class="w-4 h-4 text-karina-orange"></i> Inscrição gratuita e sem compromisso</li>
                 </ul>
@@ -801,11 +790,49 @@
                         <i data-lucide="check" class="w-7 h-7"></i>
                     </div>
                     <h3 class="text-xl font-oswald font-black uppercase italic text-white">Você está na Lista VIP!</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">Mandamos uma confirmação para o seu e-mail. No dia do lançamento você recebe o aviso com a condição especial antes de todo mundo.</p>
+                    <p class="text-xs text-gray-400 leading-relaxed">Mandamos uma confirmação para o seu e-mail. No próximo lançamento você recebe o aviso antes de todo mundo.</p>
                     <a href="https://www.instagram.com/karina_franzin/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-karina-orange hover:underline">
                         <i data-lucide="external-link" class="w-4 h-4"></i> Acompanhe os bastidores no Instagram
                     </a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 9B: OFERTA DE LANÇAMENTO (só para quem chega pelo final de um guia; js/portal-oferta.js) ===== -->
+    <section id="oferta-guia" data-origem="guia" class="hidden py-20 bg-dark-bg border-b border-white/5 relative scroll-mt-24">
+        <span id="oferta" class="absolute -top-24" aria-hidden="true"></span>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-karina-orange/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 max-w-md relative z-10">
+            <div class="bg-dark-card border border-karina-orange/30 rounded-3xl p-6 sm:p-8 text-center shadow-2xl relative overflow-hidden">
+                <div class="absolute top-6 -right-14 bg-karina-orange text-white text-[9px] uppercase font-bold tracking-widest py-1.5 px-12 rotate-45 select-none shadow">
+                    Lançamento
+                </div>
+
+                <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Oferta de lançamento</span>
+                <h2 class="text-2xl font-oswald font-black uppercase italic text-white mt-3 mb-1">Portal do Atleta KF</h2>
+                <p class="text-xs text-gray-400">Você chegou pelo seu guia: garanta o preço de lançamento.</p>
+
+                <div class="my-7">
+                    <div class="flex items-baseline justify-center gap-1.5 mt-1">
+                        <span class="text-4xl font-oswald font-black text-white italic">R$ 47,99</span>
+                        <span class="text-xs text-gray-400 font-bold">compra única</span>
+                    </div>
+                    <p class="text-[11px] text-emerald-400 font-bold mt-2.5">Preço de lançamento garantido para quem tem um guia</p>
+                </div>
+
+                <ul class="text-left space-y-3 text-xs text-gray-300 border-t border-white/5 pt-6 mb-6">
+                    <li class="flex items-center gap-2.5"><i data-lucide="play-circle" class="w-4 h-4 text-karina-orange"></i> Biblioteca de exercícios em vídeo, com "como fazer" e "por que fazer"</li>
+                    <li class="flex items-center gap-2.5"><i data-lucide="smartphone" class="w-4 h-4 text-karina-orange"></i> Direto no celular, com login enviado ao seu e-mail</li>
+                    <li class="flex items-center gap-2.5"><i data-lucide="credit-card" class="w-4 h-4 text-karina-orange"></i> Pix ou cartão, sem mensalidades</li>
+                </ul>
+
+                <button onclick="openCheckout('portal_atleta')" class="w-full py-4 bg-karina-orange hover:bg-[#e0531f] text-white font-bold font-display uppercase tracking-wider text-xs rounded-xl shadow-lg hover:shadow-[0_4px_20px_rgba(255,107,53,0.3)] transition duration-300 flex items-center justify-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Garantir meu acesso</span>
+                </button>
+                <p class="text-[10px] text-gray-500 mt-3 leading-normal">Use, no pagamento, o mesmo e-mail (ou CPF e telefone) da compra do seu guia. A venda é exclusiva para quem tem um guia.</p>
             </div>
         </div>
     </section>
@@ -867,7 +894,7 @@
                     </button>
                     <div id="faq-ans-6" class="max-h-0 overflow-hidden transition-all duration-300 bg-white/[0.02]">
                         <p class="p-6 text-gray-400 text-xs leading-relaxed border-t border-white/5">
-                            O aplicativo está na reta final de desenvolvimento. Quem entra na Lista VIP recebe o aviso por e-mail e WhatsApp antes de todo mundo, no dia da liberação.
+                            O Portal já foi lançado. As vendas abertas ao público foram encerradas: quem tem um dos nossos guias em PDF garante o acesso pelo link no final do guia. Quem entra na Lista VIP recebe o aviso do próximo lançamento por e-mail e WhatsApp, antes de todo mundo.
                         </p>
                     </div>
                 </div>
@@ -880,7 +907,7 @@
                     </button>
                     <div id="faq-ans-7" class="max-h-0 overflow-hidden transition-all duration-300 bg-white/[0.02]">
                         <p class="p-6 text-gray-400 text-xs leading-relaxed border-t border-white/5">
-                            Não. A inscrição é gratuita e não obriga a nenhuma compra. Você só recebe o aviso do lançamento com a condição especial reservada para a Lista VIP.
+                            Não. A inscrição é gratuita e não obriga a nenhuma compra. Você só recebe o aviso do próximo lançamento.
                         </p>
                     </div>
                 </div>
@@ -893,7 +920,7 @@
                     </button>
                     <div id="faq-ans-4" class="max-h-0 overflow-hidden transition-all duration-300 bg-white/[0.02]">
                         <p class="p-6 text-gray-400 text-xs leading-relaxed border-t border-white/5">
-                            Não há mensalidades nem assinaturas. Será uma compra única: quem está na Lista VIP garante o preço de lançamento de R$ 47,99 via Pix ou cartão, com acesso livre à biblioteca de vídeos, sem faturas automáticas.
+                            Não há mensalidades nem assinaturas. É uma compra única via Pix ou cartão, com acesso livre à biblioteca de vídeos, sem faturas automáticas. Quem tem um dos nossos guias garante o preço de lançamento de R$ 47,99 pelo link no final do guia.
                         </p>
                     </div>
                 </div>
@@ -924,17 +951,288 @@
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-oswald font-black uppercase italic leading-none max-w-2xl mx-auto">
                 Sua evolução começa com um passo.
             </h2>
-            <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-                Entre na Lista VIP do Portal do Atleta KF e seja um dos primeiros a treinar com o aplicativo.
+            <p data-origem="publico" class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                Entre na Lista VIP do Portal do Atleta KF e seja um dos primeiros a saber do próximo lançamento.
+            </p>
+            <p data-origem="guia" class="hidden text-gray-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                Garanta o Portal do Atleta KF pelo preço de lançamento e treine com a metodologia da Karina no celular.
             </p>
             <div class="pt-6">
-                <a href="#lista-vip" class="inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-xs transition duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.35)]">
+                <a href="#lista-vip" data-origem="publico" class="inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-xs transition duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.35)]">
                     Quero entrar na Lista VIP
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#oferta-guia" data-origem="guia" class="hidden inline-flex items-center justify-center gap-3 bg-karina-orange hover:bg-[#e0531f] text-white px-8 py-4 rounded-xl font-bold font-display uppercase tracking-wide text-xs transition duration-300 hover:shadow-[0_4px_25px_rgba(255,107,53,0.35)]">
+                    Garantir meu acesso por R$ 47,99
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </a>
             </div>
         </div>
     </section>
+
+    <!-- ===== MODAL DE CHECKOUT TRANSPARENTE ===== -->
+    <div id="checkout-modal" class="fixed inset-0 z-[2000] overflow-y-auto hidden">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-black/80 backdrop-blur-md" onclick="closeCheckout()"></div>
+        
+        <!-- Conteúdo do Modal -->
+        <div class="relative min-h-screen flex items-start justify-center p-4 md:py-12">
+            <div class="relative bg-dark-card border border-white/10 rounded-3xl w-full max-w-lg p-6 md:p-8 text-left shadow-2xl z-10">
+                
+                <!-- Botão de Fechar -->
+                <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-all p-1.5 hover:bg-white/10 rounded-full flex items-center justify-center" aria-label="Fechar checkout">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+
+                <!-- Cabeçalho do Modal -->
+                <div class="mb-6">
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-karina-orange bg-karina-orange/10 px-3 py-1 rounded-full">Checkout Seguro</span>
+                    <h3 id="checkout-plan-name" class="text-2xl font-oswald font-black uppercase italic mt-3">Plano Combo</h3>
+                    <p id="checkout-plan-price" class="text-sm text-gray-400 mt-1">Total de R$ 0,00</p>
+                </div>
+
+                <!-- Seletor de Método de Pagamento (o checkout.js mostra só no Portal) -->
+                <div id="payment-method-selector" class="mb-6 grid grid-cols-2 gap-3 bg-white/5 p-1 rounded-xl border border-white/5 hidden">
+                    <button type="button" id="pay-method-pix" onclick="setPaymentMethod('pix')" class="py-2.5 text-xs font-bold rounded-lg flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                        Pix
+                    </button>
+                    <button type="button" id="pay-method-card" onclick="setPaymentMethod('card')" class="py-2.5 text-xs font-bold rounded-lg flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="credit-card" class="w-4 h-4"></i>
+                        Cartão de Crédito
+                    </button>
+                </div>
+
+                <!-- Formulário de Pagamento -->
+                <form id="checkout-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <!-- Informações do Combo Selecionado (Hidden) -->
+                    <input type="hidden" id="form-combo-key" name="comboKey">
+
+                    <!-- Honeypot (Campos Armadilha contra Bots) -->
+                    <div style="display:none !important;" aria-hidden="true">
+                        <input type="text" id="honey_field_name" name="honey_field_name" tabindex="-1" autocomplete="off">
+                        <input type="email" id="honey_field_email" name="honey_field_email" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <!-- Aba 1: Dados Pessoais -->
+                    <div id="step-1" class="space-y-3">
+                        <h4 class="text-sm font-bold text-gray-300 border-b border-white/5 pb-2">1. Dados do Aluno</h4>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Nome Completo</label>
+                            <input type="text" id="cust-name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">E-mail</label>
+                                <input type="email" id="cust-email" required placeholder="seu@email.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Confirmar E-mail</label>
+                                <input type="email" id="cust-email-confirm" required placeholder="seu@email.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                                <span id="email-match-error" class="hidden text-[10px] text-red-400 mt-1 block">Os e-mails informados não são idênticos.</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">CPF</label>
+                                <input type="text" id="cust-cpf" required placeholder="000.000.000-00" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                                <span id="cpf-validation-error" class="hidden text-[10px] text-red-400 mt-1 block">CPF inválido.</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Data Nascimento</label>
+                                <input type="tel" id="cust-birth" required placeholder="DD/MM/AAAA" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                                <span id="birth-validation-error" class="hidden text-[10px] text-red-400 mt-1 block">Idade mínima de 16 anos para a assessoria.</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">WhatsApp (Celular)</label>
+                            <input type="tel" id="cust-phone" required placeholder="(17) 99999-9999" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Aba 2: Endereço de Cobrança -->
+                    <div id="step-2" class="space-y-3">
+                        <h4 class="text-sm font-bold text-gray-300 border-b border-white/5 pb-2">2. Endereço de Cobrança</h4>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="col-span-2">
+                                <label class="block text-xs text-gray-400 mb-1">CEP</label>
+                                <input type="text" id="addr-zipcode" required placeholder="00000-000" onblur="buscarCEP()" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Número</label>
+                                <input type="text" id="addr-number" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Rua/Logradouro</label>
+                            <input type="text" id="addr-street" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="col-span-1">
+                                <label class="block text-xs text-gray-400 mb-1">Bairro</label>
+                                <input type="text" id="addr-neighborhood" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                            </div>
+                            <div class="col-span-1">
+                                <label class="block text-xs text-gray-400 mb-1">Cidade</label>
+                                <input type="text" id="addr-city" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Estado (UF)</label>
+                                <input type="text" id="addr-state" required placeholder="SP" maxlength="2" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition text-center text-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aba 3: Dados do Cartão -->
+                    <div id="step-3" class="space-y-3">
+                        <h4 class="text-sm font-bold text-gray-300 border-b border-white/5 pb-2">3. Dados do Cartão</h4>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Nome Impresso no Cartão</label>
+                            <input type="text" id="card-name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition uppercase">
+                        </div>
+                        
+                        <!-- Campo para CPF do Titular do Cartão -->
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">CPF do Titular do Cartão</label>
+                            <input type="text" id="card-holder-cpf" required placeholder="000.000.000-00" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                            <span id="holder-cpf-validation-error" class="hidden text-[10px] text-red-400 mt-1 block">CPF do titular inválido.</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Número do Cartão</label>
+                            <div class="relative">
+                                <input type="text" id="card-number" required placeholder="0000 0000 0000 0000" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition">
+                                <div id="card-brand-badge" class="absolute right-3.5 top-3.5 text-xs font-bold text-karina-orange"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="col-span-2">
+                                <label class="block text-xs text-gray-400 mb-1">Validade (MM/AA)</label>
+                                <input type="text" id="card-expiry" required placeholder="MM/AA" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition text-center">
+                                <span id="card-expiry-error" class="hidden text-[10px] text-red-400 mt-1 block text-left">Validade inválida.</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">CVV</label>
+                                <input type="text" id="card-cvv" required placeholder="123" maxlength="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition text-center">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Opções de Parcelamento</label>
+                            <select id="card-installments" required class="w-full bg-neutral-900 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-karina-orange outline-none transition text-white">
+                                <!-- Preenchido dinamicamente via JS -->
+                            </select>
+                        </div>
+
+                        <!-- Resumo do Pedido (Order Summary) -->
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mt-3 space-y-2.5">
+                            <h5 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
+                                <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-karina-orange"></i>
+                                <span>Resumo do Pedido</span>
+                            </h5>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-300 font-semibold" id="summary-plan-name">Plano Trimestral</span>
+                                <span class="text-karina-orange font-bold text-sm" id="summary-payment-installment">6x de R$ 0,00 sem juros</span>
+                            </div>
+                            <div class="flex justify-between items-center text-[11px] border-t border-white/5 pt-2">
+                                <span class="text-gray-500">Valor Total do Plano (consumido do limite)</span>
+                                <span class="text-gray-400 font-medium" id="summary-plan-total">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] text-green-400 border-t border-white/5 pt-2.5">
+                                <div class="flex items-center gap-1">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                    <span>Garantia de 7 dias incondicional</span>
+                                </div>
+                                <span class="text-gray-500">Sem taxas extras</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aba PIX (Apenas para planos mensais) -->
+                    <div id="step-pix" class="hidden space-y-4 text-center">
+                        <h4 class="text-sm font-bold text-gray-300 border-b border-white/5 pb-2 text-left">2. Pagamento via PIX</h4>
+                        <p class="text-xs text-gray-400">Escaneie o QR Code abaixo com o aplicativo do seu banco ou utilize o código Copia e Cola.</p>
+                        
+                        <!-- QR Code Container -->
+                        <div class="flex justify-center my-4">
+                            <div class="bg-white p-3 rounded-2xl shadow-lg border border-white/10 w-48 h-48 flex items-center justify-center relative">
+                                <img id="pix-qrcode-img" src="" alt="QR Code PIX" class="w-full h-full object-contain hidden">
+                                <div id="pix-qrcode-loading" class="flex flex-col items-center justify-center text-gray-500 text-xs">
+                                    <svg class="animate-spin h-8 w-8 text-karina-orange mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    <span>Gerando QR Code...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Copia e Cola Container -->
+                        <div class="space-y-2 text-left">
+                            <label class="block text-xs text-gray-400">Código PIX Copia e Cola</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="pix-copia-cola" readonly class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs outline-none text-gray-300 focus:border-karina-orange">
+                                <button type="button" onclick="copyPixCode()" class="px-4 py-3 bg-karina-orange hover:bg-karina-orange/90 text-white rounded-xl text-xs font-bold whitespace-nowrap">
+                                    Copiar
+                                </button>
+                            </div>
+                            <span id="pix-copied-success" class="hidden text-[10px] text-green-400">Código copiado com sucesso!</span>
+                        </div>
+
+                        <div class="bg-karina-orange/10 border border-karina-orange/20 rounded-2xl p-4 text-xs text-gray-300 flex items-start gap-2.5 text-left mt-4">
+                            <i data-lucide="info" class="w-4 h-4 text-karina-orange shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-semibold text-white block">Aguardando pagamento...</span>
+                                <span>Assim que o pagamento for confirmado, você será redirecionado e seu acesso será liberado instantaneamente.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Termos de Uso e Política de Privacidade Checkbox -->
+                    <div class="mt-4 mb-4 flex items-start gap-2.5 text-left" id="checkout-terms-container">
+                        <input type="checkbox" id="accept-terms" required class="w-4 h-4 mt-0.5 rounded border-white/10 bg-white/5 text-karina-orange focus:ring-karina-orange outline-none accent-karina-orange cursor-pointer">
+                        <label for="accept-terms" class="text-xs text-gray-405 leading-normal cursor-pointer select-none">
+                            Li e concordo com os <a href="/planos/termos.html" target="_blank" class="text-karina-orange hover:underline font-semibold">Termos de Serviço</a> e a <a href="/planos/privacidade.html" target="_blank" class="text-karina-orange hover:underline font-semibold">Política de Privacidade</a> da assessoria.
+                        </label>
+                    </div>
+
+                    <!-- Mensagem de Erro de Checkout -->
+                    <div id="checkout-error" class="hidden text-xs text-red-500 bg-red-500/10 border border-red-500/20 p-3 rounded-xl"></div>
+
+                    <!-- Botão de Ação -->
+                    <button type="submit" id="submit-btn" class="w-full py-4 bg-karina-orange hover:bg-karina-orange/90 text-white font-extrabold rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        FINALIZAR MATRÍCULA
+                    </button>
+                </form>
+
+                <!-- Selos de Segurança e Confiança -->
+                <div class="mt-6 pt-6 border-t border-white/5 flex flex-col items-center gap-4 text-center">
+                    <!-- Ícones de Cartões de Crédito Aceitos -->
+                    <div class="flex items-center justify-center gap-2.5" id="brand-logos-container">
+                        <img id="brand-logo-visa" src="https://cdn.jsdelivr.net/gh/datatrans/payment-logos@master/assets/cards/visa.svg" alt="Visa" width="36" height="24" class="grayscale hover:grayscale-0 transition duration-300">
+                        <img id="brand-logo-mastercard" src="https://cdn.jsdelivr.net/gh/datatrans/payment-logos@master/assets/cards/mastercard.svg" alt="Mastercard" width="36" height="24" class="grayscale hover:grayscale-0 transition duration-300">
+                        <img id="brand-logo-elo" src="https://cdn.jsdelivr.net/gh/datatrans/payment-logos@master/assets/cards/elo.svg" alt="Elo" width="36" height="24" class="grayscale hover:grayscale-0 transition duration-300">
+                        <img id="brand-logo-amex" src="https://cdn.jsdelivr.net/gh/datatrans/payment-logos@master/assets/cards/american-express.svg" alt="Amex" width="36" height="24" class="grayscale hover:grayscale-0 transition duration-300">
+                        <img id="brand-logo-hipercard" src="https://cdn.jsdelivr.net/gh/datatrans/payment-logos@master/assets/cards/hipercard.svg" alt="Hipercard" width="36" height="24" class="grayscale hover:grayscale-0 transition duration-300">
+                    </div>
+                    
+                    <!-- Texto e Selo de Ambiente Seguro -->
+                    <div class="flex items-center justify-center gap-2 text-gray-500 text-[10px] uppercase font-bold tracking-wider">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-green-500"></i>
+                        <span>Ambiente 100% Criptografado &amp; Seguro</span>
+                    </div>
+                    <p class="text-[9px] text-gray-600 leading-normal max-w-xs mx-auto -mt-2">
+                        Seus dados de pagamento são criptografados na origem e processados de forma segura pelo Efí Bank. Nós não guardamos seus dados de cartão de crédito.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout (Pix e cartão): só é aberto pelo botão da oferta de lançamento -->
+    <script src="/js/checkout.js?v=90aefdd1" defer></script>
 
     <!-- ===== FOOTER_PLACEHOLDER ===== -->
 
