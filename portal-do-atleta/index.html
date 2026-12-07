@@ -155,7 +155,7 @@
                         "name": "Quando o Portal do Atleta KF será lançado?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "O Portal já foi lançado. As vendas abertas ao público foram encerradas: quem tem um dos nossos guias em PDF garante o acesso pelo link no final do guia. Quem entra na Lista VIP recebe o aviso do próximo lançamento por e-mail e WhatsApp, antes de todo mundo."
+                            "text": "O Portal já foi lançado. Quem tem um dos nossos guias em PDF garante o preço de lançamento pelo link no final do guia. Se as vendas estiverem encerradas quando você chegar, entre na Lista VIP para receber o aviso do próximo lançamento por e-mail e WhatsApp, antes de todo mundo."
                         }
                     },
                     {
@@ -171,7 +171,7 @@
                         "name": "Como funciona o pagamento? Tem mensalidade?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Não há mensalidades nem assinaturas. É uma compra única via Pix ou cartão, com acesso livre à biblioteca de vídeos, sem faturas automáticas. Quem tem um dos nossos guias garante o preço de lançamento de R$ 47,99 pelo link no final do guia."
+                            "text": "Não há mensalidades nem assinaturas. É uma compra única via Pix ou cartão, com acesso livre à biblioteca de vídeos, sem faturas automáticas. O preço de lançamento é R$ 47,99, e quem tem um dos nossos guias o garante pelo link no final do guia."
                         }
                     },
                     {
@@ -190,7 +190,7 @@
     
     <!-- Lista VIP (público) e oferta de lançamento (quem chega pelo final de um guia) -->
     <script src="/js/waitlist.js?v=020b21d3" defer></script>
-    <script src="/js/portal-oferta.js?v=783f791d" defer></script>
+    <script src="/js/portal-oferta.js?v=e4a23bb2" defer></script>
 
     <!-- SDK Efí Bank (tokenização do cartão) -->
     <script src="https://cdn.jsdelivr.net/npm/payment-token-efi@3.5.0/dist/payment-token-efi-umd.min.js" integrity="sha384-GQKHIxjxtj1krOaJgm1KW5YlVHD0SEHP71lKggvYu6kJA1wIUSiKwGc4Dxauucvw" crossorigin="anonymous"></script>
@@ -506,7 +506,7 @@
                     <h3 data-origem="publico" class="text-lg font-bold text-white font-display">Entre na Lista VIP</h3>
                     <p data-origem="publico" class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Inscreva-se grátis na Lista VIP e receba o aviso do próximo lançamento antes de todo mundo.</p>
                     <h3 data-origem="guia" class="hidden text-lg font-bold text-white font-display">Garanta seu acesso</h3>
-                    <p data-origem="guia" class="hidden text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Compra única de R$ 47,99 via Pix ou cartão, pelo preço de lançamento do guia.</p>
+                    <p data-origem="guia" class="hidden text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Compra única de R$ 47,99 via Pix ou cartão, pelo preço de lançamento.</p>
                 </div>
 
                 <!-- Step 2 -->
@@ -812,14 +812,16 @@
 
                 <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Oferta de lançamento</span>
                 <h2 class="text-2xl font-oswald font-black uppercase italic text-white mt-3 mb-1">Portal do Atleta KF</h2>
-                <p class="text-xs text-gray-400">Você chegou pelo seu guia: garanta o preço de lançamento.</p>
+                <p data-so-guia class="text-xs text-gray-400">Você chegou pelo seu guia: garanta o preço de lançamento.</p>
+                <p data-venda-aberta class="hidden text-xs text-gray-400">Garanta o preço de lançamento do aplicativo da Karina.</p>
 
                 <div class="my-7">
                     <div class="flex items-baseline justify-center gap-1.5 mt-1">
                         <span class="text-4xl font-oswald font-black text-white italic">R$ 47,99</span>
                         <span class="text-xs text-gray-400 font-bold">compra única</span>
                     </div>
-                    <p class="text-[11px] text-emerald-400 font-bold mt-2.5">Preço de lançamento garantido para quem tem um guia</p>
+                    <p data-so-guia class="text-[11px] text-emerald-400 font-bold mt-2.5">Preço de lançamento garantido para quem tem um guia</p>
+                    <p data-venda-aberta class="hidden text-[11px] text-emerald-400 font-bold mt-2.5">Preço de lançamento válido até 14/12</p>
                 </div>
 
                 <ul class="text-left space-y-3 text-xs text-gray-300 border-t border-white/5 pt-6 mb-6">
@@ -832,7 +834,7 @@
                     <i data-lucide="lock" class="w-4 h-4"></i>
                     <span>Garantir meu acesso</span>
                 </button>
-                <p class="text-[10px] text-gray-500 mt-3 leading-normal">Use, no pagamento, o mesmo e-mail (ou CPF e telefone) da compra do seu guia. A venda é exclusiva para quem tem um guia.</p>
+                <p data-so-guia class="text-[10px] text-gray-500 mt-3 leading-normal">Use, no pagamento, o mesmo e-mail (ou CPF e telefone) da compra do seu guia. A venda é exclusiva para quem tem um guia.</p>
             </div>
         </div>
     </section>
@@ -894,7 +896,7 @@
                     </button>
                     <div id="faq-ans-6" class="max-h-0 overflow-hidden transition-all duration-300 bg-white/[0.02]">
                         <p class="p-6 text-gray-400 text-xs leading-relaxed border-t border-white/5">
-                            O Portal já foi lançado. As vendas abertas ao público foram encerradas: quem tem um dos nossos guias em PDF garante o acesso pelo link no final do guia. Quem entra na Lista VIP recebe o aviso do próximo lançamento por e-mail e WhatsApp, antes de todo mundo.
+                            O Portal já foi lançado. Quem tem um dos nossos guias em PDF garante o preço de lançamento pelo link no final do guia. Se as vendas estiverem encerradas quando você chegar, entre na Lista VIP para receber o aviso do próximo lançamento por e-mail e WhatsApp, antes de todo mundo.
                         </p>
                     </div>
                 </div>
@@ -920,7 +922,7 @@
                     </button>
                     <div id="faq-ans-4" class="max-h-0 overflow-hidden transition-all duration-300 bg-white/[0.02]">
                         <p class="p-6 text-gray-400 text-xs leading-relaxed border-t border-white/5">
-                            Não há mensalidades nem assinaturas. É uma compra única via Pix ou cartão, com acesso livre à biblioteca de vídeos, sem faturas automáticas. Quem tem um dos nossos guias garante o preço de lançamento de R$ 47,99 pelo link no final do guia.
+                            Não há mensalidades nem assinaturas. É uma compra única via Pix ou cartão, com acesso livre à biblioteca de vídeos, sem faturas automáticas. O preço de lançamento é R$ 47,99, e quem tem um dos nossos guias o garante pelo link no final do guia.
                         </p>
                     </div>
                 </div>

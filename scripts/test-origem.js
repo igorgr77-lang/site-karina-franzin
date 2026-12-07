@@ -89,19 +89,26 @@ ok(/origin:\s*typeof window\.kfOrigem === 'function'/.test(guias), "js/guias.js 
 const checkout = fs.readFileSync(path.join(ROOT, "js", "checkout.js"), "utf8");
 ok((checkout.match(/origin:\s*typeof window\.kfOrigem === 'function'/g) || []).length === 2, "js/checkout.js envia origin no Pix e no cartão");
 
-// 12c. Página do Portal: a oferta de lançamento só aparece para quem chegou pelo final de um guia
+// 12c. Página do Portal: venda aberta ao público (07/12 a 14/12) e, depois, só para quem chegou pelo final de um guia
 const ofertaJs = fs.readFileSync(path.join(ROOT, "js", "portal-oferta.js"), "utf8");
-function paginaPortal(url) {
-  const d = new JSDOM('<!doctype html><body><section id="lista-vip" data-origem="publico"></section><section id="oferta-guia" data-origem="guia" class="hidden"></section></body>', { url, runScripts: "outside-only" });
+function paginaPortal(url, js) {
+  const d = new JSDOM('<!doctype html><body><section id="lista-vip" data-origem="publico"></section><section id="oferta-guia" data-origem="guia" class="hidden"><p data-so-guia id="so">só guia</p><p data-venda-aberta class="hidden" id="aberta">aberta</p></section></body>', { url, runScripts: "outside-only" });
   d.window.eval(navbar);
-  d.window.eval(ofertaJs);
+  d.window.eval(js);
   const vis = (id) => !d.window.document.getElementById(id).classList.contains("hidden");
-  return { vip: vis("lista-vip"), oferta: vis("oferta-guia") };
+  return { vip: vis("lista-vip"), oferta: vis("oferta-guia"), textoSoGuia: vis("so"), textoAberta: vis("aberta") };
 }
-igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/?utm_source=guia-canelite&utm_medium=ebook"), { vip: false, oferta: true }, "vindo do guia: mostra a oferta e esconde a Lista VIP");
-igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/?utm_source=guia-aquecimento"), { vip: false, oferta: true }, "utm_source guia-* basta");
-igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/"), { vip: true, oferta: false }, "acesso direto: só a Lista VIP");
-igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/?utm_source=instagram&utm_medium=story"), { vip: true, oferta: false }, "outra origem: só a Lista VIP");
+const soGuia = ofertaJs.replace("var VENDA_ABERTA = true;", "var VENDA_ABERTA = false;");
+ok(soGuia !== ofertaJs && /var VENDA_ABERTA = true;/.test(ofertaJs), "portal-oferta.js tem a chave VENDA_ABERTA (aberta ao público por enquanto)");
+const GUIA = "https://karinafranzin.com.br/portal-do-atleta/?utm_source=guia-canelite&utm_medium=ebook";
+const DIRETO = "https://karinafranzin.com.br/portal-do-atleta/";
+igual(paginaPortal(DIRETO, ofertaJs), { vip: false, oferta: true, textoSoGuia: false, textoAberta: true }, "venda aberta: todo mundo vê a oferta, sem o texto de exclusividade");
+igual(paginaPortal(GUIA, ofertaJs), { vip: false, oferta: true, textoSoGuia: false, textoAberta: true }, "venda aberta: quem vem do guia também");
+igual(paginaPortal(GUIA, soGuia), { vip: false, oferta: true, textoSoGuia: true, textoAberta: false }, "só para quem tem guia: vindo do guia vê a oferta com o texto de exclusividade");
+igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/?utm_source=guia-aquecimento", soGuia).oferta, true, "só guia: utm_source guia-* basta");
+const direto = paginaPortal(DIRETO, soGuia);
+igual({ vip: direto.vip, oferta: direto.oferta }, { vip: true, oferta: false }, "só para quem tem guia: acesso direto vê a Lista VIP");
+igual(paginaPortal("https://karinafranzin.com.br/portal-do-atleta/?utm_source=instagram&utm_medium=story", soGuia).oferta, false, "só guia: outra origem vê a Lista VIP");
 
 // 13. Nenhum pedido de rede no registro da origem
 const bloco = navbar.slice(navbar.indexOf("ORIGEM DA VISITA"), navbar.indexOf("NAVBAR SYSTEM"));
