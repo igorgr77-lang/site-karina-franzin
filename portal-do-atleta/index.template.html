@@ -81,6 +81,21 @@
             border-bottom: 1px solid rgba(255, 107, 53, 0.2);
             box-shadow: 0 2px 20px rgba(0,0,0,0.5);
         }
+        /* Passo a passo em pista (js/portal-trilha.js). Sem JavaScript, todos os passos aparecem acesos. */
+        .trilha-num { position: relative; z-index: 1; width: 3.5rem; height: 3.5rem; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+            font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.5rem; background: #ff6b35; color: #1a1a1a; border: 2px solid #ff6b35;
+            transition: background-color .35s ease-out, color .35s ease-out, border-color .35s ease-out; }
+        .trilha-texto { transition: opacity .4s ease-out; }
+        .trilha-js [data-trilha-passo]:not(.ativo) .trilha-num { background: #141414; color: #6b7280; border-color: rgba(255,255,255,0.15); }
+        .trilha-js [data-trilha-passo]:not(.ativo) .trilha-texto { opacity: .4; }
+        .trilha-rotulo { font-size: 11px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: #9ca3af; }
+        .trilha-marcador { display: none; position: absolute; left: 0; top: 0; z-index: 2; width: 22px; height: 22px; border-radius: 999px;
+            background: #fff; border: 5px solid #ff6b35; will-change: transform; }
+        .trilha-js .trilha-marcador { display: block; }
+        @media (prefers-reduced-motion: reduce) {
+            .trilha-js .trilha-marcador { display: none; }
+            .trilha-num, .trilha-texto { transition: none; }
+        }
         /* Barra fixa de compra no celular: o botão do WhatsApp sobe para não ficar em cima dela */
         @media (max-width: 1023px) {
             .whatsapp-float { transition: bottom 0.3s ease-out; }
@@ -197,6 +212,7 @@
     <script src="/js/waitlist.js?v=auto" defer></script>
     <script src="/js/portal-oferta.js?v=auto" defer></script>
     <script src="/js/portal-barra.js?v=auto" defer></script>
+    <script src="/js/portal-trilha.js?v=auto" defer></script>
 
     <!-- SDK Efí Bank (tokenização do cartão) -->
     <script src="https://cdn.jsdelivr.net/npm/payment-token-efi@3.5.0/dist/payment-token-efi-umd.min.js" integrity="sha384-GQKHIxjxtj1krOaJgm1KW5YlVHD0SEHP71lKggvYu6kJA1wIUSiKwGc4Dxauucvw" crossorigin="anonymous"></script>
@@ -473,47 +489,48 @@
                 <div class="w-16 h-1 bg-karina-orange mx-auto rounded"></div>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8 md:gap-8 relative">
-                <!-- Line background for steps (desktop) -->
-                <div class="hidden md:block absolute top-12 left-8 right-8 h-[1px] bg-white/10 z-0"></div>
-
-                <!-- Step 1 -->
-                <div class="relative z-10 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-dark-card border border-white/10 flex items-center justify-center text-karina-orange font-oswald text-2xl font-bold mx-auto shadow-lg">
-                        1
-                    </div>
-                    <h3 data-origem="publico" class="text-lg font-bold text-white font-display">Entre na Lista VIP</h3>
-                    <p data-origem="publico" class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Inscreva-se grátis na Lista VIP e receba o aviso do próximo lançamento antes de todo mundo.</p>
-                    <h3 data-origem="guia" class="hidden text-lg font-bold text-white font-display">Garanta seu acesso</h3>
-                    <p data-origem="guia" class="hidden text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Compra única de R$ 47,99 via Pix ou cartão, pelo preço de lançamento.</p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="relative z-10 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-dark-card border border-white/10 flex items-center justify-center text-karina-orange font-oswald text-2xl font-bold mx-auto shadow-lg">
-                        2
-                    </div>
-                    <h3 class="text-lg font-bold text-white font-display">Acesse o Portal</h3>
-                    <p class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Depois do pagamento você recebe o login no e-mail para usar no celular ou computador.</p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="relative z-10 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-dark-card border border-white/10 flex items-center justify-center text-karina-orange font-oswald text-2xl font-bold mx-auto shadow-lg">
-                        3
-                    </div>
-                    <h3 class="text-lg font-bold text-white font-display">Escolha os Vídeos</h3>
-                    <p class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Navegue pelas categorias organizadas e escolha a rotina de acordo com seu foco do dia.</p>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="relative z-10 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-dark-card border border-white/10 flex items-center justify-center text-karina-orange font-oswald text-2xl font-bold mx-auto shadow-lg">
-                        4
-                    </div>
-                    <h3 class="text-lg font-bold text-white font-display">Evolua com Segurança</h3>
-                    <p class="text-gray-400 text-xs leading-relaxed max-w-[200px] mx-auto">Execute os movimentos guiados com a postura ideal e potencialize seus treinos.</p>
-                </div>
+            <!-- Passo a passo em forma de pista: a trilha laranja avança com a rolagem (js/portal-trilha.js) -->
+            <div data-trilha class="trilha relative max-w-xl mx-auto pt-12 pb-14">
+                <svg data-trilha-svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" aria-hidden="true" focusable="false">
+                    <defs>
+                        <mask id="trilha-mascara" maskUnits="userSpaceOnUse"><path data-trilha-mascara fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"></path></mask>
+                    </defs>
+                    <path data-trilha-fundo fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6" stroke-dasharray="12 9"></path>
+                    <path data-trilha-cor fill="none" stroke="#ff6b35" stroke-width="6" stroke-dasharray="12 9" mask="url(#trilha-mascara)"></path>
+                </svg>
+                <span data-trilha-marcador class="trilha-marcador" aria-hidden="true"></span>
+                <p class="trilha-rotulo absolute top-0 left-[4.75rem]">Largada</p>
+                <ol class="relative space-y-14">
+                    <li data-trilha-passo class="grid grid-cols-[3.5rem_1fr] gap-5 items-start">
+                        <span data-trilha-num class="trilha-num">1</span>
+                        <div class="trilha-texto pt-2">
+                            <h3 data-origem="publico" class="text-lg font-bold text-white font-display">Entre na Lista VIP</h3><h3 data-origem="guia" class="hidden text-lg font-bold text-white font-display">Garanta seu acesso</h3>
+                            <p data-origem="publico" class="text-gray-400 text-sm leading-relaxed mt-1">Inscreva-se grátis e receba o aviso do próximo lançamento antes de todo mundo.</p><p data-origem="guia" class="hidden text-gray-400 text-sm leading-relaxed mt-1">Compra única de R$ 47,99 via Pix ou cartão, pelo preço de lançamento.</p>
+                        </div>
+                    </li>
+                    <li data-trilha-passo class="grid grid-cols-[1fr_3.5rem] gap-5 items-start">
+                        <div class="trilha-texto pt-2">
+                            <h3 class="text-lg font-bold text-white font-display">Acesse o Portal</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mt-1">Depois do pagamento você recebe o login no e-mail para usar no celular ou no computador.</p>
+                        </div>
+                        <span data-trilha-num class="trilha-num">2</span>
+                    </li>
+                    <li data-trilha-passo class="grid grid-cols-[3.5rem_1fr] gap-5 items-start">
+                        <span data-trilha-num class="trilha-num">3</span>
+                        <div class="trilha-texto pt-2">
+                            <h3 class="text-lg font-bold text-white font-display">Escolha os vídeos</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mt-1">Navegue pelas categorias e escolha a rotina de acordo com o foco do dia.</p>
+                        </div>
+                    </li>
+                    <li data-trilha-passo class="grid grid-cols-[1fr_3.5rem] gap-5 items-start">
+                        <div class="trilha-texto pt-2">
+                            <h3 class="text-lg font-bold text-white font-display">Evolua com segurança</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mt-1">Faça os movimentos guiados pela Karina, com a postura certa, e leve isso para os seus treinos.</p>
+                        </div>
+                        <span data-trilha-num class="trilha-num">4</span>
+                    </li>
+                </ol>
+                <p class="trilha-rotulo absolute bottom-0 right-[4.75rem]">Chegada</p>
             </div>
 
             <!-- CTA do bloco: Lista VIP (público) ou compra (venda aberta / quem tem guia), trocado por js/portal-oferta.js -->
