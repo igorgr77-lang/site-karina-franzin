@@ -749,7 +749,7 @@
                 
                 if (submitBtn) {
                     submitBtn.classList.remove('hidden');
-                    submitBtn.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> FINALIZAR MATRÍCULA';
+                    submitBtn.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> FINALIZAR COMPRA';
                 }
                 
                 // Configura parcela única para o Portal
@@ -764,7 +764,7 @@
                 }
 
                 const priceEl = document.getElementById('checkout-plan-price');
-                if (priceEl) priceEl.textContent = 'Total: R$ 47,99 (1x de R$ 47,99)';
+                if (priceEl) priceEl.textContent = 'Total: R$ 47,99 à vista no cartão';
             }
             if (window.lucide) lucide.createIcons();
         }
