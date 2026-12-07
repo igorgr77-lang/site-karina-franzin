@@ -88,7 +88,6 @@
         .btn-laranja:focus-visible, .btn-contorno:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
         .btn-contorno { border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; font-weight: 700; border-radius: 12px; }
         .btn-contorno:hover { border-color: #ff6b35; }
-        .em-breve { background: rgba(255, 255, 255, 0.06); color: #a3a3a3; font-weight: 700; border-radius: 12px; cursor: not-allowed; }
         .faq-item summary { list-style: none; cursor: pointer; }
         .faq-item summary::-webkit-details-marker { display: none; }
         .faq-item summary .mais { transition: transform .2s ease; }
@@ -134,6 +133,22 @@
                 "image": "https://karinafranzin.com.br/assets/img/guias/capa-mobilidade.webp",
                 "brand": { "@type": "Brand", "name": "Karina Franzin Assessoria de Corrida" },
                 "offers": { "@type": "Offer", "price": "14.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://karinafranzin.com.br/guias/#guias" }
+            },
+            {
+                "@type": "Product",
+                "name": "Guia Canelite: cuide das suas canelas",
+                "description": "5 exercícios para fortalecer o tibial anterior e a panturrilha, com o vídeo de cada exercício com a Karina Franzin e orientação de quando procurar um profissional. PDF.",
+                "image": "https://karinafranzin.com.br/assets/img/guias/capa-canelite.webp",
+                "brand": { "@type": "Brand", "name": "Karina Franzin Assessoria de Corrida" },
+                "offers": { "@type": "Offer", "price": "14.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://karinafranzin.com.br/guias/#guias" }
+            },
+            {
+                "@type": "Product",
+                "name": "Kit Preparação para a Corrida (3 guias)",
+                "description": "Os guias de aquecimento, mobilidade e canelite da Karina Franzin juntos, em PDF com vídeo de cada exercício.",
+                "image": "https://karinafranzin.com.br/assets/img/guias/og-guias.jpg",
+                "brand": { "@type": "Brand", "name": "Karina Franzin Assessoria de Corrida" },
+                "offers": { "@type": "Offer", "price": "24.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://karinafranzin.com.br/guias/#guias" }
             },
             {
                 "@type": "FAQPage",
@@ -263,11 +278,11 @@
                     </div>
                 </article>
 
-                <!-- Canelite (em breve) -->
+                <!-- Canelite -->
                 <article class="guia-card p-6 flex flex-col">
                     <img src="/assets/img/guias/capa-canelite.webp" alt="Capa do guia Canelite: cuide das suas canelas"
-                        width="600" height="800" class="w-full max-w-[220px] mx-auto md:max-w-none rounded-lg mb-5 opacity-70" loading="lazy" decoding="async">
-                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Canelite · Em breve</p>
+                        width="600" height="800" class="w-full max-w-[220px] mx-auto md:max-w-none rounded-lg mb-5" loading="lazy" decoding="async">
+                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Canelite</p>
                     <h3 class="titulo text-3xl mb-3">Canelite: cuide das suas canelas</h3>
                     <p class="text-neutral-300 text-sm leading-relaxed mb-4">
                         5 exercícios para fortalecer o tibial anterior e a panturrilha, os músculos que ajudam a absorver o impacto
@@ -278,26 +293,32 @@
                         <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-karina-orange mt-0.5 shrink-0"></i> Rotina para 2 a 3 vezes por semana</li>
                     </ul>
                     <div class="mt-auto">
-                        <p class="preco mb-4 text-neutral-400">R$ 14,90</p>
-                        <span class="em-breve w-full py-4 block text-center" aria-disabled="true">Em breve</span>
+                        <p class="preco mb-4">R$ 14,90</p>
+                        <button type="button" class="btn-laranja w-full py-4" data-guia-key="ebook_canelite"
+                            data-guia-name="Guia Canelite: exercícios para a canela" data-guia-price="14.90">
+                            Quero este guia
+                        </button>
                     </div>
                 </article>
             </div>
 
-            <!-- Kit (em breve: abre junto com o guia de canelite) -->
+            <!-- Kit com os três guias -->
             <div class="guia-card destaque mt-6 p-6 md:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
                 <div>
-                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Kit Preparação para a Corrida · Em breve</p>
+                    <p class="text-karina-orange text-xs font-bold tracking-widest uppercase mb-2">Kit Preparação para a Corrida · Mais vantajoso</p>
                     <h3 class="titulo text-3xl md:text-4xl mb-2">Os três guias por R$ 24,90</h3>
                     <p class="text-neutral-300 text-sm leading-relaxed max-w-2xl">
                         Aquecimento, mobilidade e canelite juntos: um pequeno programa de preparação para correr com mais
-                        segurança. Separados, os três somam R$ 39,70. O kit abre junto com o guia de canelite.
+                        segurança. Separados, os três somam R$ 39,70: no kit você economiza R$ 14,80.
                     </p>
                 </div>
                 <div class="md:text-right">
                     <p class="text-neutral-400 text-sm line-through">R$ 39,70</p>
-                    <p class="preco mb-3 text-neutral-400">R$ 24,90</p>
-                    <span class="em-breve px-8 py-4 inline-block text-center" aria-disabled="true">Em breve</span>
+                    <p class="preco mb-3">R$ 24,90</p>
+                    <button type="button" class="btn-laranja w-full md:w-auto px-8 py-4" data-guia-key="kit_guias"
+                        data-guia-name="Kit Preparação para a Corrida (3 guias)" data-guia-price="24.90">
+                        Quero o kit
+                    </button>
                 </div>
             </div>
         </div>
