@@ -769,6 +769,16 @@
             if (window.lucide) lucide.createIcons();
         }
 
+        // Página de sucesso; a compra do Portal do Atleta KF tem textos próprios lá (?produto=portal)
+        function successUrl(method) {
+            const params = new URLSearchParams();
+            if (method === 'pix') params.set('type', 'pix');
+            const comboEl = document.getElementById('form-combo-key');
+            if (comboEl && comboEl.value === 'portal_atleta') params.set('produto', 'portal');
+            const query = params.toString();
+            return '/planos/sucesso.html' + (query ? '?' + query : '');
+        }
+
         // Abrir Modal de Checkout
         function openCheckout(comboKey) {
             if (pollingInterval) {
@@ -1082,7 +1092,7 @@
                 .then(data => {
                     if (data.success) {
                         if (data.data.status === 'PAID') {
-                            window.location.href = '/planos/sucesso.html?type=pix';
+                            window.location.href = successUrl('pix');
                             return;
                         }
 
@@ -1349,7 +1359,7 @@
                         }
 
                         // Sucesso! Redireciona
-                        window.location.href = '/planos/sucesso.html';
+                        window.location.href = successUrl();
                     } else {
                         // Erro retornado pelo controller
                         errorDiv.textContent = translateCheckoutError(data.message);
@@ -1380,7 +1390,7 @@
                     .then(data => {
                         if (data.success && data.data.status === 'PAID') {
                             clearInterval(pollingInterval);
-                            window.location.href = '/planos/sucesso.html?type=pix';
+                            window.location.href = successUrl('pix');
                         }
                     })
                     .catch(err => console.warn('Erro de comunicação no polling do PIX:', err));

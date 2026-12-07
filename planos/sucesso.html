@@ -141,7 +141,7 @@
             </div>
 
             <!-- Title -->
-            <h1 class="text-4xl md:text-5xl font-oswald font-black uppercase italic mb-4">
+            <h1 id="success-title" class="text-4xl md:text-5xl font-oswald font-black uppercase italic mb-4">
                 MATRÍCULA CONFIRMADA! 🎉
             </h1>
             <p id="success-message" class="text-gray-300 text-lg mb-8 leading-relaxed">
@@ -156,11 +156,12 @@
                     </div>
                     <div>
                         <h4 class="font-bold text-sm">Verifique seu E-mail</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">Enviamos suas credenciais do Portal do Aluno (Login e Senha Temporária) e instruções.</p>
+                        <p id="email-step-text" class="text-xs text-gray-400 mt-0.5">Enviamos suas credenciais do Portal do Aluno (Login e Senha Temporária) e instruções.</p>
                     </div>
                 </div>
 
-                <div class="flex gap-3">
+                <!-- Escondido na compra do Portal do Atleta KF (só o aplicativo, sem planilha no Treinus) -->
+                <div id="treinus-step" class="flex gap-3">
                     <div class="w-8 h-8 rounded-lg bg-lord-gold/10 border border-lord-gold/20 text-lord-gold flex items-center justify-center shrink-0">
                         <i data-lucide="smartphone" class="w-4 h-4"></i>
                     </div>
@@ -187,7 +188,7 @@
 
             <!-- Buttons -->
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="https://portaldoatleta.karinafranzin.com.br/login" class="px-8 py-4 bg-karina-orange text-white font-extrabold rounded-full transition transform hover:-translate-y-0.5 hover:shadow-lg text-sm uppercase">
+                <a id="portal-btn" href="https://portaldoatleta.karinafranzin.com.br/login" class="px-8 py-4 bg-karina-orange text-white font-extrabold rounded-full transition transform hover:-translate-y-0.5 hover:shadow-lg text-sm uppercase">
                     Acessar Portal do Aluno
                 </a>
                 <a href="/" class="px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold rounded-full transition text-sm uppercase">
@@ -267,11 +268,30 @@
 
         // Ajusta mensagem de sucesso baseada no método de pagamento
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('type') === 'pix') {
+        const isPix = urlParams.get('type') === 'pix';
+        if (isPix) {
             const msgEl = document.getElementById('success-message');
             if (msgEl) {
                 msgEl.textContent = 'Seja bem-vindo(a) à assessoria esportiva! O seu pagamento via PIX foi confirmado com sucesso.';
             }
+        }
+
+        // Compra do Portal do Atleta KF (só o aplicativo): sem boas-vindas à assessoria e sem Treinus.
+        // O js/checkout.js manda ?produto=portal; o last_purchase cobre links antigos.
+        let isPortal = urlParams.get('produto') === 'portal';
+        try {
+            const lp = JSON.parse(sessionStorage.getItem('last_purchase') || 'null');
+            if (lp && lp.comboKey === 'portal_atleta') isPortal = true;
+        } catch (e) { /* sessionStorage indisponível */ }
+        if (isPortal) {
+            document.title = 'Compra confirmada | Portal do Atleta KF';
+            document.getElementById('success-title').textContent = 'COMPRA CONFIRMADA! 🎉';
+            document.getElementById('success-message').textContent = isPix
+                ? 'Seu acesso ao Portal do Atleta KF está liberado. O seu pagamento via PIX foi confirmado com sucesso.'
+                : 'Seu acesso ao Portal do Atleta KF está liberado. O seu pagamento foi processado e aprovado com sucesso via cartão de crédito.';
+            document.getElementById('email-step-text').textContent = 'Enviamos suas credenciais do Portal do Atleta (Login e Senha Temporária) e instruções.';
+            document.getElementById('treinus-step').classList.add('hidden');
+            document.getElementById('portal-btn').textContent = 'Acessar o Portal do Atleta';
         }
 
         // Dispara evento de conversão se houver dados da última compra
