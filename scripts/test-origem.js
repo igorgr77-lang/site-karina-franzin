@@ -85,6 +85,10 @@ igual(semStorage.window.kfOrigem(), {}, "sem sessionStorage devolve objeto vazio
 const guias = fs.readFileSync(path.join(ROOT, "js", "guias.js"), "utf8");
 ok(/origin:\s*typeof window\.kfOrigem === 'function'/.test(guias), "js/guias.js envia o campo origin com window.kfOrigem()");
 
+// 12b. O checkout do Portal (Pix e cartão) também envia a origem
+const checkout = fs.readFileSync(path.join(ROOT, "js", "checkout.js"), "utf8");
+ok((checkout.match(/origin:\s*typeof window\.kfOrigem === 'function'/g) || []).length === 2, "js/checkout.js envia origin no Pix e no cartão");
+
 // 13. Nenhum pedido de rede no registro da origem
 const bloco = navbar.slice(navbar.indexOf("ORIGEM DA VISITA"), navbar.indexOf("NAVBAR SYSTEM"));
 ok(!/fetch\(|XMLHttpRequest|sendBeacon|new Image\(/.test(bloco), "o registro de origem não faz pedido à rede");

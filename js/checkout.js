@@ -1068,7 +1068,9 @@
                     phone: phone,
                     cpf: cpf,
                     planKey: isProductKey ? undefined : selectedComboKey,
-                    productKey: isProductKey ? selectedComboKey : undefined
+                    productKey: isProductKey ? selectedComboKey : undefined,
+                    // De onde a pessoa veio (guardado por js/navbar.js); o sistema limpa e mostra no painel
+                    origin: typeof window.kfOrigem === 'function' ? window.kfOrigem() : undefined
                 };
 
                 fetch(`${API_BASE_URL}/api/payments/efi/checkout-pix`, {
@@ -1290,6 +1292,7 @@
                         installments: document.getElementById('card-installments').value,
                         comboKey: isProductKey ? undefined : document.getElementById('form-combo-key').value,
                         productKey: isProductKey ? document.getElementById('form-combo-key').value : undefined,
+                        origin: typeof window.kfOrigem === 'function' ? window.kfOrigem() : undefined,
                         customer: {
                             name: document.getElementById('cust-name').value.trim(),
                             email: document.getElementById('cust-email').value.trim(),
