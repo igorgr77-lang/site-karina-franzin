@@ -779,6 +779,23 @@
             return '/planos/sucesso.html' + (query ? '?' + query : '');
         }
 
+        // Passos do checkout no Google Analytics, entre abrir o checkout (begin_checkout) e a compra (purchase).
+        // Só vai para os relatórios de quem aceitou os cookies (Consent Mode em js/analytics.js).
+        // Não envia dados pessoais: só o produto, o valor e a forma de pagamento.
+        function trackCheckoutStep(eventName, paymentType) {
+            if (typeof gtag !== 'function') return;
+            const comboEl = document.getElementById('form-combo-key');
+            const comboKey = comboEl ? comboEl.value : '';
+            const plan = PLANS_DATA[comboKey];
+            if (!plan) return;
+            gtag('event', eventName, {
+                currency: 'BRL',
+                value: plan.total,
+                payment_type: paymentType,
+                items: [{ item_id: comboKey, item_name: plan.name, price: plan.total, quantity: 1 }]
+            });
+        }
+
         // Abrir Modal de Checkout
         function openCheckout(comboKey) {
             if (pollingInterval) {
@@ -1101,6 +1118,7 @@
                         document.getElementById('pix-qrcode-loading').classList.add('hidden');
                         
                         document.getElementById('pix-copia-cola').value = data.data.qrcode;
+                        trackCheckoutStep('add_payment_info', 'pix');
 
                         try {
                             sessionStorage.setItem('last_purchase', JSON.stringify({
@@ -1119,6 +1137,7 @@
                         document.getElementById('submit-btn').classList.remove('hidden');
                         document.getElementById('checkout-terms-container').classList.remove('hidden');
                         document.getElementById('step-pix').classList.add('hidden');
+                        trackCheckoutStep('checkout_falhou', 'pix');
                         errorDiv.textContent = data.message || 'Falha ao gerar cobrança PIX.';
                         errorDiv.classList.remove('hidden');
                     }
@@ -1129,6 +1148,7 @@
                     document.getElementById('submit-btn').classList.remove('hidden');
                     document.getElementById('checkout-terms-container').classList.remove('hidden');
                     document.getElementById('step-pix').classList.add('hidden');
+                    trackCheckoutStep('checkout_falhou', 'pix');
                     errorDiv.textContent = 'Erro de comunicação ao solicitar PIX. Tente novamente.';
                     errorDiv.classList.remove('hidden');
                 });
@@ -1329,6 +1349,7 @@
                         }
                     };
 
+                    trackCheckoutStep('add_payment_info', 'credit_card');
                     return fetch(`${API_BASE_URL}/api/payments/efi/checkout`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -1361,7 +1382,8 @@
                         // Sucesso! Redireciona
                         window.location.href = successUrl();
                     } else {
-                        // Erro retornado pelo controller
+                        // Erro retornado pelo controller (ex.: cartão recusado)
+                        trackCheckoutStep('checkout_falhou', 'credit_card');
                         errorDiv.textContent = translateCheckoutError(data.message);
                         errorDiv.classList.remove('hidden');
                     }
@@ -1369,6 +1391,7 @@
                 .catch(err => {
                     console.error(err);
                     setSubmitButtonLoading(false);
+                    trackCheckoutStep('checkout_falhou', 'credit_card');
                     errorDiv.textContent = translateCheckoutError(err);
                     errorDiv.classList.remove('hidden');
                 });
