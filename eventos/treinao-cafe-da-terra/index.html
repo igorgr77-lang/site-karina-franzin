@@ -258,6 +258,17 @@
             </a>
           </div>
 
+          <!-- Prazo de inscrição -->
+          <div class="bg-brand-orange/10 border-2 border-brand-orange/60 p-4 rounded-2xl flex items-center gap-3 text-left">
+            <div class="w-10 h-10 rounded-xl bg-brand-orange text-white flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-extrabold text-white">Inscrições até domingo, 13/12</div>
+              <div class="text-xs text-neutral-300">Confirme sua presença no Strava até essa data para a Karina organizar o café da manhã.</div>
+            </div>
+          </div>
+
           <!-- CTAs -->
           <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-2 justify-center lg:justify-start">
             <a href="#strava" class="bg-[#FC4C02] hover:bg-[#e04402] text-white font-extrabold px-7 py-4 rounded-2xl text-base uppercase tracking-wider transition-all shadow-xl text-center flex items-center justify-center gap-3">
@@ -273,7 +284,7 @@
               <span>Adicionar à Agenda</span>
             </button>
           </div>
-          <p class="text-xs text-neutral-500 text-center lg:text-left -mt-2">A confirmação de presença é pelo Strava, em 2 passos. Os avisos do dia saem no grupo do WhatsApp.</p>
+          <p class="text-xs text-neutral-500 text-center lg:text-left -mt-2">A confirmação de presença é pelo Strava, em 2 passos, até 13/12. Os avisos do dia saem no grupo do WhatsApp.</p>
         </div>
 
         <!-- Lateral -->
@@ -350,6 +361,7 @@
         <span class="bg-[#FC4C02]/10 text-[#FC4C02] border border-[#FC4C02]/30 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Confirme sua presença</span>
         <h2 class="font-bebas text-4xl sm:text-5xl text-white">COMO PARTICIPAR EM <span class="text-[#FC4C02]">2 PASSOS</span></h2>
         <p class="text-neutral-400 text-sm sm:text-base">O treinão é um evento do clube da Karina no Strava. Para confirmar presença, primeiro entre no clube e depois toque em "Participar" no evento.</p>
+        <p class="inline-flex items-center gap-2 bg-brand-orange/10 border border-brand-orange/50 text-white font-bold text-sm px-4 py-2 rounded-full"><i class="fa-solid fa-hourglass-half text-brand-orange"></i> Inscrições até domingo, 13/12</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -734,7 +746,7 @@
     function addToCalendar() {
       if (typeof gtag === 'function') gtag('event', 'add_to_calendar_treinao_terra');
       const title = encodeURIComponent('Treinão da Terra com Café da Manhã - Karina Franzin');
-      const details = encodeURIComponent('Concentração 6h30, largada 7h00. 5 km de corrida ou caminhada na terra, café da manhã e sorteio de brindes depois do treino. Leve 1 caixa de bombom (inscrição solidária). Confirme presença no Strava: https://strava.app.link/alvvYqDsy8b . Detalhes: https://karinafranzin.com.br/eventos/treinao-cafe-da-terra/');
+      const details = encodeURIComponent('Concentração 6h30, largada 7h00. 5 km de corrida ou caminhada na terra, café da manhã e sorteio de brindes depois do treino. Leve 1 caixa de bombom (inscrição solidária). Confirme presença no Strava até 13/12: https://strava.app.link/alvvYqDsy8b . Detalhes: https://karinafranzin.com.br/eventos/treinao-cafe-da-terra/');
       const location = encodeURIComponent('Areia e Pedra Da Terra, Votuporanga - SP');
       const dates = '20261219T093000Z/20261219T123000Z';
       window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`, '_blank');
@@ -743,7 +755,7 @@
     // --- 3. COMPARTILHAR NO WHATSAPP ---
     function shareEvent() {
       if (typeof gtag === 'function') gtag('event', 'share_whatsapp_treinao_terra');
-      const shareText = `🏆 *TREINÃO DA TERRA* com a Karina Franzin!\nVamos fechar o ano juntos: 5 km de corrida ou caminhada na terra + café da manhã e sorteio de brindes ☕🎁\n\n📅 Sábado, 19/12\n⏰ 6h30 concentração · 7h00 largada\n📍 Areia e Pedra Da Terra\n🍫 Inscrição solidária: 1 caixa de bombom\n\nDetalhes e como confirmar presença: https://karinafranzin.com.br/eventos/treinao-cafe-da-terra/`;
+      const shareText = `🏆 *TREINÃO DA TERRA* com a Karina Franzin!\nVamos fechar o ano juntos: 5 km de corrida ou caminhada na terra + café da manhã e sorteio de brindes ☕🎁\n\n📅 Sábado, 19/12\n⏰ 6h30 concentração · 7h00 largada\n📍 Areia e Pedra Da Terra\n🍫 Inscrição solidária: 1 caixa de bombom\n⏳ Inscrições até 13/12\n\nDetalhes e como confirmar presença: https://karinafranzin.com.br/eventos/treinao-cafe-da-terra/`;
       window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
     }
 
