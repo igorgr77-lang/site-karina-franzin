@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { ROOT, OUT_DIR, BUILD_DIR, PALETTE, FORMATS, ROLES, KIT_FORMAT } = require('./config');
 const designs = require('./pages');
+const campanhas = require('./campanhas');
 
 const fails = [];
 const check = (ok, msg) => { if (!ok) fails.push(msg); };
@@ -44,7 +45,7 @@ function boxTouchesFaixa(b, fx) {
 const all = [];
 if (roda('modelo') || roda('arte') || roda('arquivos')) {
   const { layoutPage } = require('./layouts');
-  for (const d of designs) for (const p of d.pages) all.push({ d, p, L: layoutPage(p, d.format) });
+  for (const d of [...designs, ...campanhas]) for (const p of d.pages) all.push({ d, p, L: layoutPage(p, d.format) });
 }
 
 if (roda('modelo')) {
@@ -83,7 +84,7 @@ if (roda('arte')) {
   const sharp = require('sharp');
   const { buildFiles } = require('./art');
   (async () => {
-    const files = await buildFiles(designs);
+    const files = await buildFiles([...designs, ...campanhas]);
     for (const { d, p, L } of all) {
       const id = `${d.id}:${p.id}`;
       const fl = files.get(id);
@@ -100,11 +101,12 @@ if (roda('arte')) {
 
 if (roda('arquivos')) {
   check(['pptx', 'pdf'].includes(KIT_FORMAT), `KIT_FORMAT definido (está ${KIT_FORMAT})`);
-  for (const d of designs) {
-    const file = path.join(OUT_DIR, `${d.id}.${KIT_FORMAT}`);
+  const alvos = [...designs.map((d) => [d, `${d.id}.${KIT_FORMAT}`]), ...campanhas.map((d) => [d, `campanhas/${d.id}.pptx`])];
+  for (const [d, nome] of alvos) {
+    const file = path.join(OUT_DIR, nome);
     if (!fs.existsSync(file)) { check(false, `falta ${path.relative(ROOT, file)}`); continue; }
     const buf = fs.readFileSync(file).toString('latin1');
-    const n = KIT_FORMAT === 'pptx'
+    const n = file.endsWith('.pptx')
       ? new Set(buf.match(/ppt\/slides\/slide\d+\.xml/g) || []).size
       : (buf.match(/\/Type\s*\/Page[^s]/g) || []).length;
     check(n === d.pages.length, `${d.id}: ${n} páginas no arquivo (esperado ${d.pages.length})`);
