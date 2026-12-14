@@ -2,7 +2,7 @@
  * Página /portal-do-atleta/: mostra a oferta de lançamento (preço e botão de compra) no lugar da Lista VIP.
  *
  * Dois modos, trocados só pela constante VENDA_ABERTA:
- *  - true  = venda aberta ao público: todo mundo vê a oferta (modo de 07/12 a 13/12/2026; no dia 14 volta para false).
+ *  - true  = venda aberta ao público: todo mundo vê a oferta (foi o modo de 07/12 a 13/12/2026).
  *  - false = só para quem tem guia: a oferta aparece para quem chegou pelo final de um guia em PDF
  *            (?utm_source=guia-...&utm_medium=ebook, guardado por js/navbar.js, que carrega antes deste arquivo);
  *            os demais veem a Lista VIP. Sem JavaScript, a página mostra a Lista VIP.
@@ -13,7 +13,7 @@
 (function () {
     'use strict';
 
-    var VENDA_ABERTA = true;
+    var VENDA_ABERTA = false;
 
     var origin = typeof window.kfOrigem === 'function' ? window.kfOrigem() : {};
     var fromGuide = /^guia-/.test(origin.source || '') || origin.medium === 'ebook';
