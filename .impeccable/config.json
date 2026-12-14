@@ -1,0 +1,43 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "node_modules/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-05T23:50:41.610Z",
+        "reason": "Fonte de texto definida no MANUAL_DE_MARCA.md"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "planos/index.template.html"
+        ],
+        "createdAt": "2026-12-06T00:24:52.036Z",
+        "reason": "Claude, verificado na crítica: as duas <img src=\"\"> (#pix-qrcode-img e #lightboxImage) recebem src por JavaScript"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "guias/index.template.html"
+        ],
+        "createdAt": "2026-12-06T21:16:17.072Z",
+        "reason": "Claude: falso positivo; os blocos têm padding p-5/p-6 (20-24px) do Tailwind via CDN, que o hook não lê estaticamente"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "guias/index.html"
+        ],
+        "createdAt": "2026-12-06T21:16:17.143Z",
+        "reason": "Claude: falso positivo; os blocos têm padding p-5/p-6 (20-24px) do Tailwind via CDN, que o hook não lê estaticamente"
+      }
+    ]
+  }
+}

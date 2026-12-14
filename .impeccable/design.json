@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:26:10.132Z",
+  "title": "Design System: Karina Franzin · Assessoria de Corrida",
+  "extensions": {
+    "colorMeta": {
+      "laranja-k": {
+        "role": "primary",
+        "displayName": "Laranja K",
+        "tonalRamp": [
+          "#4a1806",
+          "#7a2709",
+          "#a8360d",
+          "#d4440f",
+          "#ff6b35",
+          "#ff8d63",
+          "#ffb497",
+          "#ffe0d3"
+        ]
+      },
+      "laranja-k-fundo": {
+        "role": "primary",
+        "displayName": "Laranja Fundo"
+      },
+      "laranja-tom-sobre-tom": {
+        "role": "primary",
+        "displayName": "Laranja Tom sobre Tom"
+      },
+      "preto-carbono": {
+        "role": "neutral",
+        "displayName": "Preto Carbono",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#1a1a1a",
+          "#262626",
+          "#3a3a3a",
+          "#555555",
+          "#8a8a8a",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "preto-tom-sobre-tom": {
+        "role": "neutral",
+        "displayName": "Preto Tom sobre Tom"
+      },
+      "branco": {
+        "role": "neutral",
+        "displayName": "Branco"
+      },
+      "cinza-secao": {
+        "role": "neutral",
+        "displayName": "Cinza Seção"
+      },
+      "cinza-linha": {
+        "role": "neutral",
+        "displayName": "Cinza Linha"
+      },
+      "cinza-texto": {
+        "role": "neutral",
+        "displayName": "Cinza Texto"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título principal da página, um por página. Itálico, maiúsculas."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de seção. Itálico, maiúsculas."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título de card, plano, passo."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas, descritores, texto de botão. Maiúsculas espaçadas."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Pace, tempo, distância, preço."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, até 68ch."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Subtítulo abaixo do título principal."
+      }
+    },
+    "shadows": [
+      {
+        "name": "flutuante",
+        "value": "0 8px 24px rgba(0, 0, 0, 0.18)",
+        "purpose": "Só para o que flutua de verdade: menu aberto, modal, botão do WhatsApp."
+      }
+    ],
+    "motion": [
+      {
+        "name": "padrao",
+        "value": "0.2s ease-out",
+        "purpose": "Troca de cor em hover e foco. Sem pulo nem bounce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "968px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação de assinatura, um por bloco, leva a /planos.",
+      "html": "<button class=\"ds-btn-primary\">VER OS PLANOS</button>",
+      "css": ".ds-btn-primary { background: #ff6b35; color: #1a1a1a; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 16px 32px; border: none; border-radius: 4px; cursor: pointer; transition: background 0.2s ease-out; } .ds-btn-primary:hover { background: #e55a25; } .ds-btn-primary:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Botão sobre escuro",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Botão branco sobre bloco laranja ou foto.",
+      "html": "<div style=\"background:#ff6b35;padding:24px\"><button class=\"ds-btn-on-dark\">QUERO COMEÇAR</button></div>",
+      "css": ".ds-btn-on-dark { background: #fff; color: #1a1a1a; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 16px 32px; border: none; border-radius: 4px; cursor: pointer; transition: background 0.2s ease-out; } .ds-btn-on-dark:hover { background: #f5f5f5; } .ds-btn-on-dark:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Botão contorno claro",
+      "kind": "button",
+      "refersTo": "button-outline-light",
+      "description": "Ação secundária sobre fundo escuro.",
+      "html": "<div style=\"background:#1a1a1a;padding:24px\"><button class=\"ds-btn-outline\">FALAR NO WHATSAPP</button></div>",
+      "css": ".ds-btn-outline { background: transparent; color: #fff; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 30px; border: 2px solid #fff; border-radius: 4px; cursor: pointer; transition: background 0.2s ease-out, color 0.2s ease-out; } .ds-btn-outline:hover { background: #fff; color: #1a1a1a; } .ds-btn-outline:focus-visible { outline: 2px solid #ff6b35; outline-offset: 3px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Card chapado sobre cinza seção.",
+      "html": "<div style=\"background:#f5f5f5;padding:24px\"><div class=\"ds-card\"><span class=\"ds-card-num\">5 KM</span><h3 class=\"ds-card-title\">DO ZERO AOS 5 KM</h3><p class=\"ds-card-text\">Oito semanas, três treinos por semana, com acompanhamento no WhatsApp.</p></div></div>",
+      "css": ".ds-card { background: #fff; color: #1a1a1a; border-radius: 8px; padding: 32px; border: 1px solid #e0e0e0; } .ds-card-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 2rem; color: #ff6b35; font-variant-numeric: tabular-nums; } .ds-card-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.5rem; margin: 8px 0; } .ds-card-text { font-family: Inter, sans-serif; color: #555; line-height: 1.6; margin: 0; }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de formulário (checkout, Lista VIP).",
+      "html": "<input class=\"ds-input\" placeholder=\"Seu nome\">",
+      "css": ".ds-input { font-family: Inter, sans-serif; font-size: 1rem; padding: 14px 16px; border: 1px solid #e0e0e0; border-radius: 4px; background: #fff; color: #1a1a1a; width: 280px; transition: border-color 0.2s ease-out; } .ds-input:focus-visible { outline: 2px solid #ff6b35; outline-offset: 1px; border-color: #ff6b35; }"
+    },
+    {
+      "name": "Navbar",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Navbar preta sólida das páginas internas.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">KARINA FRANZIN</span><a class=\"ds-nav-link\" href=\"#\">Blog</a><a class=\"ds-nav-link\" href=\"#\">Eventos</a><a class=\"ds-nav-cta\" href=\"#\">PLANOS</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; background: #1a1a1a; height: 72px; padding: 0 20px; } .ds-nav-logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-style: italic; color: #fff; margin-right: auto; } .ds-nav-link { font-family: Inter, sans-serif; color: #fff; text-decoration: none; } .ds-nav-link:hover { color: #ff6b35; } .ds-nav-cta { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.12em; background: #ff6b35; color: #1a1a1a; padding: 10px 18px; border-radius: 4px; text-decoration: none; } .ds-nav-cta:hover { background: #e55a25; } .ds-nav-link:focus-visible, .ds-nav-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Etiqueta curta (nível, prova, categoria).",
+      "html": "<span class=\"ds-tag\">INICIANTE</span>",
+      "css": ".ds-tag { display: inline-block; background: #ff6b35; color: #1a1a1a; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.875rem; letter-spacing: 0.12em; padding: 4px 10px; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Pelotão da Karina",
+    "overview": "O site é um pelotão: gente de verdade correndo junto, com a Karina na frente puxando o ritmo. As fotos de alunos e da própria Karina, suados, cansados e sorrindo na chegada, são a principal superfície do site. A marca envolve as fotos: laranja chapado, preto carbono e branco, títulos em Barlow Condensed ExtraBold Itálico em maiúsculas, que lembram número de peito e faixa de chegada. O resto da interface fica em segundo plano para as pessoas aparecerem. O sistema é chapado. A cor e o contraste fazem o trabalho que sombra, brilho e degradê fariam. O ambiente padrão é o celular, quase sempre dentro do navegador do Instagram.",
+    "keyCharacteristics": [
+      "Fotos reais de corredores como superfície principal, nunca banco de imagem nem estúdio.",
+      "Três cores chapadas (laranja, preto, branco) mais dois cinzas de apoio. Sem azul, roxo ou dourado.",
+      "Títulos em Barlow Condensed ExtraBold Itálico em maiúsculas, e texto corrido em Inter.",
+      "Números de corrida (pace, tempo, distância) em Barlow Condensed Medium, tabulares.",
+      "Superfícies chapadas: quase sem sombra, cantos de 4–8px."
+    ],
+    "rules": [
+      {
+        "name": "The Chapado Rule",
+        "body": "Cor é sempre sólida. Nada de degradê, nem preto-para-cinza, nem véu laranja sobre foto. Para escurecer uma foto e dar leitura ao texto, use uma camada preta sólida com opacidade.",
+        "section": "colors"
+      },
+      {
+        "name": "The Texto Preto no Laranja Rule",
+        "body": "Branco sobre o Laranja K tem contraste de 2,8:1 e não passa nem para texto grande. Sobre laranja, texto e botão de texto são sempre Preto Carbono (6,4:1). O K branco do logo é desenho, não texto, e continua branco. Laranja como cor de texto só sobre preto; sobre branco, use o laranja escuro #a8360d da escala tonal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Três Cores Rule",
+        "body": "Laranja, preto e branco são a marca, e os cinzas só apoiam. Azul e roxo são proibidos pelo manual. O dourado e o âmbar e o preto #0a0a0a das páginas em Tailwind são desvio a migrar para Laranja K e Preto Carbono.",
+        "section": "colors"
+      },
+      {
+        "name": "The Uma Família de Título Rule",
+        "body": "Todo título, botão e etiqueta usa Barlow Condensed. Oswald e Montserrat são desvio e devem ser trocados por Barlow ao mexer nessas páginas.",
+        "section": "typography"
+      },
+      {
+        "name": "The Inter Fica Rule",
+        "body": "Inter é escolha do manual de marca, não um padrão genérico. Não troque por outra fonte de texto.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sem Brilho Rule",
+        "body": "Nenhuma sombra colorida, brilho ou glow. Uma sombra neutra discreta só se justifica em elemento que flutua de verdade sobre o conteúdo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do colocar uma foto real de corredor (aluno ou Karina) no primeiro bloco de toda página de venda.",
+      "Do escrever títulos em Barlow Condensed 800 itálico maiúsculo, e números de corrida em Barlow 500 tabular.",
+      "Do usar blocos inteiros de laranja chapado para os momentos de impacto, com o K gigante tom sobre tom ao fundo.",
+      "Do manter um único botão laranja por bloco, apontando para /planos.",
+      "Do testar cada página a 360px de largura antes de dar por pronta."
+    ],
+    "donts": [
+      "Don't usar degradê de nenhum tipo (Chapado Rule).",
+      "Don't usar azul, roxo, dourado ou âmbar.",
+      "Don't usar Oswald, Montserrat ou qualquer fonte de título que não seja Barlow Condensed.",
+      "Don't aplicar sombra colorida, glow ou brilho em botões, logo ou cards.",
+      "Don't usar faixa colorida na lateral de cards e depoimentos.",
+      "Don't usar setas decorativas nas peças da marca.",
+      "Don't usar foto de banco de imagem, de estúdio ou de modelo posado.",
+      "Don't pôr texto corrido cinza sobre laranja ou sobre preto."
+    ]
+  }
+}

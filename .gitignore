@@ -51,6 +51,10 @@ scratch/
 !/CNAME
 !/site.webmanifest
 !/.agents/
+# Impeccable: config e sistema de design são versionados; as pastas de execução se ignoram sozinhas
+!/.impeccable/
+/.impeccable/config.local.json
+/.impeccable/hook.cache.json
 
 # Referências locais e rascunhos
 /modelofrontend/
