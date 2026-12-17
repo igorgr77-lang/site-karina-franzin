@@ -20,7 +20,7 @@ module.exports = [
       { id: 'superacao', layout: 'foto', theme: 'resultados', photo: 'assets/marca/kit/campanhas/fotos/aluna-chegada.jpg', c: { etiqueta: 'Além dos recordes', titulo: 'Quantas vezes você se surpreendeu?', texto: 'A primeira vez numa distância nova. O desafio que parecia impossível. O dia em que quis parar e continuou.' } },
       { id: 'reflexao', layout: 'texto', theme: 'venda', c: { etiqueta: 'A pergunta mais importante', titulo: 'Você é a mesma pessoa de janeiro?', texto: 'O que a corrida mudou em você?' } },
       { id: 'conceito', layout: 'final', theme: 'dicas', c: { titulo: 'Nem toda conquista cabe no Strava', texto: 'Algumas estão nas amizades, na coragem e na pessoa que você se tornou no caminho.' } },
-      { id: 'interacao', layout: 'final', theme: 'eventos', c: { titulo: 'Qual foi sua maior conquista este ano?', texto: 'Não precisa ter sido a mais rápida nem a mais longa. Conta aqui nos comentários.' } },
+      { id: 'interacao', layout: 'final', theme: 'eventos', c: { titulo: 'O que a corrida te trouxe?', texto: 'Em 2026: a primeira prova, o treino que você não faltou, uma amizade nova. Conta aqui nos comentários.' } },
     ],
   },
 ];
