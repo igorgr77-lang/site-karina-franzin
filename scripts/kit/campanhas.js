@@ -12,4 +12,15 @@ module.exports = [
       { id: 'lista-vip', layout: 'final', theme: 'eventos', c: { titulo: 'Entre na Lista VIP', texto: 'O link está na bio. É grátis e sem compromisso: você é avisado antes de todo mundo quando as vagas abrirem.' } },
     ],
   },
+  {
+    id: 'carrossel-retrospectiva-2026', titulo: 'Carrossel Retrospectiva 2026', format: 'feed', pages: [
+      { id: 'capa', layout: 'capa', theme: 'eventos', c: { etiqueta: 'Retrospectiva 2026', titulo: 'Seu ano foi além dos números', texto: 'O que o seu Strava não conta sobre você?', dica: 'Arrasta para o lado' } },
+      { id: 'contexto', layout: 'texto', theme: 'venda', c: { etiqueta: 'O que o app mostra', titulo: 'Km, horas, pace e recordes', texto: 'Números importam. Mas será que eles contam tudo o que a corrida foi para você este ano?' } },
+      { id: 'experiencias', layout: 'foto', theme: 'resultados', photo: 'assets/img/treinao-cafe-da-terra/galeria/treinao-halloween.webp', c: { etiqueta: 'Além dos quilômetros', titulo: 'Quantas pessoas novas você conheceu?', texto: 'Quantos lugares descobriu correndo? Quantas histórias viveu pelo caminho?' } },
+      { id: 'superacao', layout: 'foto', theme: 'resultados', photo: 'assets/img/alunos-podio-03.jpg', c: { etiqueta: 'Além dos recordes', titulo: 'Quantas vezes você se surpreendeu?', texto: 'A primeira vez numa distância nova. O desafio que parecia impossível. O dia em que quis parar e continuou.' } },
+      { id: 'reflexao', layout: 'texto', theme: 'venda', c: { etiqueta: 'A pergunta mais importante', titulo: 'Você é a mesma pessoa de janeiro?', texto: 'O que a corrida mudou em você?' } },
+      { id: 'conceito', layout: 'final', theme: 'dicas', c: { titulo: 'Nem toda conquista cabe no Strava', texto: 'Algumas estão nas amizades, na coragem e na pessoa que você se tornou no caminho.' } },
+      { id: 'interacao', layout: 'final', theme: 'eventos', c: { titulo: 'Qual foi sua maior conquista este ano?', texto: 'Não precisa ter sido a mais rápida nem a mais longa. Conta aqui nos comentários.' } },
+    ],
+  },
 ];

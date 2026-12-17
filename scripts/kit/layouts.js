@@ -62,6 +62,16 @@ const LAYOUTS = {
       T('numero', c.tempo, f.x, base + 170, 640, 200, 190, t.numero),
     ];
   },
+  // Foto em cima, pergunta grande embaixo (campanhas).
+  foto(c, f, t, extra) {
+    const base = f.V ? 900 : 600;
+    extra.photo = { x: 0, y: 0, w: f.W, h: base };
+    return [
+      c.etiqueta && T('etiqueta', c.etiqueta, f.x, base + 50, f.w * 0.8, 44, 32, t.etiqueta),
+      T('titulo', c.titulo, f.x, base + 110, f.w * 0.85, 270, f.V ? 100 : 88, t.titulo),
+      c.texto && T('texto', c.texto, f.x, base + 400, f.w * 0.85, 160, f.V ? 40 : 36, t.texto),
+    ];
+  },
   depoimento(c, f, t, extra) {
     extra.photo = { x: f.x, y: f.top + 20, w: 340, h: 340 };
     return [
