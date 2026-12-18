@@ -3,7 +3,7 @@
   "metadata": {
     "name": "Seguralta Marathon 2027 – 10 km",
     "city": "São José do Rio Preto - SP",
-    "author": "Wikiloc (percurso de referência da edição 2026)"
+    "author": "Percurso oficial da Seguralta Marathon 2027 (SBR Sports)"
   },
   "race": {
     "title": "Estratégia Seguralta Marathon 10 km",
@@ -69,7 +69,7 @@
         "largada": "A largada e a chegada são na Estrada Alberto Barison, em frente ao Shopping Iguatemi São José do Rio Preto. A concentração começa às 4h00.",
         "subida": "Sim, duas. A primeira é a volta pela Av. JK, do Km 2,6 ao 4,6: +32 m em 2 km, longa e constante. A segunda é a da Av. das Andorinhas, do Km 8,6 ao 9,0, mais curta e mais forte (cerca de 4%), já no fim da prova. São +81,7 m de subida acumulada.",
         "altimetria": "A altitude vai de 551,7 m, no fundo do vale da Av. das Andorinhas (Km 8,6), a 584,4 m, no fim da subida da Av. JK (Km 4,6). São +81,7 m de subida e -81,5 m de descida.",
-        "gpx": "Nesta página: no botão \"Baixar o GPX do percurso\" ou na aba \"Percurso para o Relógio\". É o traçado já corrigido (10,00 km), feito a partir do percurso de referência da edição 2026, que a organização divulga no site oficial e que pode ter ajustes para 2027. Ele está pronto para importar no Garmin, Coros, Polar ou Suunto.",
+        "gpx": "Nesta página: no botão \"Baixar o GPX do percurso\" ou na aba \"Percurso para o Relógio\". É o traçado já corrigido (10,00 km), feito a partir do percurso oficial de 2027, divulgado no site oficial da prova. Ele está pronto para importar no Garmin, Coros, Polar ou Suunto.",
         "pace": "Digite seu tempo alvo no topo desta página. A calculadora mostra o pace de cada um dos 6 trechos: mais rápido na descida da Av. JK e da Guido Vitagliano e mais lento nas duas subidas. Também mostra as parciais km a km e uma cola de pulso para imprimir.",
         "data": "A Seguralta Marathon 2027 é no domingo, 25/04/2027, em São José do Rio Preto – SP. As inscrições vão de 15/12/2026 a 11/04/2027 (ou até esgotar), e a retirada de kits é de 22 a 24/04/2027."
       },
@@ -204,7 +204,7 @@
       "desde": "2026-12-15"
     },
     "fontePercurso": {
-      "texto": "Percurso de referência da edição 2026, sujeito a ajustes para 2027, no site oficial",
+      "texto": "Percurso oficial de 2027, divulgado no site oficial",
       "url": "https://sbrsports.com.br/produto/seguralta-marathon-2027/"
     }
   }

@@ -31,7 +31,7 @@ window.COURSE_DATA = {
   metadata: {
     "name": "Seguralta Marathon 2027 – Meia Maratona (21 km)",
     "city": "São José do Rio Preto - SP",
-    "author": "Wikiloc (percurso de referência da edição 2026)",
+    "author": "Percurso oficial da Seguralta Marathon 2027 (SBR Sports)",
     "startElevation": 580.75,
     "minElevation": 504.83,
     "maxElevation": 584.34,

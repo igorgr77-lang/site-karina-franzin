@@ -3,7 +3,7 @@
   "metadata": {
     "name": "Seguralta Marathon 2027 – 5 km",
     "city": "São José do Rio Preto - SP",
-    "author": "Wikiloc (percurso de referência da edição 2026)"
+    "author": "Percurso oficial da Seguralta Marathon 2027 (SBR Sports)"
   },
   "race": {
     "title": "Estratégia Seguralta Marathon 5 km",
@@ -65,7 +65,7 @@
         "largada": "A largada e a chegada são na Estrada Alberto Barison, em frente ao Shopping Iguatemi São José do Rio Preto. A concentração começa às 4h00.",
         "subida": "Uma subida forte: a da Av. das Andorinhas, do Km 3,6 ao 4,3, com +26 m em 690 m (cerca de 4% de média). Ela tem 60% de toda a subida da prova. O resto do percurso é quase plano, com exceção da descida da Guido Vitagliano.",
         "altimetria": "A altitude vai de 552,8 m, no fundo do vale da Av. das Andorinhas (Km 3,6), a 582,6 m, na reta final (Km 4,8). São +43,8 m de subida acumulada em 5 km.",
-        "gpx": "Nesta página: no botão \"Baixar o GPX do percurso\" ou na aba \"Percurso para o Relógio\". É o traçado já corrigido (5,00 km), feito a partir do percurso de referência da edição 2026, que a organização divulga no site oficial e que pode ter ajustes para 2027. Ele está pronto para importar no Garmin, Coros, Polar ou Suunto.",
+        "gpx": "Nesta página: no botão \"Baixar o GPX do percurso\" ou na aba \"Percurso para o Relógio\". É o traçado já corrigido (5,00 km), feito a partir do percurso oficial de 2027, divulgado no site oficial da prova. Ele está pronto para importar no Garmin, Coros, Polar ou Suunto.",
         "pace": "Digite seu tempo alvo no topo desta página. A calculadora mostra o pace de cada um dos 5 trechos, com o pace mais rápido na descida da Guido Vitagliano e mais lento na subida das Andorinhas, além das parciais km a km e de uma cola de pulso para imprimir.",
         "data": "A Seguralta Marathon 2027 é no domingo, 25/04/2027, em São José do Rio Preto – SP. As inscrições vão de 15/12/2026 a 11/04/2027 (ou até esgotar), e a retirada de kits é de 22 a 24/04/2027."
       },
@@ -181,7 +181,7 @@
       "desde": "2026-12-15"
     },
     "fontePercurso": {
-      "texto": "Percurso de referência da edição 2026, sujeito a ajustes para 2027, no site oficial",
+      "texto": "Percurso oficial de 2027, divulgado no site oficial",
       "url": "https://sbrsports.com.br/produto/seguralta-marathon-2027/"
     }
   }

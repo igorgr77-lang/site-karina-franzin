@@ -25,7 +25,7 @@ window.COURSE_DATA = {
   metadata: {
     "name": "Seguralta Marathon 2027 – 10 km",
     "city": "São José do Rio Preto - SP",
-    "author": "Wikiloc (percurso de referência da edição 2026)",
+    "author": "Percurso oficial da Seguralta Marathon 2027 (SBR Sports)",
     "startElevation": 580.83,
     "minElevation": 551.7,
     "maxElevation": 584.36,
