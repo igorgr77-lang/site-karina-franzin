@@ -221,7 +221,7 @@
 
   <!-- CSS global do site (navbar, rodapé, botão WhatsApp) + CSS da página -->
   <link rel="stylesheet" href="/css/styles.css?v=2d7c5bb8" />
-  <link rel="stylesheet" href="/percursos/assets/styles.css?v=f4149c85" />
+  <link rel="stylesheet" href="/percursos/assets/styles.css?v=c5651247" />
   <script src="/js/navbar.js?v=ba5c7394" defer></script>
 </head>
 <body>
@@ -488,7 +488,7 @@
     <section id="tabsSection" class="tabs-section">
       <div class="tabs-header">
         <div class="tabs-nav" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="tab-segments" data-gtag-event="estrategia_aba_segmentos" data-gtag-category="seguralta_marathon_21km" role="tab" aria-selected="true">
+          <button type="button" class="tab-btn" data-tab="tab-segments" data-gtag-event="estrategia_aba_segmentos" data-gtag-category="seguralta_marathon_21km" role="tab" aria-selected="false">
             <span class="tab-label-full">Estratégia em 9 Segmentos (Subidas e Descidas)</span>
             <span class="tab-label-short">9 Segmentos</span>
           </button>
@@ -496,7 +496,7 @@
             <span class="tab-label-full">Parciais Km a Km (Relógio GPS)</span>
             <span class="tab-label-short">Km a Km (GPS)</span>
           </button>
-          <button type="button" class="tab-btn" data-tab="tab-wristband" data-gtag-event="estrategia_aba_cola" data-gtag-category="seguralta_marathon_21km" role="tab" aria-selected="false">
+          <button type="button" class="tab-btn active" data-tab="tab-wristband" data-gtag-event="estrategia_aba_cola" data-gtag-category="seguralta_marathon_21km" role="tab" aria-selected="true">
             <span class="tab-label-full">Cola de Pulso / Imprimir</span>
             <span class="tab-label-short">Cola / Print</span>
           </button>
@@ -513,7 +513,7 @@
       </div>
 
       <!-- TAB 1: SEGMENTOS TÁTICOS -->
-      <div id="tab-segments" class="tab-content active">
+      <div id="tab-segments" class="tab-content">
         <div class="section-intro">
           <div>
             <h3>Divisão Tática Inteligente: Os 9 Blocos da Prova</h3>
@@ -560,7 +560,7 @@
       </div>
 
       <!-- TAB 3: WRISTBAND / QUICK CHEAT SHEET -->
-      <div id="tab-wristband" class="tab-content">
+      <div id="tab-wristband" class="tab-content active">
         <div class="wristband-layout">
           <div class="wristband-instructions">
             <h3>Gerador de "Cola de Pulso" e Card p/ Celular</h3>

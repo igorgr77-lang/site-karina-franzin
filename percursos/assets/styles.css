@@ -1334,6 +1334,10 @@ body {
   font-weight: 700;
 }
 
+.copy-feedback.hidden {
+  display: none;
+}
+
 .wristbands-preview-wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
