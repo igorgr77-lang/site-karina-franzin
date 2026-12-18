@@ -304,9 +304,11 @@ function renderCard(r, realizada = false) {
       + (realizada ? `\n              <span class="hub-card-done">Prova realizada</span>` : "");
   }
   const has = (f) => fs.existsSync(path.join(r.dir, f));
-  const img = has("banner.webp")
-    ? `<img src="/percursos/${r.slug}/${has("banner-1024w.webp") ? "banner-1024w.webp" : "banner.webp"}"
-                 srcset="${[has("banner-640w.webp") && `/percursos/${r.slug}/banner-640w.webp 640w`, has("banner-1024w.webp") && `/percursos/${r.slug}/banner-1024w.webp 1024w`, `/percursos/${r.slug}/banner.webp 1731w`].filter(Boolean).join(", ")}"
+  // card.webp (arte só do card) tem prioridade; senão o card usa o banner.webp, que também vira a prévia de link
+  const b = has("card.webp") ? "card" : "banner";
+  const img = has(`${b}.webp`)
+    ? `<img src="/percursos/${r.slug}/${has(`${b}-1024w.webp`) ? `${b}-1024w.webp` : `${b}.webp`}"
+                 srcset="${[has(`${b}-640w.webp`) && `/percursos/${r.slug}/${b}-640w.webp 640w`, has(`${b}-1024w.webp`) && `/percursos/${r.slug}/${b}-1024w.webp 1024w`, `/percursos/${r.slug}/${b}.webp 1731w`].filter(Boolean).join(", ")}"
                  sizes="(max-width: 768px) 100vw, 380px"
                  width="1024" height="538" alt="${esc(p.alt || `Banner da ${r.nome}`)}" decoding="async">`
     : profileSvg(r.data, r.slug.replace(/[^a-z0-9]/gi, ""));
@@ -339,7 +341,7 @@ const kmDe = (r) => r.data.race.officialDistanceM || 0;
 function renderGroupCard(list, realizada = false) {
   const ordem = [...list].sort((a, b) => kmDe(a) - kmDe(b));
   const g = (ordem.find((r) => r.config.pagina.grupoCard) || ordem[0]).config.pagina.grupoCard || {};
-  const capa = ordem.find((r) => fs.existsSync(path.join(r.dir, "banner.webp"))) || ordem[ordem.length - 1];
+  const capa = ordem.find((r) => fs.existsSync(path.join(r.dir, "card.webp")) || fs.existsSync(path.join(r.dir, "banner.webp"))) || ordem[ordem.length - 1];
   const html = renderCard(capa, realizada);
   const cardP = capa.config.pagina.card || {};
   const botoes = ordem.map((r) => `<a href="/percursos/${r.slug}/" class="hub-dist-btn" data-gtag-event="estrategia_abrir_corrida" data-gtag-category="${r.values.GA}">${esc((r.config.pagina.card || {}).distancia || `${r.kmLabel}K`)}</a>`).join("");
