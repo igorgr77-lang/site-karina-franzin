@@ -2948,3 +2948,45 @@ a.hub-card:hover .hub-card-btn {
   background: var(--accent-orange-hover);
   border-color: var(--accent-orange-hover);
 }
+
+/* Card agrupado: o card inteiro abre a menor distância; os botões de distância ficam clicáveis por cima */
+.hub-card-group {
+  position: relative;
+  cursor: pointer;
+}
+
+.hub-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hub-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hub-card-link:focus-visible {
+  outline: none;
+}
+
+.hub-card-group:has(.hub-card-link:focus-visible) {
+  outline: 3px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+.hub-card-group .hub-dist-btns {
+  position: relative;
+  z-index: 2;
+}
+
+.hub-card-group:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-orange);
+}
+
+.hub-card-group:hover .hub-card-profile img {
+  transform: scale(1.03);
+}

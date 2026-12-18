@@ -348,7 +348,8 @@ function renderGroupCard(list, realizada = false) {
     .replace(/^(\s*)<a href="[^"]*" class="hub-card([^"]*)"[^>]*>/, `$1<div class="hub-card hub-card-group$2">`)
     .replace(/<\/a>\n$/, "</div>\n")
     .replace(/<span class="hub-card-distance">[^<]*<\/span>/, `<span class="hub-card-distance">${ordem.length} distâncias</span>`)
-    .replace(/<h3 class="hub-card-title">[^<]*<\/h3>/, `<h3 class="hub-card-title">${esc(g.titulo || cardP.titulo || capa.nome)}</h3>`)
+    // O card inteiro abre a menor distância (link esticado sobre o card); os botões de distância ficam por cima
+    .replace(/<h3 class="hub-card-title">[^<]*<\/h3>/, `<h3 class="hub-card-title"><a href="/percursos/${ordem[0].slug}/" class="hub-card-link" data-gtag-event="estrategia_abrir_corrida" data-gtag-category="${ordem[0].values.GA}">${esc(g.titulo || cardP.titulo || capa.nome)}</a></h3>`)
     .replace(/<p class="hub-card-desc">[^<]*<\/p>/, `<p class="hub-card-desc">${esc(g.descricao || cardP.descricao || "")}</p>`)
     .replace(/<div class="hub-card-stats">[\s\S]*?<\/div>/, `<div class="hub-card-stats">
               <span><strong>+${Math.min(...ganhos)} a +${Math.max(...ganhos)} m</strong> D+</span>
