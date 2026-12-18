@@ -245,12 +245,12 @@ function buildValues(slug, dir, config, data, a, imagens = {}, ruas = []) {
     })(),
     WA_TEXTO: encodeURIComponent(`Olá, Karina! Vi a página do percurso da ${p.nomeWhatsapp || nome} e quero treinar para as minhas próximas provas.`)
   };
-  const extra = require("./estrategia-percurso.js").percursoHtml({ slug, nome, nomeCurto, nomeBusca, city, cityShort, year, km, kmLabel, gpxLimpo, faixa, analysis: a, data, imagens, ruas, segRuas: (config.segmentos || []).map((s) => s.ruas), evento: config.evento, ogImagem: ogFile, date: validDate(race.date) });
+  const extra = require("./estrategia-percurso.js").percursoHtml({ slug, nome, nomeCurto, nomeBusca, city, cityShort, year, km, kmLabel, gpxLimpo, faixa, analysis: a, data, imagens, ruas, segRuas: (config.segmentos || []).map((s) => s.ruas), segKmTexto: (config.segmentos || []).map((s) => s.kmTexto), textos: (config.pagina || {}).percurso, evento: config.evento, ogImagem: ogFile, date: validDate(race.date) });
   v.SECAO_PERCURSO = extra.secao;
   v.SECAO_FAQ = extra.faq;
   v.FAQ_JSONLD = extra.jsonld;
   // Campos de texto puro vão escapados; os de HTML pronto ficam como estão
-  const html = new Set(["SUBTITULO", "INTRO", "RECOMENDACAO", "METAS_RAPIDAS", "WA_TEXTO", "OG_IMAGEM", "SECAO_PERCURSO", "SECAO_FAQ", "FAQ_JSONLD", "VIP_INICIANTE", "BANNER_EVENTO"]);
+  const html = new Set(["SUBTITULO", "INTRO", "RECOMENDACAO", "METAS_RAPIDAS", "WA_TEXTO", "OG_IMAGEM", "SECAO_PERCURSO", "SECAO_FAQ", "FAQ_JSONLD", "VIP_INICIANTE", "BANNER_EVENTO", "OUTRAS_DISTANCIAS"]);
   for (const k of Object.keys(v)) if (!html.has(k)) v[k] = esc(v[k]);
   return { values: v, nome, city, km, kmLabel, target };
 }
@@ -333,6 +333,41 @@ function renderCard(r, realizada = false) {
 `;
 }
 
+// Provas com várias distâncias (pagina.grupo igual nos configs): no hub viram um card só, com um
+// botão para cada distância. O texto do card vem de pagina.grupoCard de qualquer uma delas.
+const kmDe = (r) => r.data.race.officialDistanceM || 0;
+function renderGroupCard(list, realizada = false) {
+  const ordem = [...list].sort((a, b) => kmDe(a) - kmDe(b));
+  const g = (ordem.find((r) => r.config.pagina.grupoCard) || ordem[0]).config.pagina.grupoCard || {};
+  const capa = ordem.find((r) => fs.existsSync(path.join(r.dir, "banner.webp"))) || ordem[ordem.length - 1];
+  const html = renderCard(capa, realizada);
+  const cardP = capa.config.pagina.card || {};
+  const botoes = ordem.map((r) => `<a href="/percursos/${r.slug}/" class="hub-dist-btn" data-gtag-event="estrategia_abrir_corrida" data-gtag-category="${r.values.GA}">${esc((r.config.pagina.card || {}).distancia || `${r.kmLabel}K`)}</a>`).join("");
+  const ganhos = ordem.map((r) => Math.round(r.analysis.gain));
+  return html
+    .replace(/^(\s*)<a href="[^"]*" class="hub-card([^"]*)"[^>]*>/, `$1<div class="hub-card hub-card-group$2">`)
+    .replace(/<\/a>\n$/, "</div>\n")
+    .replace(/<span class="hub-card-distance">[^<]*<\/span>/, `<span class="hub-card-distance">${ordem.length} distâncias</span>`)
+    .replace(/<h3 class="hub-card-title">[^<]*<\/h3>/, `<h3 class="hub-card-title">${esc(g.titulo || cardP.titulo || capa.nome)}</h3>`)
+    .replace(/<p class="hub-card-desc">[^<]*<\/p>/, `<p class="hub-card-desc">${esc(g.descricao || cardP.descricao || "")}</p>`)
+    .replace(/<div class="hub-card-stats">[\s\S]*?<\/div>/, `<div class="hub-card-stats">
+              <span><strong>+${Math.min(...ganhos)} a +${Math.max(...ganhos)} m</strong> D+</span>
+            </div>`)
+    .replace(/<span class="hub-card-btn">[^<]*<\/span>/, `<span class="hub-dist-label">Escolha a distância:</span>
+            <div class="hub-dist-btns">${botoes}</div>`);
+}
+// Junta as provas do mesmo grupo na posição da primeira delas
+function cardsDoHub(lista, realizada = false) {
+  const feitos = new Set();
+  return lista.map((r) => {
+    const grupo = r.config.pagina.grupo;
+    if (!grupo) return renderCard(r, realizada);
+    if (feitos.has(grupo)) return "";
+    feitos.add(grupo);
+    return renderGroupCard(lista.filter((x) => x.config.pagina.grupo === grupo), realizada);
+  }).filter(Boolean).join("\n").trimEnd();
+}
+
 // ---------- build ----------
 async function buildEstrategia({ rootDir, compilePageComponents }) {
   const base = path.join(rootDir, "percursos");
@@ -341,6 +376,17 @@ async function buildEstrategia({ rootDir, compilePageComponents }) {
   const template = fs.existsSync(templatePath) ? fs.readFileSync(templatePath, "utf8") : null;
   // A versão (?v=) dos arquivos é preenchida pelo compilePageComponents do build-blog.js, no site todo.
   const races = [];
+
+  // Distâncias de cada grupo (para o bloco "Outras distâncias desta prova" de cada página)
+  const grupos = {};
+  for (const slug of fs.readdirSync(base)) {
+    const cp = path.join(base, slug, "estrategia.config.json");
+    if (!fs.existsSync(cp)) continue;
+    const c = JSON.parse(fs.readFileSync(cp, "utf8"));
+    const g = c.pagina && c.pagina.grupo;
+    if (g) (grupos[g] = grupos[g] || []).push({ slug, m: (c.race && c.race.officialDistanceM) || 0, rotulo: (c.pagina.card && c.pagina.card.distancia) || slug, nome: c.pagina.nome || slug });
+  }
+  Object.values(grupos).forEach((l) => l.sort((a, b) => a.m - b.m));
 
   for (const slug of fs.readdirSync(base).sort()) {
     const dir = path.join(base, slug);
@@ -359,6 +405,15 @@ async function buildEstrategia({ rootDir, compilePageComponents }) {
       const ruas = (await require("./estrategia-ruas.js").ruasDoPercurso(dir, data).catch(() => []))
         .map((r) => ({ ...r, rua: correcoes[r.rua] || r.rua }));
       const built = buildValues(slug, dir, config, data, analysis, imagens, ruas);
+      const irmas = grupos[config.pagina.grupo] || [];
+      built.values.OUTRAS_DISTANCIAS = irmas.length > 1 ? `    <nav class="race-dists" aria-label="Distâncias desta prova">
+      <span class="race-dists-label">Percurso de cada distância:</span>
+      <div class="race-dists-btns">
+${irmas.map((x) => x.slug === slug
+    ? `        <span class="race-dist-btn is-current" aria-current="page">${esc(x.rotulo)}</span>`
+    : `        <a href="/percursos/${x.slug}/" class="race-dist-btn" data-gtag-event="estrategia_outra_distancia" data-gtag-category="${esc(built.values.GA)}">${esc(x.rotulo)}</a>`).join("\n")}
+      </div>
+    </nav>` : "";
       const html = compilePageComponents(fill(template, built.values), false);
       fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");
       if (!validDate(data.race.date)) console.warn(`   ⚠️ ${slug}: preencha race.date (AAAA-MM-DD) no estrategia.config.json para a data aparecer no card e o modo pós-prova funcionar`);
@@ -383,14 +438,14 @@ async function buildEstrategia({ rootDir, compilePageComponents }) {
     const proximas = races.filter((r) => dataDe(r) >= hoje);
     const realizadas = races.filter((r) => dataDe(r) < hoje).reverse();
     let hub = fs.readFileSync(hubTemplatePath, "utf8");
-    hub = hub.replace("<!-- ESTRATEGIA_CARDS -->", proximas.map((r) => renderCard(r)).join("\n").trimEnd());
+    hub = hub.replace("<!-- ESTRATEGIA_CARDS -->", cardsDoHub(proximas));
     hub = hub.replace("<!-- ESTRATEGIA_REALIZADAS -->", realizadas.length ? `    <section class="hub-past" aria-labelledby="hubPastTitle">
       <div class="hub-section-head">
         <h2 id="hubPastTitle">Provas que já aconteceram</h2>
         <p>O percurso e a estratégia continuam aqui para rever a prova ou se preparar para a próxima edição.</p>
       </div>
       <div class="hub-grid">
-${realizadas.map((r) => renderCard(r, true)).join("\n").trimEnd()}
+${cardsDoHub(realizadas, true)}
       </div>
     </section>` : "");
     // Percursos agrupados por cidade (ajuda nas buscas "percurso corrida <cidade>")

@@ -153,7 +153,7 @@
     </url>
     <url>
         <loc>https://karinafranzin.com.br/percursos/</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -178,6 +178,30 @@
     <url>
         <loc>https://karinafranzin.com.br/percursos/corrida-prevencao-ao-cancer-votuporanga/</loc>
         <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://karinafranzin.com.br/percursos/seguralta-marathon-5km-sao-jose-do-rio-preto/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://karinafranzin.com.br/percursos/seguralta-marathon-10km-sao-jose-do-rio-preto/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://karinafranzin.com.br/percursos/seguralta-marathon-21km-sao-jose-do-rio-preto/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://karinafranzin.com.br/percursos/seguralta-marathon-42km-sao-jose-do-rio-preto/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>

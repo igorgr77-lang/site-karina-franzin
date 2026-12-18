@@ -1,0 +1,211 @@
+{
+  "gpx": "SEGURALTA_10KM_ORIGINAL.gpx",
+  "metadata": {
+    "name": "Seguralta Marathon 2027 – 10 km",
+    "city": "São José do Rio Preto - SP",
+    "author": "Wikiloc (percurso de referência da edição 2026)"
+  },
+  "race": {
+    "title": "Estratégia Seguralta Marathon 10 km",
+    "date": "2027-04-25",
+    "gaCategory": "seguralta_marathon_10km",
+    "officialDistanceM": 10000,
+    "defaultTargetSeconds": 3600,
+    "minTargetSeconds": 1740,
+    "maxHours": 2,
+    "halfwayDistM": 5000,
+    "summaryElevation": "+81,7m D+ (6 Segmentos Táticos)",
+    "summaryReminder": "Não se empolgue com a descida da Av. JK no começo: depois do retorno do Km 2,6 são 2 km de subida de volta. Recupere na volta pela Brambatti (Km 4,6 a 7,0), ganhe tempo na descida da Guido Vitagliano e segure o esforço na subida da Av. das Andorinhas, a última da prova.",
+    "strategyDescriptions": {
+      "conservative": "Desce a Av. JK sem forçar, sobe de volta no esforço e guarda energia para fechar forte a partir do Km 8,5: subida da Av. das Andorinhas e reta final até o shopping.",
+      "aggressive-downhill": "Ataca as descidas (Seg 1 e 5) e segura o esforço nas duas subidas (Seg 2 e 6)."
+    }
+  },
+  "pagina": {
+    "nome": "Seguralta Marathon 10 km",
+    "nomeCurto": "Seguralta 10 km",
+    "subtitulo": "O percurso dos 10 km da Seguralta Marathon 2027, com largada e chegada no Shopping Iguatemi, em São José do Rio Preto – SP: descida e subida da Av. JK, a volta pela Brambatti e a subida da Av. das Andorinhas no fim. Veja o mapa, a altimetria e os <strong>6 trechos do percurso</strong>. Digite seu tempo alvo e receba o pace de cada trecho, as parciais km a km e o GPX para o relógio.",
+    "intro": "Os 10 km da Seguralta Marathon largam e chegam no Shopping Iguatemi, em São José do Rio Preto, e têm duas partes. Na primeira, o percurso desce a <strong>Av. Presidente Juscelino Kubitscheck até o retorno do Km 2,6</strong> e sobe tudo de volta até o Km 4,6. Na segunda, faz o mesmo circuito dos 5 km: ida e volta plana pela Brambatti, descida da Guido Vitagliano e a <strong>subida da Av. das Andorinhas</strong>, a mais forte da prova, a 1 km da chegada. Correr tudo no mesmo pace médio faz o corredor chegar sem perna nessa última subida. Siga o ritmo de cada segmento abaixo:",
+    "recomendacao": "O erro mais comum nos 10 km da Seguralta é <strong>descer rápido demais a Av. JK no começo</strong>: tudo o que você desce até o retorno do Km 2,6 sobe de volta até o Km 4,6 (<strong>+32m</strong>). Depois, a prova se decide na <strong>subida da Av. das Andorinhas (Segmento 6)</strong>, com cerca de 4% de média, já no fim. Correr essas subidas mais devagar que o pace médio não é \"quebrar\": é o que deixa perna para os 800m planos até a chegada.",
+    "seoTitulo": "",
+    "seoDescricao": "",
+    "card": {
+      "titulo": "Seguralta Marathon 10 km",
+      "cidade": "São José do Rio Preto – SP",
+      "descricao": "Desce e sobe a Av. JK com retorno no km 2,6, volta plana pela Brambatti e a subida forte da Av. das Andorinhas no fim.",
+      "distancia": "10K",
+      "alt": "Percurso da Seguralta Marathon 10 km",
+      "tag": "Ondulado"
+    },
+    "nomePulseira": "SEGURALTA 10K",
+    "subtituloPrefixo": "10 km da Seguralta Marathon 2027, com largada e chegada no Shopping Iguatemi, em São José do Rio Preto – SP.",
+    "ogAlt": "Percurso da Seguralta Marathon 2027 – 10 km",
+    "grupo": "seguralta-marathon",
+    "destaques": [
+      {
+        "rotulo": "Subida mais longa",
+        "valor": "Km 2,6 a 4,6 (+32m)"
+      },
+      {
+        "rotulo": "Subida final",
+        "valor": "Km 8,5 a 9,0 (+27m)"
+      },
+      {
+        "rotulo": "Retornos",
+        "valor": "Km 2,6 e Km 6,0"
+      }
+    ],
+    "ogDescricao": "10 km da Seguralta Marathon em São José do Rio Preto: mapa, altimetria, a subida da Av. JK e a da Av. das Andorinhas, GPX para o relógio e pace de cada trecho grátis.",
+    "grupoCard": {
+      "titulo": "Seguralta Marathon 2027",
+      "descricao": "5 km, 10 km, meia e maratona saindo do Shopping Iguatemi: escolha a distância e veja o percurso, a altimetria e o pace de cada trecho."
+    },
+    "ctaTitulo": "Vai correr os 10 km da Seguralta? Qual é a sua próxima meta?",
+    "ctaTexto": "A estratégia desta página te ajuda no dia da prova. Para baixar o seu tempo nos 10 km ou se preparar para a primeira meia maratona, faça um treinamento personalizado e acompanhamento individual com a atleta e treinadora Karina Franzin.",
+    "percurso": {
+      "resumo": "Os 10 km da Seguralta Marathon largam e chegam no Shopping Iguatemi, em São José do Rio Preto – SP. A prova começa descendo a Av. Presidente Juscelino Kubitscheck até o retorno do Km 2,6 e volta subindo a mesma avenida até o Km 4,6 (+32 m), no ponto mais alto (584,4 m). Do Km 4,6 ao 7 o percurso é quase plano, com ida e volta pela Brambatti. No fim, a descida da Guido Vitagliano leva ao fundo do vale (551,7 m) e a <strong>subida da Av. das Andorinhas</strong> (+29 m até o Km 9,0) antecede a chegada. São +81,7 m de subida acumulada.",
+      "faq": {
+        "distancia": "A Seguralta Marathon 2027 tem 5 km, 10 km, meia maratona (21,1 km) e maratona (42,2 km), todas saindo do Shopping Iguatemi. Esta página mostra o percurso dos 10 km. Use os botões no topo da página para ver o percurso das outras distâncias.",
+        "largada": "A largada e a chegada são na Estrada Alberto Barison, em frente ao Shopping Iguatemi São José do Rio Preto. A concentração começa às 4h00.",
+        "subida": "Sim, duas. A primeira é a volta pela Av. JK, do Km 2,6 ao 4,6: +32 m em 2 km, longa e constante. A segunda é a da Av. das Andorinhas, do Km 8,6 ao 9,0, mais curta e mais forte (cerca de 4%), já no fim da prova. São +81,7 m de subida acumulada.",
+        "altimetria": "A altitude vai de 551,7 m, no fundo do vale da Av. das Andorinhas (Km 8,6), a 584,4 m, no fim da subida da Av. JK (Km 4,6). São +81,7 m de subida e -81,5 m de descida.",
+        "gpx": "Nesta página: no botão \"Baixar o GPX do percurso\" ou na aba \"Percurso para o Relógio\". É o traçado já corrigido (10,00 km), feito a partir do percurso de referência da edição 2026, que a organização divulga no site oficial e que pode ter ajustes para 2027. Ele está pronto para importar no Garmin, Coros, Polar ou Suunto.",
+        "pace": "Digite seu tempo alvo no topo desta página. A calculadora mostra o pace de cada um dos 6 trechos: mais rápido na descida da Av. JK e da Guido Vitagliano e mais lento nas duas subidas. Também mostra as parciais km a km e uma cola de pulso para imprimir.",
+        "data": "A Seguralta Marathon 2027 é no domingo, 25/04/2027, em São José do Rio Preto – SP. As inscrições vão de 15/12/2026 a 11/04/2027 (ou até esgotar), e a retirada de kits é de 22 a 24/04/2027."
+      },
+      "faqExtra": [
+        [
+          "Que horas é a largada dos 10 km da Seguralta?",
+          "A organização ainda não divulgou o horário de largada dos 10 km. A meia maratona e a maratona largam às 5h30, e a concentração começa às 4h00. Confira o horário dos 10 km no site oficial perto da prova.",
+          true
+        ],
+        [
+          "Quanto custa a inscrição da Seguralta 10 km?",
+          "No 1º lote, com o Kit Essencial, a inscrição custa R$ 129,90, na Ticket Sports. Os valores sobem a cada lote, então confira o preço atual na página de inscrição.",
+          true
+        ]
+      ]
+    }
+  },
+  "segmentos": [
+    {
+      "ateKm": 2.58,
+      "name": "Largada e Descida da Av. JK",
+      "shortName": "Seg 1 · Descida",
+      "badge": "Descida",
+      "tacticalTitle": "-28m em 2,6 km até o retorno",
+      "tacticalTip": "A largada é na Estrada Alberto Barison, em frente ao Shopping Iguatemi. O percurso passa pelas ruas Rodrigo Wilker dos Santos, Moacir Morgon e Projetada 8 e, no Km 1,2, entra na Av. Presidente Juscelino Kubitscheck, que desce de leve até o retorno do Km 2,6, o ponto mais baixo desta parte da prova. A descida convida a acelerar, mas cuidado: tudo o que você descer aqui vai subir de volta logo depois do retorno.",
+      "mentalCue": "Desça solto, mas sem gastar o que vai faltar na volta.",
+      "ruas": [
+        "Estrada Alberto Barison",
+        "Rua Rodrigo Wilker dos Santos",
+        "Rua Moacir Morgon",
+        "Avenida Presidente Juscelino Kubitscheck de Oliveira"
+      ],
+      "kmTexto": "sai do Shopping Iguatemi pela Estrada Alberto Barison e pelas ruas Rodrigo Wilker dos Santos e Moacir Morgon e desce a Av. Presidente Juscelino Kubitscheck até o retorno do Km 2,6: de 580,8 m para 552,4 m."
+    },
+    {
+      "ateKm": 4.58,
+      "name": "Subida de Volta pela Av. JK",
+      "shortName": "Seg 2 · Subida JK",
+      "badge": "Subida Longa",
+      "tacticalTitle": "+32m em 2 km: a subida mais longa",
+      "tacticalTip": "Depois do retorno (Km 2,6) você sobe a Av. JK de volta, com cerca de 1,6% de média e uma parte mais forte perto do Km 4,0 (cerca de 2,5%), até sair da avenida e voltar às ruas do começo. É uma subida longa, não uma rampa: mantenha o esforço constante e aceite um pace um pouco mais lento. Quem força aqui paga no fim da prova.",
+      "mentalCue": "Esforço constante: a subida é longa, não forte.",
+      "ruas": [
+        "Avenida Presidente Juscelino Kubitscheck de Oliveira",
+        "Rua Projetada 8",
+        "Rua Rodrigo Wilker dos Santos"
+      ],
+      "kmTexto": "volta pela Av. JK, agora subindo: de 552,4 m para 584,4 m em 2,0 km (média de 1,6%), até o ponto mais alto da prova, perto da largada."
+    },
+    {
+      "ateKm": 6.08,
+      "name": "Passagem pela Largada e Ida pela Brambatti",
+      "shortName": "Seg 3 · Brambatti",
+      "badge": "Quase Plano",
+      "tacticalTitle": "1,5 km quase plano para recuperar",
+      "tacticalTip": "O percurso passa de novo pela Estrada Alberto Barison, perto da largada (Km 4,9), e vira na Av. Doutor José Carlos Brambatti, que desce bem de leve até o retorno no cruzamento com a Av. Doutora Juçara Coimbra Dória (Km 6,0). A metade da prova fica no começo deste trecho. Use esses 1,5 km para recuperar da subida e voltar ao seu pace.",
+      "mentalCue": "Recupere o fôlego e volte ao seu ritmo.",
+      "ruas": [
+        "Estrada Alberto Barison",
+        "Avenida Doutor José Carlos Brambatti"
+      ],
+      "kmTexto": "passa em frente à largada e segue pela Av. Doutor José Carlos Brambatti até o retorno do Km 6,0, quase plano (sobe 3 m e desce 11 m em 1,5 km)."
+    },
+    {
+      "ateKm": 7.01,
+      "name": "Volta pela Brambatti, Signorini e Trefiglio",
+      "shortName": "Seg 4 · Volta",
+      "badge": "Plano",
+      "tacticalTitle": "930m planos antes da parte decisiva",
+      "tacticalTip": "Depois do retorno você volta pela Brambatti, vira à direita na Rua Jaime Signorini e de novo à direita na Rua José Trefiglio, com uma pequena subida perto do Km 7,0. Trecho plano: mantenha o ritmo firme, porque daqui para frente vêm a descida forte da Guido Vitagliano e a última subida da prova.",
+      "mentalCue": "Ritmo firme: a parte decisiva começa no Km 7.",
+      "ruas": [
+        "Avenida Doutor José Carlos Brambatti",
+        "Rua Jaime Signorini",
+        "Rua José Trefiglio"
+      ],
+      "kmTexto": "volta pela Brambatti e pelas ruas Jaime Signorini e José Trefiglio, quase plano (sobe 9 m e desce 3 m em 930 m)."
+    },
+    {
+      "ateKm": 8.45,
+      "name": "Descida da Guido Vitagliano",
+      "shortName": "Seg 5 · Descida",
+      "badge": "Descida",
+      "tacticalTitle": "-30m em 1,5 km para ganhar tempo",
+      "tacticalTip": "No fim da Trefiglio o percurso vira à esquerda na Av. Doutora Juçara Coimbra Dória desce de leve até a curva à esquerda para a Av. Doutor Guido Vitagliano. Ali a descida fica forte (até cerca de 6% no fim) e leva ao ponto mais baixo desta parte do percurso, na Av. das Andorinhas (Km 8,5). Aproveite para ganhar alguns segundos sem frear com o calcanhar, mas não gaste tudo: logo em seguida vem a subida mais forte da reta final.",
+      "mentalCue": "Passos rápidos, sem frear com o calcanhar.",
+      "ruas": [
+        "Avenida Doutora Juçara Coimbra Dória",
+        "Avenida Doutor Guido Vitagliano",
+        "Avenida das Andorinhas"
+      ],
+      "kmTexto": "Av. Doutora Juçara Coimbra Dória e descida forte da Av. Doutor Guido Vitagliano até o fundo do vale, na Av. das Andorinhas: de 582,0 m para 551,7 m em 1,5 km."
+    },
+    {
+      "ateKm": 10,
+      "name": "Subida das Andorinhas e Chegada",
+      "shortName": "Seg 6 · Subida Final",
+      "badge": "Subida Forte",
+      "tacticalTitle": "+29m em 1,45 km até a chegada",
+      "tacticalTip": "Do fundo do vale a Av. das Andorinhas sobe forte, com cerca de 4% de média por uns 600m, até o Km 9,0. Depois fica plana, e o percurso vira à esquerda para a Av. Doutor José Carlos Brambatti e a Estrada Alberto Barison até a chegada no Shopping Iguatemi. É a última subida e a mais forte da prova, logo depois de 8,5 km de corrida: encurte a passada, use os braços e segure o esforço até o topo. Nos 800m finais, planos, aumente o ritmo aos poucos e solte tudo quando avistar o pórtico.",
+      "mentalCue": "Passada curta até o topo, depois solte tudo.",
+      "ruas": [
+        "Avenida das Andorinhas",
+        "Avenida Doutor José Carlos Brambatti",
+        "Estrada Alberto Barison"
+      ],
+      "kmTexto": "subida da Av. das Andorinhas até o topo do Km 9,0 e reta final pela Brambatti e pela Estrada Alberto Barison: de 551,7 m para 581,0 m em 1,4 km."
+    }
+  ],
+  "nomeArquivoLimpo": "SEGURALTA_10KM",
+  "evento": {
+    "nomeOficial": "Seguralta Marathon 2027",
+    "local": "no Shopping Iguatemi",
+    "localCurto": "Shopping Iguatemi",
+    "cidade": "São José do Rio Preto",
+    "uf": "SP",
+    "modalidades": [
+      "5 km",
+      "10 km",
+      "Meia Maratona 21,1 km",
+      "Maratona 42,2 km"
+    ],
+    "percursoDestaPagina": "corrida de 10 km",
+    "organizador": "SBR Sports",
+    "siteOficial": "https://sbrsports.com.br/produto/seguralta-marathon-2027/",
+    "inscricoes": "https://www.ticketsports.com.br/e/SEGURALTA-MARATHON-2027-89336",
+    "duracaoHoras": 2,
+    "inscricao": {
+      "preco": 129.9,
+      "url": "https://www.ticketsports.com.br/e/SEGURALTA-MARATHON-2027-89336",
+      "disponibilidade": "InStock",
+      "desde": "2026-12-15"
+    },
+    "fontePercurso": {
+      "texto": "Percurso de referência da edição 2026, sujeito a ajustes para 2027, no site oficial",
+      "url": "https://sbrsports.com.br/produto/seguralta-marathon-2027/"
+    }
+  }
+}

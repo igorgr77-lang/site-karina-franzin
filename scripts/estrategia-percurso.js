@@ -20,6 +20,11 @@ function percursoHtml(o) {
   const { slug, nome, nomeCurto, nomeBusca, city, year, km, kmLabel, gpxLimpo, faixa, analysis: a, data, imagens, date } = o;
   const ev = o.evento || {};
   const ruas = o.ruas || [];
+  // pagina.percurso no config: textos escritos à mão que substituem os automáticos
+  //   resumo, faq: { distancia, largada, horario, ruas, subida, altimetria, gpx, pace, data }, faqExtra: [[pergunta, resposta]]
+  const tx = o.textos || {};
+  const faqTx = tx.faq || {};
+  const lista = (arr) => arr.length > 1 ? `${arr.slice(0, -1).join(", ")} e ${arr[arr.length - 1]}` : arr.join("");
   const localLargada = ev.localCurto || ev.local || "";
   const t = data.cleanTrack;
   const climbs = a.climbs;
@@ -38,7 +43,7 @@ function percursoHtml(o) {
   const jaFoi = Boolean(date) && hoje > date;
 
   // ---------- resumo ----------
-  const resumo = `O percurso da ${nome} tem ${kmLabel} km${difere ? ` (o traçado mede ${fmt(limpoKm, 2)} km)` : ""}${city ? ` em ${city}` : ""}, ${loop ? "com largada e chegada no mesmo local" : "com largada e chegada em pontos diferentes"}. `
+  const resumo = tx.resumo || `O percurso da ${nome} tem ${kmLabel} km${difere ? ` (o traçado mede ${fmt(limpoKm, 2)} km)` : ""}${city ? ` em ${city}` : ""}, ${loop ? "com largada e chegada no mesmo local" : "com largada e chegada em pontos diferentes"}. `
     + (climbs.length
       ? `São ${num(climbs.length, "subida", "subidas")} e ${num(downs.length, "descida", "descidas")}, com <strong>+${fmt(a.gain)} m de ganho acumulado</strong> e altitude entre ${fmt(a.minEle)} m e ${fmt(a.maxEle)} m. `
         + `A maior subida fica entre o Km ${fmt(big.kmIni)} e o Km ${fmt(big.kmFim)} (+${fmt(big.gain)} m) e o ponto mais alto, a ${fmt(a.maxEle)} m, fica no Km ${fmt(topKm)}.`
@@ -56,6 +61,8 @@ function percursoHtml(o) {
     const desc = s.type === "rolling"
       ? `sobe ${fmt(s.gain)} m e desce ${fmt(s.loss)} m em ${comp}`
       : `${tipoTxt[s.type]} de ${fmt(e1)} m para ${fmt(e2)} m em ${comp} (média de ${fmt(media)}%)`;
+    const kmTexto = (o.segKmTexto || [])[i];
+    if (kmTexto) return `          <li><strong>Km ${fmt(s.kmIni)} a ${fmt(s.kmFim)} · ${esc(s.name)}</strong>: ${kmTexto}</li>`;
     const manual = Array.isArray(segRuas[i]) && segRuas[i].length ? segRuas[i] : null;
     const ruasTrecho = manual || [...new Set(ruas.filter((r) => r.kmFim >= s.kmIni - 0.05 && r.kmIni <= s.kmFim + 0.05).map((r) => r.rua))];
     const pela = ruasTrecho.length ? `, pela ${ruasTrecho.slice(0, manual ? manual.length : 3).join(", ").replace(/, ([^,]*)$/, " e $1")}` : "";
@@ -122,20 +129,20 @@ ${passos}
   // ---------- perguntas frequentes ----------
   const faqs = [
     [`Qual é o percurso da ${nomeBusca}?`, resumo],
-    [`Qual é a distância da ${nomeCurto}?`, `${ev.modalidades && ev.modalidades.length > 1 ? `A prova tem ${ev.modalidades.join(", ").replace(/, ([^,]*)$/, " e $1").toLowerCase()}. Esta página mostra o percurso da ${ev.percursoDestaPagina || `corrida de ${kmLabel} km`}.` : `A prova tem ${kmLabel} km oficiais.`}${difere ? ` Pelo traçado do GPX, o percurso mede ${fmt(limpoKm, 2)} km, então é normal o relógio marcar entre ${faixa} km na chegada.` : ""}`],
-    localLargada && [`Onde ${jaFoi ? "foi" : "é"} a largada da ${nomeCurto}?`, `A largada e a chegada ${jaFoi ? "foram" : "são"} ${ev.local && /^(em|no|na|nos|nas) /.test(ev.local) ? "" : "na "}${ev.local || localLargada}${ev.cidade ? `, em ${ev.cidade}${ev.uf ? `/${ev.uf}` : ""}` : ""}.`],
-    horario && !jaFoi && [`Que horas é a largada da ${nomeCurto}?`, `A largada é às ${horario}${dataTxt ? ` do dia ${dataTxt}` : ""}.`],
-    ruas.length && [`Por quais ruas passa o percurso da ${nomeCurto}?`, `${localLargada ? `Saindo ${ev.local && /^(no|na|nos|nas) /.test(ev.local) ? ev.local.replace(/^n/, "d") : `${/^em /.test(ev.local || "") ? "" : "da "}${ev.local || localLargada}`}, o` : "O"} percurso passa por: ${ruas.map((r) => r.rua).filter((r, i, arr) => arr.indexOf(r) === i).join(", ")}.`],
-    [`O percurso da ${nomeCurto} tem subida?`, climbs.length
+    [`Qual é a distância da ${nomeCurto}?`, faqTx.distancia || `${ev.modalidades && ev.modalidades.length > 1 ? `A prova tem ${lista(ev.modalidades).toLowerCase()}. Esta página mostra o percurso da ${ev.percursoDestaPagina || `corrida de ${kmLabel} km`}.` : `A prova tem ${kmLabel} km oficiais.`}${difere ? ` Pelo traçado do GPX, o percurso mede ${fmt(limpoKm, 2)} km, então é normal o relógio marcar entre ${faixa} km na chegada.` : ""}`],
+    localLargada && [`Onde ${jaFoi ? "foi" : "é"} a largada da ${nomeCurto}?`, faqTx.largada || `A largada e a chegada ${jaFoi ? "foram" : "são"} ${ev.local && /^(em|no|na|nos|nas) /.test(ev.local) ? "" : "na "}${ev.local || localLargada}${ev.cidade ? `, em ${ev.cidade}${ev.uf ? `/${ev.uf}` : ""}` : ""}.`],
+    horario && !jaFoi && [`Que horas é a largada da ${nomeCurto}?`, faqTx.horario || `A largada é às ${horario}${dataTxt ? ` do dia ${dataTxt}` : ""}.`],
+    ruas.length && [`Por quais ruas passa o percurso da ${nomeCurto}?`, faqTx.ruas || `${localLargada ? `Saindo ${ev.local && /^(no|na|nos|nas) /.test(ev.local) ? ev.local.replace(/^n/, "d") : `${/^em /.test(ev.local || "") ? "" : "da "}${ev.local || localLargada}`}, o` : "O"} percurso passa por: ${ruas.map((r) => r.rua).filter((r, i, arr) => arr.indexOf(r) === i).join(", ")}.`],
+    [`O percurso da ${nomeCurto} tem subida?`, faqTx.subida || (climbs.length
       ? `Sim. São ${num(climbs.length, "subida", "subidas")}, e a maior fica entre o Km ${fmt(big.kmIni)} e o Km ${fmt(big.kmFim)}, com +${fmt(big.gain)} m (${Math.round((big.gain / a.gain) * 100)}% de todo o desnível da prova). O ganho acumulado da prova é de +${fmt(a.gain)} m.`
-      : `Quase nada: é um percurso praticamente plano, com +${fmt(a.gain)} m de ganho acumulado.`],
-    [`Qual é a altimetria do percurso da ${nomeCurto}?`, `A altitude vai de ${fmt(a.minEle)} m a ${fmt(a.maxEle)} m, com +${fmt(a.gain)} m de subida acumulada e -${fmt(a.loss)} m de descida. O ponto mais alto fica no Km ${fmt(topKm)}.`],
-    gpxLimpo && [`Onde baixar o GPX do percurso da ${nomeCurto}?`, `Nesta página: no botão "Baixar o GPX do percurso" ou na aba "Percurso para o Relógio". É o traçado já corrigido (${fmt(limpoKm, 2)} km)${ev.fontePercurso && ev.fontePercurso.url ? ", feito a partir do percurso divulgado no site oficial da prova" : ""}, pronto para importar no Garmin, Coros, Polar ou Suunto.`],
-    [`Qual pace usar em cada trecho da ${nomeCurto}?`, `Digite seu tempo alvo no topo desta página: a calculadora mostra o pace de cada um dos ${a.segs.length} trechos de subida e descida, as parciais km a km e uma cola de pulso para imprimir.`],
+      : `Quase nada: é um percurso praticamente plano, com +${fmt(a.gain)} m de ganho acumulado.`)],
+    [`Qual é a altimetria do percurso da ${nomeCurto}?`, faqTx.altimetria || `A altitude vai de ${fmt(a.minEle)} m a ${fmt(a.maxEle)} m, com +${fmt(a.gain)} m de subida acumulada e -${fmt(a.loss)} m de descida. O ponto mais alto fica no Km ${fmt(topKm)}.`],
+    gpxLimpo && [`Onde baixar o GPX do percurso da ${nomeCurto}?`, faqTx.gpx || `Nesta página: no botão "Baixar o GPX do percurso" ou na aba "Percurso para o Relógio". É o traçado já corrigido (${fmt(limpoKm, 2)} km)${ev.fontePercurso && ev.fontePercurso.url ? ", feito a partir do percurso divulgado no site oficial da prova" : ""}, pronto para importar no Garmin, Coros, Polar ou Suunto.`],
+    [`Qual pace usar em cada trecho da ${nomeCurto}?`, faqTx.pace || `Digite seu tempo alvo no topo desta página: a calculadora mostra o pace de cada um dos ${a.segs.length} trechos de subida e descida, as parciais km a km e uma cola de pulso para imprimir.`],
     dataTxt && (jaFoi
       ? [`Quando foi a ${nome}?`, `A prova foi no dia ${dataTxt}${city ? `, em ${city}` : ""}. O percurso e a estratégia continuam aqui para consulta e para quem vai correr a próxima edição.`]
-      : [`Quando é a ${nome}?`, `A prova é no dia ${dataTxt}${city ? `, em ${city}` : ""}.`])
-  ].filter(Boolean);
+      : [`Quando é a ${nome}?`, faqTx.data || `A prova é no dia ${dataTxt}${city ? `, em ${city}` : ""}.`])
+  ].filter(Boolean).concat((tx.faqExtra || []).filter((x) => !jaFoi || !x[2]).map((x) => [x[0], x[1]]));
 
   const faq = `    <!-- PERGUNTAS FREQUENTES (gerado pelo build) -->
     <section class="faq-section" aria-labelledby="faqTitulo">

@@ -1,0 +1,339 @@
+{
+  "gpx": "SEGURALTA_42KM_ORIGINAL.gpx",
+  "metadata": {
+    "name": "Seguralta Marathon 2027 – Maratona (42 km)",
+    "city": "São José do Rio Preto - SP",
+    "author": "Wikiloc (percurso de referência da edição 2026)"
+  },
+  "race": {
+    "title": "Estratégia Seguralta Marathon 42 km",
+    "date": "2027-04-25",
+    "gaCategory": "seguralta_marathon_42km",
+    "officialDistanceM": 42195,
+    "defaultTargetSeconds": 15300,
+    "minTargetSeconds": 7800,
+    "maxHours": 5.5,
+    "halfwayDistM": 21098,
+    "summaryElevation": "+418m D+ (15 Segmentos Táticos)",
+    "summaryReminder": "Os primeiros 15 km descem mais do que sobem: não gaste perna. A maratona se decide do Km 25 ao 36, com a subida da Adhemar Pereira de Barros (+57m), um sobe e desce forte e a Grande Subida da Av. JK (+80m). Cortes: Km 16 até 7h38, Km 28 até 9h14 e Km 35 até 10h00.",
+    "strategyDescriptions": {
+      "conservative": "Corre a primeira metade um pouco abaixo do ritmo, aproveitando que ela desce mais do que sobe, sobe a Adhemar e a Av. JK no esforço e usa a energia guardada para os 6 km finais.",
+      "aggressive-downhill": "Ataca as descidas (Seg 1, 3, 5, 6 e 14) e segura o esforço nas subidas (Seg 2, 10, 12 e 15)."
+    }
+  },
+  "pagina": {
+    "nome": "Seguralta Marathon 42 km",
+    "nomeCurto": "Seguralta 42 km",
+    "subtitulo": "O percurso da maratona da Seguralta Marathon 2027, com largada às 5h30 no Shopping Iguatemi, em São José do Rio Preto – SP: primeira metade em descida suave até a Bady Bassitt, volta no Damha e o trecho decisivo do Km 25 ao 36. Veja o mapa, a altimetria, os tempos de corte e os <strong>15 trechos do percurso</strong>. Digite seu tempo alvo e receba o pace de cada trecho, as parciais km a km e o GPX para o relógio.",
+    "intro": "A maratona da Seguralta Marathon larga às 5h30 do Shopping Iguatemi, em São José do Rio Preto, junto com a meia. Os primeiros 15 km descem mais do que sobem: Av. JK, ida e volta na Rubens Cardoso Machado, descida da Arthur Nonato e a longa descida suave da Av. Bady Bassitt até o ponto mais baixo. Do Km 15 ao 25 o percurso é quase plano, com a volta no Damha. A prova se decide do <strong>Km 25 ao 36</strong>: subida da Adhemar Pereira de Barros, um sobe e desce forte e a <strong>Grande Subida da Av. JK</strong> de volta à altitude da largada. Os 6 km finais fazem o circuito dos 5 km. Siga o ritmo de cada segmento abaixo:",
+    "recomendacao": "Na Seguralta, a primeira metade engana: ela desce mais do que sobe, e o pace sai fácil. Quem aproveita para \"ganhar tempo\" chega sem perna no trecho que decide a prova: do Km 25,3 ao 36,4 estão a <strong>subida da Adhemar (+57m)</strong>, o sobe e desce da Fernando Corrêa Pires e a <strong>Grande Subida da Av. JK (+80m)</strong>. Corra a primeira metade um pouco abaixo do ritmo e suba no esforço, não no pace. Fique de olho nos <strong>cortes: Km 16 até 7h38, Km 28 até 9h14 e Km 35 até 10h00</strong>.",
+    "seoTitulo": "",
+    "seoDescricao": "",
+    "card": {
+      "titulo": "Seguralta Marathon 42 km",
+      "cidade": "São José do Rio Preto – SP",
+      "descricao": "Primeira metade em descida suave até a Bady Bassitt, volta no Damha e o trecho decisivo do km 25 ao 36, com a Grande Subida da Av. JK.",
+      "distancia": "42K",
+      "alt": "Percurso da Seguralta Marathon 42 km",
+      "tag": "Ondulado"
+    },
+    "nomePulseira": "SEGURALTA 42K",
+    "subtituloPrefixo": "Maratona (42 km) da Seguralta Marathon 2027, com largada e chegada no Shopping Iguatemi, em São José do Rio Preto – SP.",
+    "ogAlt": "Percurso da Seguralta Marathon 2027 – Maratona (42 km)",
+    "grupo": "seguralta-marathon",
+    "destaques": [
+      {
+        "rotulo": "Grande Subida",
+        "valor": "Km 31 a 36,4 (+80m)"
+      },
+      {
+        "rotulo": "Subida Adhemar",
+        "valor": "Km 25,3 a 27,7 (+57m)"
+      },
+      {
+        "rotulo": "Cortes",
+        "valor": "Km 16 (7h38), 28 (9h14), 35 (10h00)"
+      }
+    ],
+    "ogDescricao": "Maratona da Seguralta Marathon em São José do Rio Preto: mapa, altimetria, a subida da Adhemar e a Grande Subida da Av. JK, tempos de corte, GPX para o relógio e pace de cada trecho grátis.",
+    "ctaTitulo": "Vai correr a maratona da Seguralta? Treine para chegar inteiro no Km 25.",
+    "ctaTexto": "A estratégia desta página te ajuda no dia da prova. Para chegar com perna nas subidas do Km 25 ao 36 e cumprir os tempos de corte com folga, faça um treinamento personalizado e acompanhamento individual com a atleta e treinadora Karina Franzin.",
+    "percurso": {
+      "resumo": "A maratona da Seguralta Marathon larga às 5h30 do Shopping Iguatemi, em São José do Rio Preto – SP, junto com a meia. Os primeiros 15 km descem mais do que sobem, até o ponto mais baixo da prova (472,1 m), na Av. Philadelpho Manoel Gouveia Netto. Do Km 15 ao 25 o percurso é quase plano, com a volta no Damha. Do <strong>Km 25,3 ao 36,4</strong> estão a subida da Adhemar Pereira de Barros (+57 m), o sobe e desce da Fernando Corrêa Pires e a <strong>Grande Subida da Av. JK</strong> (+80 m), de volta à altitude da largada (584 m). Os 6 km finais fazem o circuito dos 5 km. São +418 m de subida acumulada.",
+      "faq": {
+        "distancia": "A Seguralta Marathon 2027 tem 5 km, 10 km, meia maratona (21,1 km) e maratona (42,2 km), todas saindo do Shopping Iguatemi. Esta página mostra o percurso da maratona (42,2 km). Pelo traçado do GPX ele mede 42,14 km, então é normal o relógio marcar entre 41,7 e 43,5 km na chegada. Use os botões no topo da página para ver o percurso das outras distâncias.",
+        "largada": "A largada e a chegada são na Estrada Alberto Barison, em frente ao Shopping Iguatemi São José do Rio Preto. A concentração começa às 4h00.",
+        "subida": "Sim. As duas que decidem a prova vêm depois do Km 25: a subida da Murchid Homsi e da Adhemar Pereira de Barros (Km 25,3 a 27,7, +57 m, com trechos de até 5%) e a Grande Subida da Av. JK (Km 30,9 a 36,4, +80 m em 5,5 km). No começo há a subida curta da Rua Telecomunicações (Km 3,2 a 4,4) e, no fim, a subida das Andorinhas (Km 40,7 a 41,5). São +418 m de subida acumulada.",
+        "altimetria": "A altitude vai de 472,1 m, perto do Km 15, na Av. Philadelpho Manoel Gouveia Netto, a 584,3 m, no alto, perto da largada. A largada, o Km 36,4 e a chegada ficam quase na mesma altitude. São +418 m de subida e -418 m de descida.",
+        "gpx": "Nesta página: no botão \"Baixar o GPX do percurso\" ou na aba \"Percurso para o Relógio\". É o traçado já corrigido (42,14 km), feito a partir do percurso de referência da edição 2026, que a organização divulga no site oficial e que pode ter ajustes para 2027. Ele está pronto para importar no Garmin, Coros, Polar ou Suunto.",
+        "pace": "Digite seu tempo alvo no topo desta página. A calculadora mostra o pace de cada um dos 15 trechos, com a primeira metade um pouco mais rápida e as subidas do Km 25 ao 36 mais lentas, além das parciais km a km e de uma cola de pulso para imprimir.",
+        "data": "A Seguralta Marathon 2027 é no domingo, 25/04/2027, em São José do Rio Preto – SP. As inscrições vão de 15/12/2026 a 11/04/2027 (ou até esgotar), e a retirada de kits é de 22 a 24/04/2027."
+      },
+      "faqExtra": [
+        [
+          "Quais são os tempos de corte da maratona da Seguralta?",
+          "A organização divulgou três cortes: Km 16 até as 7h38, Km 28 até as 9h14 e Km 35 até as 10h00. Com a largada às 5h30, são 2h08 até o Km 16, 3h44 até o Km 28 e 4h30 até o Km 35, ou cerca de 7:40 a 8:00/km de pace médio. O Km 28 fica logo depois da subida da Adhemar, e o Km 35 no meio da Grande Subida da Av. JK.",
+          true
+        ],
+        [
+          "Quanto custa a inscrição da Seguralta 42 km?",
+          "No 1º lote, com o Kit Essencial, a inscrição custa R$ 199,90, na Ticket Sports. Os valores sobem a cada lote, então confira o preço atual na página de inscrição.",
+          true
+        ]
+      ]
+    }
+  },
+  "segmentos": [
+    {
+      "ateKm": 3.18,
+      "name": "Largada e Descida da Av. JK",
+      "shortName": "Seg 1 · Descida JK",
+      "badge": "Descida",
+      "tacticalTitle": "-37m em 3,2 km para largar solto",
+      "tacticalTip": "A largada é às 5h30, na Estrada Alberto Barison, em frente ao Shopping Iguatemi, junto com a meia maratona. O percurso passa pelas ruas Rodrigo Wilker dos Santos e Projetada 8 e, perto do Km 1,0, entra na Av. Presidente Juscelino Kubitscheck, que desce de leve por mais de 2 km. Com o pelotão da meia junto e a descida a favor, é muito fácil largar no ritmo errado: corra alguns segundos acima do seu pace de maratona. Ainda faltam 39 km.",
+      "mentalCue": "Largue devagar: a maratona começa no Km 25.",
+      "ruas": [
+        "Estrada Alberto Barison",
+        "Rua Rodrigo Wilker dos Santos",
+        "Avenida Presidente Juscelino Kubitscheck de Oliveira"
+      ],
+      "kmTexto": "sai do Shopping Iguatemi junto com a meia e desce a Av. Presidente Juscelino Kubitscheck: de 580,7 m para 543,5 m em 3,2 km."
+    },
+    {
+      "ateKm": 4.42,
+      "name": "Subida da Rua Telecomunicações",
+      "shortName": "Seg 2 · 1ª Subida",
+      "badge": "Subida",
+      "tacticalTitle": "+25m em 1,2 km: a primeira subida",
+      "tacticalTip": "No Km 3,2 o percurso sai da Av. JK à esquerda e sobe a Rua Telecomunicações de São Paulo, com cerca de 2% de média, até a Rua República do Líbano (Km 4,4). Ainda é muito cedo: suba no esforço, sem tentar manter o pace da descida.",
+      "mentalCue": "Subida no esforço, não no pace.",
+      "ruas": [
+        "Rua Telecomunicações de São Paulo",
+        "Rua República do Líbano"
+      ],
+      "kmTexto": "sobe a Rua Telecomunicações de São Paulo até a Rua República do Líbano: de 543,5 m para 568,5 m em 1,2 km (média de 2,0%)."
+    },
+    {
+      "ateKm": 6.33,
+      "name": "Descida até a Rubens Cardoso Machado",
+      "shortName": "Seg 3 · Descida",
+      "badge": "Descida",
+      "tacticalTitle": "-38m em 1,9 km",
+      "tacticalTip": "O percurso segue pela Av. Doutor Joaquim Nagamine e pelas ruas José Antônio Dini e José Ribeiro Neto, e desce pela Av. Abelardo Menezes, com a parte mais forte (cerca de 4%) perto do Km 6,0, até a Av. Rubens Cardoso Machado. Desça solto, mas sem acelerar: na maratona, cada descida forte gasta o quadríceps que vai fazer falta no fim.",
+      "mentalCue": "Passos curtos e leves: proteja o quadríceps.",
+      "ruas": [
+        "Avenida Doutor Joaquim Nagamine",
+        "Rua José Antônio Dini",
+        "Avenida Abelardo Menezes"
+      ],
+      "kmTexto": "Av. Doutor Joaquim Nagamine, ruas José Antônio Dini e José Ribeiro Neto e descida da Av. Abelardo Menezes: de 568,5 m para 530,6 m em 1,9 km."
+    },
+    {
+      "ateKm": 9.4,
+      "name": "Ida e Volta na Rubens Cardoso Machado",
+      "shortName": "Seg 4 · Ida e Volta",
+      "badge": "Quase Plano",
+      "tacticalTitle": "3 km quase planos, com retorno no Km 7,4",
+      "tacticalTip": "A Av. Rubens Cardoso Machado é plana até o retorno do Km 7,4 e na volta pelo mesmo caminho. Depois, ainda na avenida, vem uma subida curta (cerca de 3%, Km 8,2 a 8,7). Encaixe o seu pace de maratona, comece a hidratação e o plano de géis, e não se preocupe com quem passar: boa parte desse pelotão está na meia.",
+      "mentalCue": "Pace de maratona e hidratação desde já.",
+      "ruas": [
+        "Avenida Rubens Cardoso Machado",
+        "Rua José Ponce de Azevedo"
+      ],
+      "kmTexto": "ida e volta na Av. Rubens Cardoso Machado, com retorno no Km 7,4 e uma subida curta na volta (sobe 37 m e desce 22 m em 3,0 km)."
+    },
+    {
+      "ateKm": 11.1,
+      "name": "Descida da Av. Arthur Nonato",
+      "shortName": "Seg 5 · Descida Forte",
+      "badge": "Descida Forte",
+      "tacticalTitle": "-38m em 1,8 km",
+      "tacticalTip": "Na Av. Arthur Nonato o percurso fica plano até o Km 10,2 e depois desce forte (cerca de 5%) até o Km 11. Aqui a meia volta pela Av. JK e a maratona segue em frente: o pelotão fica bem menor. Desça com passos curtos e sem frear com o calcanhar.",
+      "mentalCue": "Desça leve e siga no seu ritmo, não no da meia.",
+      "ruas": [
+        "Avenida Arthur Nonato"
+      ],
+      "kmTexto": "Av. Arthur Nonato, com descida forte no fim: de 546,2 m para 508,1 m em 1,8 km. Aqui a meia volta pela Av. JK e a maratona segue em frente."
+    },
+    {
+      "ateKm": 15,
+      "name": "Descida Suave da Av. Bady Bassitt",
+      "shortName": "Seg 6 · Bady Bassitt",
+      "badge": "Descida Leve",
+      "tacticalTitle": "-36m em 3,9 km até o ponto mais baixo",
+      "tacticalTip": "A Av. Bady Bassitt desce de leve, quase sem perceber, por quase 4 km, passa pelo Viaduto João XXIII e chega ao ponto mais baixo da maratona (472m), perto do Km 15, na Av. Philadelpho Manoel Gouveia Netto. A descida suave faz o pace sair fácil, e é aqui que muita gente corre rápido demais sem sentir. Mantenha o pace planejado: o primeiro corte é no Km 16, até as 7h38.",
+      "mentalCue": "Pace fácil é armadilha: segure.",
+      "ruas": [
+        "Avenida Bady Bassitt",
+        "Avenida Philadelpho Manoel Gouveia Netto"
+      ],
+      "kmTexto": "descida suave pela Av. Bady Bassitt e pelo Viaduto João XXIII até o ponto mais baixo da prova, na Av. Philadelpho Manoel Gouveia Netto: de 508,1 m para 472,6 m em 3,9 km (média de -0,9%). O primeiro corte é no Km 16, até as 7h38."
+    },
+    {
+      "ateKm": 18.4,
+      "name": "Duque de Caxias e Sabino Cardoso Filho",
+      "shortName": "Seg 7 · Sobe e Desce",
+      "badge": "Ondulado",
+      "tacticalTitle": "3,4 km de sobe e desce",
+      "tacticalTip": "Do ponto mais baixo o percurso segue pela Av. Philadelpho Manoel Gouveia Netto, pega a Av. Duque de Caxias e entra na Av. Sabino Cardoso Filho, com uma subida curta até o Km 16,9 (cerca de 1,5%) e uma descida até a entrada do Damha. Corra no esforço: acelere um pouco nas descidas e alivie nas subidas, sem mudar muito o pace médio.",
+      "mentalCue": "Esforço igual, pace que varia.",
+      "ruas": [
+        "Avenida Philadelpho Manoel Gouveia Netto",
+        "Avenida Duque de Caxias",
+        "Avenida Sabino Cardoso Filho"
+      ],
+      "kmTexto": "Av. Philadelpho Manoel Gouveia Netto, Av. Duque de Caxias e Av. Sabino Cardoso Filho, com uma subida curta até o Km 16,9 (sobe 39 m e desce 36 m em 3,4 km)."
+    },
+    {
+      "ateKm": 22.8,
+      "name": "Volta no Damha",
+      "shortName": "Seg 8 · Damha",
+      "badge": "Quase Plano",
+      "tacticalTitle": "4,4 km quase planos, com a metade da prova",
+      "tacticalTip": "O percurso entra na Av. Nadima Damha, faz o retorno perto do Km 20,6 (pelas avenidas José Ferreira Fontes e Miguel Damha) e volta pelo mesmo caminho. A metade da maratona (Km 21,1) fica logo depois do retorno. É um trecho quase plano: confira o relógio, veja se a primeira metade saiu no pace planejado e ajuste sem pressa.",
+      "mentalCue": "Metade da prova: confira o relógio e ajuste.",
+      "ruas": [
+        "Avenida Nadima Damha",
+        "Avenida José Ferreira Fontes",
+        "Avenida Miguel Damha"
+      ],
+      "kmTexto": "volta no Damha pela Av. Nadima Damha, com retorno perto do Km 20,6 e a metade da prova (Km 21,1) logo depois, quase plano (sobe 41 m e desce 41 m em 4,4 km)."
+    },
+    {
+      "ateKm": 25.3,
+      "name": "Volta pela Sabino Cardoso Filho",
+      "shortName": "Seg 9 · Volta",
+      "badge": "Ondulado",
+      "tacticalTitle": "2,5 km de volta, com uma subida curta",
+      "tacticalTip": "Na volta pela Av. Sabino Cardoso Filho a subida curta perto do Km 24,5 vem no sentido contrário. Depois o percurso entra na Av. Murchid Homsi. Mantenha o ritmo e prepare-se: a partir do Km 25,3 começa a parte mais dura da maratona.",
+      "mentalCue": "Guarde perna: a parte dura começa no Km 25.",
+      "ruas": [
+        "Avenida Sylvio Della Rovere",
+        "Avenida Sabino Cardoso Filho",
+        "Avenida Murchid Homsi"
+      ],
+      "kmTexto": "volta pela Av. Sabino Cardoso Filho, com uma subida curta perto do Km 24,5, até a Av. Murchid Homsi (sobe 27 m e desce 26 m em 2,5 km)."
+    },
+    {
+      "ateKm": 27.7,
+      "name": "Subida da Murchid Homsi e da Adhemar",
+      "shortName": "Seg 10 · Subida Adhemar",
+      "badge": "Subida Forte",
+      "tacticalTitle": "+57m em 2,4 km",
+      "tacticalTip": "A Av. Murchid Homsi sobe, com cerca de 2% de média, até a curva à direita para a Av. Governador Adhemar Pereira de Barros (Km 27,0). Ali fica a rampa mais forte da maratona (até cerca de 5%), até o topo do Km 27,7. Encurte a passada e suba no esforço. O segundo corte é no Km 28, até as 9h14: quem está dentro do plano passa com folga.",
+      "mentalCue": "Passada curta e braços ativos até o topo.",
+      "ruas": [
+        "Avenida Murchid Homsi",
+        "Rua Olavo Bilac",
+        "Avenida Governador Adhemar Pereira de Barros"
+      ],
+      "kmTexto": "sobe a Av. Murchid Homsi e, depois da curva para a Av. Governador Adhemar Pereira de Barros, a rampa mais forte da maratona: de 478,8 m para 535,7 m em 2,4 km (média de 2,4%, com trechos de até 5%). O segundo corte é no Km 28, até as 9h14."
+    },
+    {
+      "ateKm": 30.9,
+      "name": "Sobe e Desce da Fernando Corrêa Pires",
+      "shortName": "Seg 11 · Sobe e Desce",
+      "badge": "Ondulado Forte",
+      "tacticalTitle": "Desce 58m e sobe 27m em 3,2 km",
+      "tacticalTip": "Do topo a Adhemar Pereira de Barros desce forte (cerca de 4%) até o Km 29. Logo depois, a Av. Fernando Corrêa Pires sobe uma rampa curta e forte (cerca de 4 a 5%, Km 29 a 29,8), e a Av. Comendador Vicente Filizola desce de novo até a Av. JK (Km 31). As pernas já estão cansadas: não acelere nas descidas e não force na rampa.",
+      "mentalCue": "Controle nas descidas, paciência na rampa.",
+      "ruas": [
+        "Avenida Governador Adhemar Pereira de Barros",
+        "Avenida Fernando Corrêa Pires",
+        "Avenida Comendador Vicente Filizola"
+      ],
+      "kmTexto": "desce a Adhemar Pereira de Barros até o Km 28,8, sobe a Av. Fernando Corrêa Pires até o Km 29,8 e desce a Av. Comendador Vicente Filizola até a Av. JK: desce 58 m e sobe 27 m em 3,2 km."
+    },
+    {
+      "ateKm": 36.44,
+      "name": "Grande Subida da Av. JK",
+      "shortName": "Seg 12 · Grande Subida",
+      "badge": "Subida Longa",
+      "tacticalTitle": "+80m em 5,5 km: o trecho que decide a maratona",
+      "tacticalTip": "No Km 31 o percurso volta à Av. Presidente Juscelino Kubitscheck e sobe por 5,5 km, com cerca de 1,5 a 2% de média, de volta ao alto (584m, Km 36,4), na mesma altitude da largada. É a mesma subida da meia, só que no Km 31 de uma maratona. Divida em blocos de 1 km, mantenha o esforço e aceite um pace bem mais lento. O terceiro corte é no Km 35, até as 10h00.",
+      "mentalCue": "Um km de cada vez até o topo do Km 36.",
+      "ruas": [
+        "Avenida Presidente Juscelino Kubitscheck de Oliveira",
+        "Rua Benjamin de Oliveira Abbade"
+      ],
+      "kmTexto": "a Grande Subida da Av. JK: de 504,1 m para 584,2 m em 5,5 km (média de 1,4%), de volta à altitude da largada. O terceiro corte é no Km 35, até as 10h00."
+    },
+    {
+      "ateKm": 39.2,
+      "name": "Ida e Volta pela Brambatti",
+      "shortName": "Seg 13 · Brambatti",
+      "badge": "Quase Plano",
+      "tacticalTitle": "2,8 km quase planos para recuperar",
+      "tacticalTip": "Do topo o percurso passa pela Estrada Alberto Barison e faz a volta final dos 5 km: ida pela Av. Doutor José Carlos Brambatti até o retorno do Km 38,0, volta e as ruas Jaime Signorini e José Trefiglio. Use esse trecho plano para recuperar o fôlego da Grande Subida e voltar ao seu pace.",
+      "mentalCue": "Recupere: faltam só 5 km.",
+      "ruas": [
+        "Estrada Alberto Barison",
+        "Avenida Doutor José Carlos Brambatti",
+        "Rua Jaime Signorini",
+        "Rua José Trefiglio"
+      ],
+      "kmTexto": "Estrada Alberto Barison e ida e volta pela Av. Doutor José Carlos Brambatti, com retorno no Km 38,0, voltando pelas ruas Jaime Signorini e José Trefiglio (sobe 18 m e desce 20 m em 2,8 km)."
+    },
+    {
+      "ateKm": 40.67,
+      "name": "Descida da Guido Vitagliano",
+      "shortName": "Seg 14 · Descida",
+      "badge": "Descida",
+      "tacticalTitle": "-31m em 1,5 km",
+      "tacticalTip": "A Av. Doutora Juçara Coimbra Dória desce de leve até a curva à esquerda para a Av. Doutor Guido Vitagliano. Ali a descida fica forte (até cerca de 5%) e leva ao fundo do vale, na Av. das Andorinhas (Km 40,6). Com 40 km nas pernas, desça com cuidado: passos curtos e sem frear com o calcanhar.",
+      "mentalCue": "Passos curtos: o quadríceps ainda precisa de você.",
+      "ruas": [
+        "Avenida Doutora Juçara Coimbra Dória",
+        "Avenida Doutor Guido Vitagliano",
+        "Avenida das Andorinhas"
+      ],
+      "kmTexto": "Av. Doutora Juçara Coimbra Dória e descida forte da Av. Doutor Guido Vitagliano até o fundo do vale, na Av. das Andorinhas: de 582,0 m para 550,5 m em 1,5 km."
+    },
+    {
+      "ateKm": 42.14,
+      "name": "Subida das Andorinhas e Chegada",
+      "shortName": "Seg 15 · Subida Final",
+      "badge": "Subida Forte",
+      "tacticalTitle": "+30m em 1,5 km até a chegada",
+      "tacticalTip": "Do fundo do vale a Av. das Andorinhas sobe forte, com cerca de 3 a 4% de média, até o Km 41,5. Depois fica plana, e o percurso volta pela Av. Doutor José Carlos Brambatti e pela Estrada Alberto Barison até a chegada no Shopping Iguatemi. É a última subida da maratona: encurte a passada, use os braços e pense só no topo. Depois, é só o pórtico.",
+      "mentalCue": "Só até o topo. Depois, o pórtico.",
+      "ruas": [
+        "Avenida das Andorinhas",
+        "Avenida Doutor José Carlos Brambatti",
+        "Estrada Alberto Barison"
+      ],
+      "kmTexto": "subida da Av. das Andorinhas até o topo do Km 41,5 e reta final até o Shopping Iguatemi: de 550,5 m para 580,8 m em 1,5 km."
+    }
+  ],
+  "nomeArquivoLimpo": "SEGURALTA_42KM",
+  "evento": {
+    "nomeOficial": "Seguralta Marathon 2027",
+    "inicio": "2027-04-25T05:30:00-03:00",
+    "horario": "5h30",
+    "local": "no Shopping Iguatemi",
+    "localCurto": "Shopping Iguatemi",
+    "cidade": "São José do Rio Preto",
+    "uf": "SP",
+    "modalidades": [
+      "5 km",
+      "10 km",
+      "Meia Maratona 21,1 km",
+      "Maratona 42,2 km"
+    ],
+    "percursoDestaPagina": "maratona de 42,2 km",
+    "organizador": "SBR Sports",
+    "siteOficial": "https://sbrsports.com.br/produto/seguralta-marathon-2027/",
+    "inscricoes": "https://www.ticketsports.com.br/e/SEGURALTA-MARATHON-2027-89336",
+    "duracaoHoras": 5.5,
+    "inscricao": {
+      "preco": 199.9,
+      "url": "https://www.ticketsports.com.br/e/SEGURALTA-MARATHON-2027-89336",
+      "disponibilidade": "InStock",
+      "desde": "2026-12-15"
+    },
+    "fontePercurso": {
+      "texto": "Percurso de referência da edição 2026, sujeito a ajustes para 2027, no site oficial",
+      "url": "https://sbrsports.com.br/produto/seguralta-marathon-2027/"
+    }
+  }
+}

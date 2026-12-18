@@ -2886,3 +2886,65 @@ a.hub-card:hover .hub-card-btn {
     text-align: center;
   }
 }
+
+/* Provas com várias distâncias: botões no topo da página e no card agrupado do hub */
+.race-dists {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.race-dists-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.race-dists-btns,
+.hub-dist-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.race-dist-btn,
+.hub-dist-btn {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--accent-orange);
+  color: #ffffff;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.race-dist-btn:hover {
+  background: var(--accent-orange);
+}
+
+.race-dist-btn.is-current {
+  background: var(--accent-orange);
+  cursor: default;
+}
+
+.hub-dist-label {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hub-dist-btn {
+  background: var(--accent-orange);
+  min-width: 56px;
+  text-align: center;
+}
+
+.hub-dist-btn:hover {
+  background: var(--accent-orange-hover);
+  border-color: var(--accent-orange-hover);
+}
