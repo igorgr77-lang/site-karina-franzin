@@ -275,16 +275,17 @@
 
       <!-- Interactive Map -->
       <div class="panel-card map-panel" id="mapPanelCard">
-        <div class="panel-header">
-          <div>
-            <h2>Mapa Tático do Percurso</h2>
-            <p class="panel-subtitle">Cores indicam o esforço de cada segmento · Toque nos trechos ou marcadores de Km</p>
-          </div>
+        <!-- Só o título em cima: no celular a altimetria e o mapa cabem juntos na tela -->
+        <div class="panel-header map-panel-header">
+          <h2>Mapa Tático do Percurso</h2>
+        </div>
+        <div id="courseMap" class="course-map"></div>
+        <div class="map-under">
+          <p class="panel-subtitle">Cores indicam o esforço de cada segmento · Toque nos trechos ou marcadores de Km</p>
           <div class="map-controls">
             <button type="button" id="resetMapBtn" class="btn-secondary btn-sm">Centralizar</button>
           </div>
         </div>
-        <div id="courseMap" class="course-map"></div>
         <div class="map-footer-legend">
           <span>Largada/Chegada</span>
           <span>{{LEGENDA_TOPO}}</span>

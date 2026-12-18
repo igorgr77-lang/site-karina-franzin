@@ -2990,3 +2990,21 @@ a.hub-card:hover .hub-card-btn {
 .hub-card-group:hover .hub-card-profile img {
   transform: scale(1.03);
 }
+
+/* Mapa tático: só o título em cima; descrição e Centralizar embaixo do mapa */
+.map-panel-header {
+  margin-bottom: 10px;
+}
+
+.map-under {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+
+.map-under .panel-subtitle {
+  margin: 0;
+  flex: 1 1 200px;
+}

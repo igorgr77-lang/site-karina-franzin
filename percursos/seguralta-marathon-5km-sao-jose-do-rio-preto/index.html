@@ -213,7 +213,7 @@
 
   <!-- CSS global do site (navbar, rodapé, botão WhatsApp) + CSS da página -->
   <link rel="stylesheet" href="/css/styles.css?v=2d7c5bb8" />
-  <link rel="stylesheet" href="/percursos/assets/styles.css?v=9ea3474b" />
+  <link rel="stylesheet" href="/percursos/assets/styles.css?v=f4149c85" />
   <script src="/js/navbar.js?v=ba5c7394" defer></script>
 </head>
 <body>
@@ -457,16 +457,17 @@
 
       <!-- Interactive Map -->
       <div class="panel-card map-panel" id="mapPanelCard">
-        <div class="panel-header">
-          <div>
-            <h2>Mapa Tático do Percurso</h2>
-            <p class="panel-subtitle">Cores indicam o esforço de cada segmento · Toque nos trechos ou marcadores de Km</p>
-          </div>
+        <!-- Só o título em cima: no celular a altimetria e o mapa cabem juntos na tela -->
+        <div class="panel-header map-panel-header">
+          <h2>Mapa Tático do Percurso</h2>
+        </div>
+        <div id="courseMap" class="course-map"></div>
+        <div class="map-under">
+          <p class="panel-subtitle">Cores indicam o esforço de cada segmento · Toque nos trechos ou marcadores de Km</p>
           <div class="map-controls">
             <button type="button" id="resetMapBtn" class="btn-secondary btn-sm">Centralizar</button>
           </div>
         </div>
-        <div id="courseMap" class="course-map"></div>
         <div class="map-footer-legend">
           <span>Largada/Chegada</span>
           <span>Topo: 582,6m (Seg 5)</span>
