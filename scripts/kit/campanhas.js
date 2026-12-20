@@ -23,4 +23,15 @@ module.exports = [
       { id: 'interacao', layout: 'final', theme: 'eventos', c: { titulo: 'O que a corrida te trouxe em 2026?', texto: 'Conta aqui nos comentários.' } },
     ],
   },
+  {
+    id: 'carrossel-janeiro-base-2027', titulo: 'Carrossel Janeiro é Base 2027', format: 'feed', pages: [
+      { id: 'capa', layout: 'capa', theme: 'eventos', c: { etiqueta: 'Começa 2027', titulo: '3 erros de quem volta a correr em janeiro', texto: 'E o que fazer no lugar de cada um.', dica: 'Arrasta para o lado' } },
+      { id: 'base', layout: 'texto', theme: 'dicas', c: { etiqueta: 'Antes de tudo', titulo: 'Janeiro é mês de base', texto: 'É agora que o corpo se prepara para aguentar o ano: volume leve, técnica e fortalecimento. Quem pula essa fase costuma parar em março.' } },
+      { id: 'erro-1', layout: 'interna', theme: 'venda', c: { numero: '01', titulo: 'Voltar no volume de antes das festas', texto: 'O corpo não está no mesmo ponto de dezembro. No lugar: recomece com menos e aumente aos poucos, semana a semana.' } },
+      { id: 'erro-2', layout: 'interna', theme: 'venda', c: { numero: '02', titulo: 'Deixar o fortalecimento para depois', texto: 'É ele que protege joelho, quadril e tornozelo quando o volume subir. No lugar: duas sessões por semana desde a primeira.' } },
+      { id: 'erro-3', layout: 'interna', theme: 'venda', c: { numero: '03', titulo: 'Querer o pace do melhor momento de 2026', texto: 'O ritmo volta com a base, não com a pressa. No lugar: treinos leves, em ritmo de conversa, até o corpo responder.' } },
+      { id: 'resultado', layout: 'foto', theme: 'resultados', photo: 'assets/img/treinao-cafe-da-terra/galeria/treinao-lago-assary.webp', c: { etiqueta: 'O que a base constrói', titulo: 'Um corpo pronto para o ano todo', texto: 'Menos lesão, mais constância e uma evolução que dura até dezembro.' } },
+      { id: 'final', layout: 'final', theme: 'eventos', c: { titulo: 'Em qual desses erros você já caiu?', texto: 'Conta aqui nos comentários e salve para lembrar quando bater a pressa.' } },
+    ],
+  },
 ];
