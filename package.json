@@ -13,7 +13,8 @@
     "test:kit": "node scripts/kit/test-kit.js",
     "grafica": "node scripts/grafica/build.js",
     "test:grafica": "node scripts/grafica/test-grafica.js",
-    "test:origem": "node scripts/test-origem.js"
+    "test:origem": "node scripts/test-origem.js",
+    "test:desafio": "node scripts/test-desafio.js"
   },
   "keywords": [
     "corrida",

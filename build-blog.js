@@ -328,6 +328,20 @@ async function build() {
             });
         }
 
+        // Página do Desafio 30 dias (desafio/). À parte para dar para compilar só ela: node build-blog.js desafio
+        function compilarDesafio() {
+            const dir = path.join(__dirname, 'desafio');
+            if (!fs.existsSync(dir)) return;
+            for (const file of fs.readdirSync(dir)) {
+                if (!file.endsWith('.template.html')) continue;
+                const outputName = file.replace('.template.html', '.html');
+                const html = compilePageComponents(fs.readFileSync(path.join(dir, file), 'utf8'), false);
+                fs.writeFileSync(path.join(dir, outputName), html, 'utf8');
+                console.log(`💾 Página desafio/${outputName} compilada.`);
+            }
+        }
+        if (process.argv[2] === 'desafio') return compilarDesafio();
+
         console.log('\n🚀 Iniciando carregamento de artigos do Supabase...');
         const apiHeaders = {
             'apikey': SUPABASE_ANON_KEY,
@@ -680,6 +694,9 @@ async function build() {
             }
         }
 
+        // 3.4 Desafio 30 dias
+        compilarDesafio();
+
         // 4. Compilar subpáginas de eventos individuais dinamicamente
         console.log('\n📅 Compilando subpáginas de eventos...');
         const subEventosDir = path.join(__dirname, 'eventos');
@@ -778,6 +795,12 @@ async function build() {
         <lastmod>${hoje}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://karinafranzin.com.br/desafio/</loc>
+        <lastmod>${hoje}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://karinafranzin.com.br/area-do-atleta/</loc>
